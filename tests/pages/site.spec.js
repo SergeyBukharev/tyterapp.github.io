@@ -147,3 +147,84 @@ test("Pages serves the 404 route and uses the same page for unknown URLs", async
     page.getByRole("heading", { name: "Сценарий без хаоса" }),
   ).toBeVisible();
 });
+
+test("film history is discoverable and reads as one chronological article", async ({
+  page,
+  request,
+}) => {
+  const route = "/blog/istoriya-kino";
+  const response = await request.get(route);
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toContain(
+    "<title>История кино — Tyter</title>",
+  );
+  expect(await (await request.get("/sitemap.xml")).text()).toContain(
+    `<loc>https://tyter.app${route}</loc>`,
+  );
+
+  await page.goto("/blog/");
+  const card = page.getByRole("link", { name: /История кино/ });
+  await expect(card).toBeVisible();
+  const cover = card.locator("img");
+  await expect
+    .poll(() => cover.evaluate((img) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  await card.click();
+  await expect(page).toHaveURL(/\/blog\/istoriya-kino\/$/);
+  await expect(
+    page.getByRole("heading", { name: "История кино", level: 1 }),
+  ).toBeVisible();
+  const timeline = page.locator(".cinema-timeline");
+  const entries = timeline.locator(":scope > li");
+  await expect(entries.first()).toBeVisible();
+  const years = await entries
+    .locator(".cinema-timeline__date")
+    .allTextContents();
+  expect(years.length).toBeGreaterThan(20);
+  expect(years).toContain("1895");
+  expect(years).toContain("1995");
+  expect(years.at(-1)).toBe("2026");
+  expect(years[0]).toBe("Палеолит");
+  const numberedYears = years.slice(1).map((year) => Number(year.slice(0, 4)));
+  expect(numberedYears).toEqual([...numberedYears].sort((a, b) => a - b));
+  expect(new Set(years).size).toBe(years.length);
+  const thumbnails = entries.locator(".cinema-timeline__thumbnail");
+  await expect(thumbnails).toHaveCount(years.length);
+  const urls = await thumbnails.evaluateAll((images) =>
+    images.map((image) => image.getAttribute("src")),
+  );
+  expect(new Set(urls).size).toBe(years.length);
+  for (const url of urls) {
+    const file = await request.head(url);
+    expect(file.status(), url).toBe(200);
+    expect(file.headers()["content-type"], url).toBe("image/webp");
+  }
+  await expect
+    .poll(() => thumbnails.first().evaluate((image) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  await expect(entries.filter({ hasNot: page.getByRole("link") })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole("navigation", { name: "Категории блога" }),
+  ).toHaveCount(0);
+
+  const date = entries.first().locator(".cinema-timeline__date");
+  const title = entries.first().getByRole("heading");
+  expect((await date.boundingBox()).x).toBeLessThan(
+    (await title.boundingBox()).x,
+  );
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  expect((await date.boundingBox()).y).toBeLessThan(
+    (await title.boundingBox()).y,
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    360,
+  );
+  await page.getByRole("button", { name: "ENG" }).click();
+  await expect(
+    page.getByRole("heading", { name: "A History of Cinema", level: 1 }),
+  ).toBeVisible();
+  await expect(entries.last().getByRole("heading")).toContainText("Academy");
+});

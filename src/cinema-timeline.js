@@ -1,0 +1,759 @@
+export const CINEMA_TIMELINE = [
+  {
+    year: ["Палеолит", "Paleolithic"],
+    image: "cave-fire",
+    title: ["Движение на стенах пещеры", "Movement on cave walls"],
+    body: [
+      "Некоторые чёрные рисунки Шове датируют примерно 37–35 тысячами лет назад. На отдельных изображениях художники накладывали друг на друга контуры животных. В опыте с известняковыми пластинами из Монтастрюка мерцающий свет выделял линии по очереди, и фигуры казались движущимися. Такого ли эффекта добивались авторы рисунков, неизвестно.",
+      "Some of the black drawings in Chauvet Cave date to about 37,000–35,000 years ago. Artists sometimes drew overlapping outlines of animals. In an experiment with engraved limestone plaques from Montastruc, flickering light picked out different lines in turn, making the figures seem to move. Whether the artists intended this effect remains unknown.",
+    ],
+    sources: [
+      [
+        "Датировка рисунков Шове",
+        "Dating the Chauvet drawings",
+        "https://archeologie.culture.gouv.fr/chauvet/en/datings",
+      ],
+      [
+        "Эксперимент со светом огня",
+        "The firelight experiment",
+        "https://doi.org/10.1371/journal.pone.0266146",
+      ],
+    ],
+  },
+  {
+    year: "1878",
+    image: "muybridge",
+    title: [
+      "Мейбридж снимает галоп по фазам",
+      "Muybridge photographs the gallop",
+    ],
+    body: [
+      "Серия фотографий Эдварда Мейбриджа показала, что в один из моментов галопа все четыре копыта лошади действительно отрываются от земли. Последовательность снимков позволяла разобрать движение, которое глаз не успевал различить.",
+      "Eadweard Muybridge’s photographic sequence showed that all four of a horse’s hooves leave the ground at one point in a gallop. The sequence broke down a movement that happened too fast for the eye to see clearly.",
+    ],
+    sources: [
+      [
+        "Серия снимков · Библиотека Конгресса",
+        "The photographs · Library of Congress",
+        "https://www.loc.gov/item/97502309/",
+      ],
+    ],
+  },
+  {
+    year: "1892",
+    image: "optical-theater",
+    title: ["Оптический театр Эмиля Рейно", "Émile Reynaud’s Théâtre Optique"],
+    body: [
+      "В парижском музее Гревен Рейно показывает публике рисованные истории. Он проецирует длинную ленту с изображениями, меняет темп и повторяет движения прямо во время сеанса.",
+      "At the Musée Grévin in Paris, Reynaud presents hand-drawn stories to an audience. He projects a long strip of images and can vary the pace or repeat movements during the show.",
+    ],
+    sources: [
+      [
+        "Аппарат Рейно · Французская синематека",
+        "Reynaud’s projector · Cinémathèque française",
+        "https://www.cinematheque.fr/fr/catalogues/appareils/collection/theatre-optique-reconstitution-ap-95-1724.html",
+      ],
+    ],
+  },
+  {
+    year: "1895",
+    image: "lumiere",
+    title: [
+      "Люмьеры устраивают платный киносеанс",
+      "The Lumières put on a paid film screening",
+    ],
+    body: [
+      "28 декабря в парижском Гран-кафе братья Люмьер показывают программу коротких фильмов. Среди них — рабочие, выходящие с фабрики, и комическая сценка с садовым шлангом. Сеанс стал одной из вех превращения проекции в зрелище, на которое покупают билеты.",
+      "On December 28, the Lumière brothers screen a program of short films at the Grand Café in Paris. It includes workers leaving a factory and a comedy involving a garden hose. The screening became a landmark in the rise of projected films as a public, ticketed attraction.",
+    ],
+    sources: [
+      [
+        "Институт Люмьер",
+        "Institut Lumière",
+        "https://www.institut-lumiere.org/musee-lumiere-fr",
+      ],
+    ],
+  },
+  {
+    year: "1901–1902",
+    image: "turner-color",
+    title: [
+      "Камера записывает естественный цвет",
+      "The camera records natural color",
+    ],
+    body: [
+      "Эдвард Реймонд Тёрнер снимает через красный, зелёный и синий фильтры. Среди сохранившихся опытов — съёмка детей и попугая. Эти ролики относятся к самым ранним сохранившимся съёмкам в естественном цвете.",
+      "Edward Raymond Turner films through red, green and blue filters. His surviving experiments include footage of children and a parrot. They are among the earliest surviving moving images recorded in natural color.",
+    ],
+    sources: [
+      [
+        "Британский институт кино",
+        "British Film Institute",
+        "https://www.bfi.org.uk/news/worlds-earliest-colour-moving-images-view",
+      ],
+    ],
+  },
+  {
+    year: "1906",
+    image: "kelly-gang",
+    title: [
+      "Игровое кино выходит на полный метр",
+      "Narrative film goes feature-length",
+    ],
+    body: [
+      "Австралийская «История банды Келли» длится около часа и считается первым известным полнометражным игровым фильмом. Слово «метраж» связано с длиной киноплёнки. Раннюю программу могли составить из нескольких коротких лент, а теперь один сюжет занимал целый сеанс.",
+      "Australia’s roughly hour-long The Story of the Kelly Gang is recognized as the first known narrative feature. Film length was once measured in physical footage. Where an early program might have strung together several shorts, one story could now fill the screening.",
+    ],
+    sources: [
+      [
+        "Национальный киноархив Австралии",
+        "National Film and Sound Archive of Australia",
+        "https://www.nfsa.gov.au/stories/articles/story-kelly-gang",
+      ],
+      [
+        "Прокат и длина фильмов · Висконсинский университет",
+        "Distribution and film length · University of Wisconsin",
+        "https://wcftr.commarts.wisc.edu/index.php/exhibits/the-harry-roy-aitken-papers/american-cinema-in-the-1910s/",
+      ],
+    ],
+  },
+  {
+    year: "1908",
+    image: "stenka-razin",
+    title: [
+      "«Фантасмагория» и «Понизовая вольница»",
+      "Fantasmagorie and Stenka Razin",
+    ],
+    body: [
+      "Француз Эмиль Коль выпускает «Фантасмагорию», где фигуры превращаются друг в друга от рисунка к рисунку. В России «Понизовая вольница» о Степане Разине становится одной из первых отечественных игровых лент, вышедших в прокат.",
+      "In France, Émile Cohl releases Fantasmagorie, in which figures transform from drawing to drawing. In Russia, Stenka Razin, a film about the Cossack rebel, becomes one of the earliest domestic fiction films to enter distribution.",
+    ],
+    sources: [
+      [
+        "Французская синематека",
+        "Cinémathèque française",
+        "https://www.cinematheque.fr/film/52367.html",
+      ],
+      [
+        "Российская национальная библиотека",
+        "National Library of Russia",
+        "https://expositions.nlr.ru/ex_ofo/lenfilm/history.php",
+      ],
+    ],
+  },
+  {
+    year: "1910-е",
+    image: "shot-script",
+    title: [
+      "Сценарий становится рабочим документом съёмок",
+      "The script becomes a production document",
+    ],
+    body: [
+      "Продюсер Томас Инс использует подробные съёмочные сценарии с разбивкой на сцены и кадры. Такой документ помогает заранее понять, какие нужны декорации, актёры и ракурсы. Один из сохранившихся сценариев позже помог восстановить фильм «За дверью», который он продюсировал.",
+      "Producer Thomas Ince uses detailed shooting scripts broken down into scenes and shots. They help crews plan sets, performers and camera angles. One surviving script later helps restorers reconstruct Behind the Door.",
+    ],
+    sources: [
+      [
+        "Библиотека Конгресса · архив Томаса Инса",
+        "Library of Congress · Thomas Ince papers",
+        "https://lccn.loc.gov/mm83061218",
+      ],
+      [
+        "Реставрация «За дверью»",
+        "Restoring Behind the Door",
+        "https://silentfilm.org/preservation/behind-the-door/",
+      ],
+    ],
+  },
+  {
+    year: "1912",
+    image: "starevich",
+    title: [
+      "Старевич снимает кукольную «Люканиду»",
+      "Starevich animates The Beautiful Leukanida",
+    ],
+    body: [
+      "Весной выходит «Прекрасная Люканида, или Война усачей с рогачами». Владислав Старевич двигает фигурки, сделанные из насекомых, между экспозициями. Из этих кадров складывается костюмная драма с жуками в ролях рыцарей.",
+      "The Beautiful Leukanida, or The War of the Longhorn and Stag Beetles, opens in the spring. Władysław Starewicz moves puppets made from insects between exposures, assembling a costume drama with beetles cast as knights.",
+    ],
+    sources: [
+      [
+        "«Сеанс» · премьера и реставрация",
+        "Séance · Premiere and restoration",
+        "https://seance.ru/articles/starevich-lukanida/",
+      ],
+    ],
+  },
+  {
+    year: "1920-е",
+    image: "kuleshov",
+    title: [
+      "Кулешов исследует смысл монтажной склейки",
+      "Kuleshov tests what an edit can do",
+    ],
+    body: [
+      "В описанном Всеволодом Пудовкиным опыте один и тот же крупный план лица соединяли с разными кадрами. Зрители читали в выражении разные чувства. Оригинальная запись опыта не сохранилась, но вопрос о том, как соседний кадр меняет восприятие, лёг в основу дальнейших исследований монтажа.",
+      "In an experiment described by Vsevolod Pudovkin, the same close-up of a face was paired with different shots. Viewers read different emotions into the expression. The original footage is lost, but the question of how one shot changes the way we read the next went on to inform studies of editing.",
+    ],
+    sources: [
+      [
+        "PLOS ONE · исследование эффекта Кулешова",
+        "PLOS ONE · A study of the Kuleshov effect",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0224623",
+      ],
+    ],
+  },
+  {
+    year: "1925",
+    image: "potemkin",
+    title: [
+      "Эйзенштейн строит действие монтажом",
+      "Eisenstein builds action through montage",
+    ],
+    body: [
+      "В «Броненосце „Потёмкин“» эпизод на Одесской лестнице собран из сменяющихся ракурсов, крупных планов и деталей. Чередование этих кадров создаёт ощущение паники и растягивает несколько мгновений действия.",
+      "In Battleship Potemkin, the Odessa Steps sequence cuts between angles, close-ups and details. Their alternation builds panic and stretches a few moments of action.",
+    ],
+    sources: [
+      [
+        "«Мосфильм» · Эйзенштейн и его фильмы",
+        "Mosfilm · Eisenstein and his films",
+        "https://www.mosfilm.ru/about/news/sergey-eyzenshteyn-chelovek-prevrativshiy-kino-iz-razvlecheniya-v-iskusstvo/",
+      ],
+    ],
+  },
+  {
+    year: "1927",
+    image: "vitaphone",
+    title: [
+      "В кинотеатре слышно голос актёра",
+      "Audiences hear the actor’s voice",
+    ],
+    body: [
+      "«Певец джаза» совмещает немые сцены с синхронной музыкой, песнями и несколькими репликами. Система Vitaphone воспроизводит звук с дисков, согласованных с проектором. Успех фильма ускоряет переход студий и кинотеатров к звуку.",
+      "The Jazz Singer combines silent scenes with synchronized music, songs and a few spoken lines. Vitaphone plays sound from discs synchronized with the projector. The film’s success accelerates the move to sound in studios and cinemas.",
+    ],
+    sources: [
+      [
+        "Каталог Американского института кино",
+        "American Film Institute Catalog",
+        "https://catalog.afi.com/Film/1535-THE-JAZZ-SINGER",
+      ],
+      [
+        "Заставка Vitaphone, 1927",
+        "Vitaphone title card, 1927",
+        "https://commons.wikimedia.org/wiki/File:Vitaphone_Corporation_Intertitle_(1927).png",
+      ],
+    ],
+  },
+  {
+    year: "1931",
+    image: "joinville-dubbing",
+    title: [
+      "Звуковое кино учится работать с языками",
+      "Sound cinema learns to cross languages",
+    ],
+    body: [
+      "На Universal снимают испаноязычного «Дракулу» с другим составом актёров на тех же декорациях, что и английскую версию. Параллельно студии пробуют дубляж. В СССР выходит «Путёвка в жизнь» Николая Экка со звуком, записанным на плёнку по системе Павла Тагера.",
+      "At Universal, a different cast makes a Spanish-language version of Drácula on the same sets as the English-language film. Studios are also experimenting with dubbing. In the Soviet Union, Nikolai Ekk’s Road to Life is released with sound recorded on film using Pavel Tager’s system.",
+    ],
+    sources: [
+      [
+        "AFI · испанская версия «Дракулы»",
+        "AFI · Spanish-language Drácula",
+        "https://catalog.afi.com/Film/1306-DRCULA",
+      ],
+      [
+        "Культура.РФ · «Путёвка в жизнь»",
+        "Culture.ru · Road to Life",
+        "https://www.culture.ru/live/movies/3118/putevka-v-zhizn-nikolai-ekk-1931",
+      ],
+    ],
+  },
+  {
+    year: "1935",
+    image: "technicolor",
+    title: [
+      "Цвет на протяжении всего фильма",
+      "Color across an entire feature",
+    ],
+    body: [
+      "«Бекки Шарп» становится первым полнометражным игровым фильмом, целиком снятым в трёхплёночном Technicolor. Камера записывала цветовые составляющие на три чёрно-белые плёнки. Насыщенный цвет теперь можно было планировать вместе со светом, костюмами и декорациями.",
+      "Becky Sharp becomes the first live-action feature shot entirely in three-strip Technicolor. The camera records color components on three black-and-white strips. Saturated color can now be planned alongside lighting, costumes and sets.",
+    ],
+    sources: [
+      [
+        "Музей Джорджа Истмена · оригинальная копия",
+        "George Eastman Museum · Original print",
+        "https://www.eastman.org/original-technicolor-nitrate-print-becky-sharp-1935-open-ninth-nitrate-picture-show-george-eastman",
+      ],
+    ],
+  },
+  {
+    year: "1936",
+    image: "soyuzmultfilm",
+    title: [
+      "Регулярный телеэфир и новая студия анимации",
+      "Regular television and a new animation studio",
+    ],
+    body: [
+      "BBC начинает регулярное телевизионное вещание из лондонского Александра-палас. В Москве в том же году создают студию, которая станет «Союзмультфильмом» и будет выпускать рисованные и кукольные фильмы.",
+      "The BBC begins regular television broadcasts from London’s Alexandra Palace. In Moscow, the studio that will become Soyuzmultfilm is founded and goes on to produce hand-drawn and puppet films.",
+    ],
+    sources: [
+      [
+        "Музей науки · раннее телевидение",
+        "Science Museum Group · Early television",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8067245/baird-televisor-televisor",
+      ],
+      [
+        "История «Союзмультфильма»",
+        "Soyuzmultfilm’s history",
+        "https://souzmult.ru/about",
+      ],
+    ],
+  },
+  {
+    year: "1940",
+    image: "chroma-key",
+    title: [
+      "Синий экран в «Багдадском воре»",
+      "Blue screen in The Thief of Bagdad",
+    ],
+    body: [
+      "Для трюковых сцен актёра снимают на синем фоне. Цвет помогает получить маску, с помощью которой фигуру можно совместить с отдельно снятым изображением. Позднее в кино и на телевидении для этой задачи широко используют и зелёный экран.",
+      "For effects shots, a performer is filmed against a blue backing. The color helps produce a matte that allows the figure to be combined with a separately filmed image. Green screen later becomes another common way to do this in film and television.",
+    ],
+    sources: [
+      [
+        "AFI · «Багдадский вор»",
+        "AFI · The Thief of Bagdad",
+        "https://catalog.afi.com/Film/5036-THETHIEFOFBAGDAD",
+      ],
+      [
+        "Киноакадемия · визуальные эффекты",
+        "The Academy · Visual effects",
+        "https://www.oscars.org/sites/oscars/files/complete_visual_effects_activities_guide.pdf#page=4",
+      ],
+    ],
+  },
+  {
+    year: "1950",
+    image: "rashomon",
+    title: [
+      "Куросава показывает одно дело с разных сторон",
+      "Kurosawa shows one case from several sides",
+    ],
+    body: [
+      "В «Расёмоне» участники и свидетели по-разному рассказывают об одном преступлении. Фильм показывает каждую версию, и зрителю приходится оценивать не только улики, но и самих рассказчиков. Этот приём получил название «эффект Расёмона».",
+      "In Rashomon, participants and witnesses tell different versions of the same crime. The film shows each account, leaving viewers to judge the storytellers as well as the evidence. The technique came to be known as the Rashomon effect.",
+    ],
+    sources: [
+      [
+        "Японский национальный киноархив · фильмография Куросавы",
+        "National Film Archive of Japan · Kurosawa filmography",
+        "https://www.nfaj.go.jp/FC/KUROSAWA/List.html",
+      ],
+    ],
+  },
+  {
+    year: "1953",
+    image: "anamorphic",
+    title: ["CinemaScope расширяет кадр", "CinemaScope widens the frame"],
+    body: [
+      "«Плащаница» знакомит массового зрителя с CinemaScope. Анаморфотная оптика сжимает широкий кадр по горизонтали при съёмке, а объектив проектора разворачивает его на экране. Широкую композицию можно было уместить на 35-миллиметровой плёнке.",
+      "The Robe introduces a mass audience to CinemaScope. An anamorphic lens squeezes the wide image horizontally during filming, and a projection lens stretches it back out. A wide composition can be carried on 35 mm film.",
+    ],
+    sources: [
+      [
+        "Американское общество кинооператоров",
+        "American Society of Cinematographers",
+        "https://theasc.com/article/scale-and-spectacle/",
+      ],
+    ],
+  },
+  {
+    year: "1958",
+    image: "hitchcock",
+    title: [
+      "Хичкок меняет перспективу в движении",
+      "Hitchcock changes perspective during a shot",
+    ],
+    body: [
+      "В «Головокружении» камеру перемещают и одновременно меняют фокусное расстояние в противоположную сторону. Масштаб главного объекта сохраняется, а перспектива меняется. Приём делает головокружение героя частью самого кадра.",
+      "In Vertigo, the camera moves while the lens zooms in the opposite direction. The main subject stays roughly the same size as perspective shifts around it. The move makes the character’s dizziness part of the shot itself.",
+    ],
+    sources: [
+      [
+        "AFI · «Головокружение»",
+        "AFI · Vertigo",
+        "https://catalog.afi.com/Film/52788-VERTIGO",
+      ],
+    ],
+  },
+  {
+    year: "1969",
+    image: "siggraph",
+    title: [
+      "У компьютерной графики появляется ACM SIGGRAPH",
+      "ACM SIGGRAPH gives computer graphics a forum",
+    ],
+    body: [
+      "В ACM оформляется профильная группа по компьютерной графике. Первую конференцию она проводит в 1974 году. На ней исследователи, разработчики и художники обмениваются методами анимации, освещения и рендеринга, которые затем попадают в инструменты киностудий.",
+      "A special interest group for computer graphics takes shape within ACM. Its first conference follows in 1974. Researchers, developers and artists share methods for animation, lighting and rendering that go on to inform studio tools.",
+    ],
+    sources: [
+      [
+        "История ACM SIGGRAPH",
+        "ACM SIGGRAPH history",
+        "https://www.siggraph.org/about/history/",
+      ],
+    ],
+  },
+  {
+    year: "1970-е",
+    image: "commercial-tabletop",
+    title: [
+      "Телевидение закрепляет 30-секундный ролик",
+      "Television makes the 30-second commercial a standard",
+    ],
+    body: [
+      "Американские телеканалы продают более короткие рекламные слоты вместо целой минуты. В одну минуту помещаются два 30-секундных ролика. Продакшен заранее знает, сколько времени есть на действие, показ продукта и финальный кадр.",
+      "American TV networks sell shorter ad slots alongside full minutes. Two 30-second spots fit into a minute. Production teams know in advance how much time they have for the action, the product and the final frame.",
+    ],
+    sources: [
+      [
+        "Мартин Майер · история телевизионной рекламы",
+        "Martin Mayer · On television advertising",
+        "https://www.worldradiohistory.com/BOOKSHELF-ARH/History/About-Television-Mayer-1972.pdf#page=63",
+      ],
+    ],
+  },
+  {
+    year: "1976",
+    image: "steadicam",
+    title: [
+      "Steadicam освобождает камеру, VHS меняет просмотр",
+      "Steadicam frees the camera and VHS changes viewing",
+    ],
+    body: [
+      "В «На пути к славе» Гарретт Браун снимает плавный проход с ранней системой Steadicam. В Японии JVC выпускает VHS-видеомагнитофон. По мере распространения кассет зрители получают возможность записывать передачи и брать фильмы напрокат.",
+      "Garrett Brown makes a smooth moving shot in Bound for Glory with an early Steadicam. In Japan, JVC releases a VHS recorder. As tapes spread, audiences can record broadcasts and rent films to watch at home.",
+    ],
+    sources: [
+      [
+        "История Steadicam · Tiffen",
+        "Steadicam history · Tiffen",
+        "https://tiffen.com/pages/history-of-steadicam",
+      ],
+      [
+        "JVC HR-3300 · Музей науки",
+        "JVC HR-3300 · Science Museum Group",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8457690/jvc-hr-3300-vhs-video-recorder",
+      ],
+    ],
+  },
+  {
+    year: "1981",
+    image: "mtv-music-video",
+    title: [
+      "MTV выводит клипы в ежедневный эфир",
+      "MTV puts music videos into daily rotation",
+    ],
+    body: [
+      "Американский канал MTV начинает вещание с клипа Video Killed the Radio Star. Регулярная ротация даёт клипам постоянного зрителя, а музыкантам — повод снимать отдельную экранную историю для песни.",
+      "The American channel MTV launches with Video Killed the Radio Star. Regular rotation gives videos a steady audience and musicians a reason to make a short screen story around a song.",
+    ],
+    sources: [
+      [
+        "Библиотека Конгресса · история музыкального видео",
+        "Library of Congress · Music video history",
+        "https://www.loc.gov/static/programs/national-recording-preservation-plan/tools-and-resources/documents/Music-Videos.pdf#page=1",
+      ],
+    ],
+  },
+  {
+    year: "1988",
+    image: "digital-puppetry",
+    title: [
+      "Актёр управляет цифровой куклой в реальном времени",
+      "A performer controls a digital puppet in real time",
+    ],
+    body: [
+      "На SIGGRAPH Брэд де Граф и Майкл Варман показывают говорящую цифровую голову Mike, которой управляют во время выступления. Команда Джима Хенсона в том же году пробует цифровую куклу Уолдо. В обоих случаях исполнитель задаёт персонажу движения и темп прямо во время игры.",
+      "At SIGGRAPH, Brad deGraf and Michael Wahrman demonstrate Mike, a talking digital head controlled live. Jim Henson’s team tests the digital puppet Waldo that same year. In both cases, a performer gives the character movement and timing during the performance.",
+    ],
+    sources: [
+      [
+        "Рассказ Брэда де Графа и Эмре Йылмаза",
+        "Brad deGraf and Emre Yilmaz’s account",
+        "https://www.awn.com/mag/issue3.11/3.11pages/degrafmotion.php3",
+      ],
+      [
+        "Архив Джима Хенсона",
+        "Jim Henson’s archive",
+        "https://www.henson.com/jimsredbook/2014/04/4-1988/",
+      ],
+    ],
+  },
+  {
+    year: "1993",
+    image: "digital-dinosaurs",
+    title: [
+      "В «Парке юрского периода» CGI встречается с аниматроникой",
+      "Jurassic Park combines CGI and animatronics",
+    ],
+    body: [
+      "В кадрах, где динозаврам нужно бежать или пересекать площадку, команда использует цифровые модели ILM. Полноразмерные механические модели помогают в кадрах, где актёрам нужно взаимодействовать с животными. Оба подхода работают в одном фильме.",
+      "The team uses ILM’s digital models for shots that call for dinosaurs to run or cross the set. Full-scale mechanical models help when actors need to interact with the animals. Both approaches coexist in the same film.",
+    ],
+    sources: [
+      [
+        "Industrial Light & Magic · создание динозавров",
+        "Industrial Light & Magic · Making the dinosaurs",
+        "https://www.ilm.com/creating-dinosaurs-jurassic-park/",
+      ],
+    ],
+  },
+  {
+    year: "1995",
+    image: "computer-animation",
+    title: ["Pixar выпускает «Историю игрушек»", "Pixar releases Toy Story"],
+    body: [
+      "Первый полностью компьютерный анимационный полнометражный фильм Pixar строится вокруг 3D-моделей. Аниматоры задают ключевые позы цифровым персонажам, а RenderMan рассчитывает изображение каждого кадра. Оказалось, что такой процесс можно применить к фильму целиком.",
+      "Pixar’s Toy Story is the first fully computer-animated feature. Animators set key poses for digital characters, and RenderMan renders each frame. The production shows that this workflow can carry an entire feature.",
+    ],
+    sources: [
+      [
+        "Pixar · история студии",
+        "Pixar · Studio history",
+        "https://www.pixar.com/our-story",
+      ],
+      [
+        "Pixar · развитие RenderMan",
+        "Pixar · The evolution of RenderMan",
+        "https://renderman.pixar.com/the-evolution-of-renderman",
+      ],
+    ],
+  },
+  {
+    year: "2002",
+    image: "russian-ark",
+    title: [
+      "Цифровая съёмка выдерживает длинный дубль",
+      "Digital cinematography takes on the long take",
+    ],
+    body: [
+      "«Атака клонов» выходит после съёмок на цифровые HD-камеры. В том же году «Русский ковчег» Александра Сокурова показывают в Каннах. Его примерно полуторачасовой проход по Эрмитажу снят одним непрерывным дублем с записью на диск.",
+      "Attack of the Clones opens after being shot with digital HD cameras. The same year, Alexander Sokurov’s Russian Ark screens at Cannes. Its roughly 90-minute passage through the Hermitage was captured in a single uninterrupted take and recorded to disk.",
+    ],
+    sources: [
+      [
+        "Lucasfilm · цифровая съёмка",
+        "Lucasfilm · Digital cinema",
+        "https://www.lucasfilm.com/news/lucasfilm-originals-digital-cinema/",
+      ],
+      [
+        "Роттердамский кинофестиваль · «Русский ковчег»",
+        "International Film Festival Rotterdam · Russian Ark",
+        "https://iffr.com/en/iffr/2003/films/russian-ark",
+      ],
+    ],
+  },
+  {
+    year: "2007–2008",
+    image: "streaming",
+    title: [
+      "Онлайн-просмотр становится предметом переговоров",
+      "Online viewing becomes a bargaining issue",
+    ],
+    body: [
+      "Netflix добавляет просмотр через интернет к подписке с DVD. Осенью 2007 года начинается забастовка Гильдии сценаристов США, которая длится до февраля 2008-го. Среди вопросов переговоров — оплата работы и повторного использования материала в новых медиа.",
+      "Netflix adds online viewing to its DVD subscription. The Writers Guild of America strike begins in the fall of 2007 and lasts until February 2008. Negotiations include pay for writing and reuse in new media.",
+    ],
+    sources: [
+      [
+        "Netflix · запуск просмотра онлайн",
+        "Netflix · Streaming launch",
+        "https://about.netflix.com/en/news/netflix-offers-subscribers-the-option-of-instantly-watching-movies-on-their",
+      ],
+      [
+        "История переговоров WGA",
+        "WGA bargaining history",
+        "https://www.wga.org/the-guild/about-us/history/a-history-of-wga-contract-negotiations-and-gains",
+      ],
+    ],
+  },
+  {
+    year: "2009",
+    image: "performance-capture",
+    title: [
+      "«Аватар» переносит актёрскую игру в цифровой мир",
+      "Avatar brings actors’ performances into a digital world",
+    ],
+    body: [
+      "В «Аватаре» записывают движения тела и выражения лица актёров, а команда анимации переносит их на цифровых героев. Виртуальная камера позволяет режиссёру выбирать ракурс внутри компьютерной сцены уже во время работы на площадке.",
+      "Avatar captures actors’ body movement and facial expressions, which the animation team transfers to digital characters. A virtual camera lets the director frame the computer-generated scene while working on set.",
+    ],
+    sources: [
+      [
+        "Wētā FX · «Аватар»",
+        "Wētā FX · Avatar",
+        "https://www-ext.wetafx.co.nz/films/filmography/avatar",
+      ],
+      [
+        "Wētā FX · виртуальная площадка",
+        "Wētā FX · Virtual production",
+        "https://www.wetafx.co.nz/research-and-tech/technology/virtual-production",
+      ],
+    ],
+  },
+  {
+    year: "2019",
+    image: "virtual-production",
+    title: [
+      "Игровой движок становится частью съёмочной площадки",
+      "A game engine becomes part of the film set",
+    ],
+    body: [
+      "В «Мандалорце» часть сцен снимают внутри студии со светодиодными стенами. Unreal Engine меняет перспективу фона вместе с движением камеры, а экраны дают свет и отражения прямо на костюмах и реквизите.",
+      "Parts of The Mandalorian are shot on a stage surrounded by LED walls. Unreal Engine updates the background perspective as the camera moves, and the screens cast light and reflections onto costumes and props.",
+    ],
+    sources: [
+      [
+        "Industrial Light & Magic · StageCraft",
+        "Industrial Light & Magic · StageCraft",
+        "https://www.ilm.com/groundbreaking-led-stage-production-technology-created-for-hit-lucasfilm-series-the-mandalorian/",
+      ],
+    ],
+  },
+  {
+    year: "2020",
+    image: "parasite",
+    title: [
+      "«Паразиты» получают «Оскар» за лучший фильм",
+      "Parasite wins the Oscar for Best Picture",
+    ],
+    body: [
+      "Фильм Пон Джун-хо становится первой преимущественно неанглоязычной картиной, победившей в главной категории «Оскара». В тот же вечер он получает награды за режиссуру, оригинальный сценарий и международный фильм.",
+      "Bong Joon-ho’s film becomes the first predominantly non-English-language film to win Best Picture. It also takes home the awards for directing, original screenplay and international feature.",
+    ],
+    sources: [
+      [
+        "Киноакадемия · церемония 2020 года",
+        "The Academy · 2020 ceremony",
+        "https://www.oscars.org/oscars/ceremonies/2020",
+      ],
+    ],
+  },
+  {
+    year: "2022",
+    image: "ai-voice-vader",
+    title: [
+      "Архивные записи дают Вейдеру новые реплики",
+      "Archival recordings give Vader new lines",
+    ],
+    body: [
+      "В сериале «Оби-Ван Кеноби» Skywalker Sound и украинская Respeecher используют архивные записи Джеймса Эрла Джонса для создания новых реплик Дарта Вейдера. Актёр согласился на использование голоса и консультировал команду.",
+      "For Obi-Wan Kenobi, Skywalker Sound and Ukraine’s Respeecher use James Earl Jones’s archival recordings to create new Darth Vader dialogue. Jones consented to the use of his voice and advised the team.",
+    ],
+    sources: [
+      [
+        "Интервью звукорежиссёра Мэттью Вуда",
+        "Interview with sound editor Matthew Wood",
+        "https://www.vanityfair.com/hollywood/2022/09/darth-vaders-voice-emanated-from-war-torn-ukraine",
+      ],
+    ],
+  },
+  {
+    year: "2023",
+    image: "wga-agreement",
+    title: [
+      "Сценаристы закрепляют в договоре правила об ИИ",
+      "Writers negotiate AI terms in their contract",
+    ],
+    body: [
+      "После забастовки Гильдия сценаристов США договаривается со студиями о правилах применения ИИ. Студия не может требовать, чтобы автор пользовался ИИ, и обязана сообщить, если переданные автору материалы содержат сгенерированный текст.",
+      "After the strike, the Writers Guild of America reaches an agreement with studios on the use of AI. A company cannot require a writer to use AI and must disclose if material given to the writer includes AI-generated text.",
+    ],
+    sources: [
+      [
+        "Гильдия сценаристов США · договор об ИИ",
+        "Writers Guild of America · AI contract terms",
+        "https://www.wga.org/contracts/know-your-rights/artificial-intelligence",
+      ],
+    ],
+  },
+  {
+    year: "2024",
+    image: "ai-deaging-here",
+    title: [
+      "Актёры видят цифровое омоложение на площадке",
+      "Actors see digital de-aging on set",
+    ],
+    body: [
+      "В прокат выходит «Тогда. Сейчас. Потом» Роберта Земекиса. На съёмках Том Хэнкс и Робин Райт видели омоложенные лица на мониторе и могли сразу скорректировать игру. Финальные кадры дорабатывает команда визуальных эффектов.",
+      "Robert Zemeckis’s Here opens in cinemas. During filming, Tom Hanks and Robin Wright could see younger versions of their faces on a monitor and adjust their performances on the spot. The visual effects team refines the final shots.",
+    ],
+    sources: [
+      [
+        "SIGGRAPH · доклад команды фильма",
+        "SIGGRAPH · The film team’s presentation",
+        "https://s2025schedule.siggraph.org/index.html%3Fpost_type%3Dpage%26p%3D14%26id%3Dpros_126%26sess%3Dsess186.html",
+      ],
+    ],
+  },
+  {
+    year: "2025",
+    image: "ai-vfx-eternaut",
+    title: [
+      "«Поток» выигрывает «Оскар», генеративные эффекты попадают в «Этернавта»",
+      "Flow wins an Oscar and generative effects reach The Eternaut",
+    ],
+    body: [
+      "«Поток» Гинтса Зильбалодиса, сделанный с помощью Blender, получает «Оскар» за лучший анимационный фильм. В сериале «Этернавт» Netflix использует генеративный ИИ для обрушения здания в Буэнос-Айресе. По словам компании, это первый такой кадр в финальной версии её оригинального проекта.",
+      "Gints Zilbalodis’s Flow, made with Blender, wins the Academy Award for Animated Feature. Netflix uses generative AI for a building collapse in Buenos Aires in The Eternaut. The company calls it the first such shot to appear in the final cut of a Netflix original.",
+    ],
+    sources: [
+      [
+        "Киноакадемия · церемония 2025 года",
+        "The Academy · 2025 ceremony",
+        "https://www.oscars.org/oscars/ceremonies/2025",
+      ],
+      [
+        "Blender Conference · создание «Потока»",
+        "Blender Conference · Making Flow",
+        "https://conference.blender.org/2025/presentations/4110/",
+      ],
+      [
+        "Netflix · отчёт за второй квартал",
+        "Netflix · Second-quarter earnings interview",
+        "https://www.youtube.com/watch?v=HgCzA6BMSsA",
+      ],
+    ],
+  },
+  {
+    year: "2026",
+    image: "ai-oscars-rules",
+    title: [
+      "Киноакадемия уточняет правила об ИИ",
+      "The Academy clarifies its AI rules",
+    ],
+    body: [
+      "Киноакадемия США уточняет, что к 99-му «Оскару» допускаются сценарии, написанные людьми, и актёрские роли, исполненные людьми с их согласия. Netflix покупает InterPositive, проект Бена Аффлека, который разрабатывает инструменты ИИ для постпродакшена.",
+      "For the 99th Oscars, the Academy specifies that eligible scripts must be written by humans and acting roles must be performed by consenting humans. Netflix acquires InterPositive, Ben Affleck’s company developing AI tools for post-production.",
+    ],
+    sources: [
+      [
+        "Киноакадемия · правила 99-го «Оскара»",
+        "The Academy · Rules for the 99th Oscars",
+        "https://press.oscars.org/news/awards-rules-and-campaign-promotional-regulations-approved-99th-oscarsr",
+      ],
+      [
+        "Netflix · сделка с InterPositive",
+        "Netflix · InterPositive acquisition",
+        "https://about.netflix.com/en/news/why-interpositive-is-joining-netflix",
+      ],
+    ],
+  },
+];

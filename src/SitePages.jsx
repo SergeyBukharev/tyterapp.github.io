@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -12,6 +12,8 @@ import {
 import { t, useLanguage } from "./i18n.js";
 import SiteLayout from "./SiteLayout.jsx";
 import { BLOG_ARTICLES, BLOG_CATEGORIES } from "./site-content.js";
+
+const CinemaTimeline = lazy(() => import("./CinemaTimeline.jsx"));
 
 export function BlogPage({ article }) {
   const language = useLanguage();
@@ -27,62 +29,78 @@ export function BlogPage({ article }) {
     <SiteLayout
       page="blog"
       title={
-        language === "en" ? "The story starts here" : "История начинается здесь"
+        article?.timeline
+          ? copy(article.title)
+          : copy(["История начинается здесь", "The story starts here"])
       }
       description={
-        language === "en"
-          ? "Notes on screenplay format and working in Tyter. Find a useful idea and get back to your story."
-          : "Заметки о сценарном формате и работе в Tyter. Найдите полезную идею и вернитесь к своей истории."
+        article?.timeline
+          ? copy(article.summary)
+          : copy([
+              "Статьи о кино, сценарном формате и работе в Tyter.",
+              "Articles about cinema, screenplay format and working in Tyter.",
+            ])
       }
+      showActions={!article?.timeline}
       feedLabel={t("Блог Tyter")}
     >
-      <nav className="blog-categories" aria-label={t("Категории блога")}>
-        {BLOG_CATEGORIES.map(({ id, ru, en }) =>
-          article ? (
-            <a
-              key={id}
-              href={`/blog?category=${id}`}
-              aria-current={article.category === id ? "page" : undefined}
-            >
-              {language === "en" ? en : ru}
-            </a>
-          ) : (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={category === id}
-              onClick={() => setCategory(id)}
-            >
-              {language === "en" ? en : ru}
-            </button>
-          ),
-        )}
-      </nav>
+      {!article?.timeline && (
+        <nav className="blog-categories" aria-label={t("Категории блога")}>
+          {BLOG_CATEGORIES.map(({ id, ru, en }) =>
+            article ? (
+              <a
+                key={id}
+                href={`/blog?category=${id}`}
+                aria-current={article.category === id ? "page" : undefined}
+              >
+                {language === "en" ? en : ru}
+              </a>
+            ) : (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={category === id}
+                onClick={() => setCategory(id)}
+              >
+                {language === "en" ? en : ru}
+              </button>
+            ),
+          )}
+        </nav>
+      )}
       {article ? (
         <article className="blog-article">
           <a className="site-text-link" href="/blog">
             <ArrowLeft size={18} aria-hidden="true" />
             {t("Все статьи")}
           </a>
-          <span className="site-eyebrow">
-            {language === "en" ? "TYTER JOURNAL" : "ЖУРНАЛ TYTER"}
-          </span>
-          <h2>{copy(article.title)}</h2>
-          <p className="blog-article-lead">{copy(article.summary)}</p>
-          {article.sections.map(([heading, body], index) => (
-            <section key={index}>
-              <h3>{copy(heading)}</h3>
-              <p>{copy(body)}</p>
-            </section>
-          ))}
-          {article.source && (
-            <p className="blog-source">
-              {t("Подробнее о сценарном формате:")}{" "}
-              <a href={article.source.url} target="_blank" rel="noreferrer">
-                {article.source.label}
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </p>
+          {article.timeline ? (
+            <Suspense>
+              <CinemaTimeline copy={copy} />
+            </Suspense>
+          ) : (
+            <>
+              <span className="site-eyebrow">
+                {language === "en" ? "TYTER JOURNAL" : "ЖУРНАЛ TYTER"}
+              </span>
+              <h2>{copy(article.title)}</h2>
+              <p className="blog-article-lead">{copy(article.summary)}</p>
+              {article.sections.map(([heading, body], index) => (
+                <section key={index}>
+                  <h3>{copy(heading)}</h3>
+                  <p>{copy(body)}</p>
+                </section>
+              ))}
+              {article.source && (
+                <p className="blog-source">
+                  {t("Подробнее о сценарном формате:")}{" "}
+                  <a href={article.source.url} target="_blank" rel="noreferrer">
+                    {article.source.label}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </p>
+              )}
+            </>
           )}
         </article>
       ) : (
@@ -93,19 +111,23 @@ export function BlogPage({ article }) {
               href={`/blog/${item.slug}`}
               key={item.slug}
             >
-              <div
-                className={`blog-card-art is-${item.category}`}
-                aria-hidden="true"
-              >
-                <FileText size={62} />
-                <span>
-                  {item.category === "format"
-                    ? "INT. / EXT."
-                    : item.slug === "sohranenie-i-oflayn"
-                      ? ".TYT"
-                      : "A → B → C"}
-                </span>
-              </div>
+              {item.cover ? (
+                <img className="blog-card-cover" src={item.cover} alt="" />
+              ) : (
+                <div
+                  className={`blog-card-art is-${item.category}`}
+                  aria-hidden="true"
+                >
+                  <FileText size={62} />
+                  <span>
+                    {item.category === "format"
+                      ? "INT. / EXT."
+                      : item.slug === "sohranenie-i-oflayn"
+                        ? ".TYT"
+                        : "A → B → C"}
+                  </span>
+                </div>
+              )}
               <div className="blog-card-copy">
                 <span className="site-eyebrow">
                   {copy([

@@ -36,6 +36,7 @@ export default function SiteLayout({
   title,
   titleContent,
   description,
+  showActions = page !== "missing",
   children,
   feedRef,
   feedLabel,
@@ -134,7 +135,7 @@ export default function SiteLayout({
                 "Tyter помогает организовать сцены, карточки и детали истории, чтобы вы могли сосредоточиться на тексте.",
               )}
           </p>
-          {page !== "missing" && (
+          {showActions && (
             <div className="site-actions">
               <a className="site-button black" href="/free">
                 {t("Попробовать бесплатно")}

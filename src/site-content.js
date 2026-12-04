@@ -2,8 +2,21 @@ export const BLOG_CATEGORIES = [
   { id: "all", ru: "Все статьи", en: "All articles" },
   { id: "format", ru: "Сценарный формат", en: "Screenplay format" },
   { id: "workflow", ru: "Работа в Tyter", en: "Using Tyter" },
+  { id: "cinema", ru: "Кино", en: "Cinema" },
 ];
 export const BLOG_ARTICLES = [
+  {
+    slug: "istoriya-kino",
+    category: "cinema",
+    minutes: 8,
+    title: ["История кино", "A History of Cinema"],
+    summary: [
+      "От первых движущихся изображений до виртуальных студий и нейросетей. Ключевые годы, когда менялось то, как кино снимают, монтируют и смотрят.",
+      "From the first moving images to virtual stages and AI. The years that changed how films are made, edited and watched.",
+    ],
+    cover: "/brand/cinema-history.webp",
+    timeline: true,
+  },
   {
     slug: "standarty-v-kino",
     category: "format",
