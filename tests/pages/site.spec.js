@@ -191,9 +191,11 @@ test("film history is discoverable and reads as one chronological article", asyn
   const thumbnails = entries.locator(".cinema-timeline__thumbnail");
   await expect(thumbnails).toHaveCount(years.length);
   const urls = await thumbnails.evaluateAll((images) =>
-    images.map((image) => image.getAttribute("src")),
+    images.flatMap((image) =>
+      image.srcset.split(",").map((source) => source.trim().split(" ")[0]),
+    ),
   );
-  expect(new Set(urls).size).toBe(years.length);
+  expect(new Set(urls).size).toBe(years.length * 2);
   for (const url of urls) {
     const file = await request.head(url);
     expect(file.status(), url).toBe(200);
@@ -215,13 +217,21 @@ test("film history is discoverable and reads as one chronological article", asyn
     (await title.boundingBox()).x,
   );
 
-  await page.setViewportSize({ width: 360, height: 800 });
-  expect((await date.boundingBox()).y).toBeLessThan(
-    (await title.boundingBox()).y,
-  );
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    360,
-  );
+  expect((await thumbnails.first().boundingBox()).width).toBe(112);
+  for (const width of [320, 360, 430, 600]) {
+    await page.setViewportSize({ width, height: 800 });
+    const dateBox = await date.boundingBox();
+    const imageBox = await thumbnails.first().boundingBox();
+    const titleBox = await title.boundingBox();
+    expect(imageBox.y).toBeGreaterThanOrEqual(dateBox.y + dateBox.height);
+    expect(imageBox.x).toBeCloseTo(dateBox.x, 0);
+    expect(imageBox.width).toBeCloseTo(Math.min(titleBox.width, 420), 0);
+    expect(imageBox.height).toBeCloseTo((imageBox.width * 9) / 16, 0);
+    expect(imageBox.y + imageBox.height).toBeLessThan(titleBox.y);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  }
   await page.getByRole("button", { name: "ENG" }).click();
   await expect(
     page.getByRole("heading", { name: "A History of Cinema", level: 1 }),

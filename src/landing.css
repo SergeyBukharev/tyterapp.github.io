@@ -1172,12 +1172,11 @@ html.site-mode body {
     padding-inline-start: var(--timeline-gutter);
   }
   .cinema-timeline__meta {
-    flex-direction: row;
-    justify-content: space-between;
     padding-inline-end: 0;
   }
   .cinema-timeline__thumbnail {
-    width: min(104px, 44%);
+    width: 100%;
+    max-width: 420px;
   }
   .cinema-timeline__source {
     min-height: 44px;

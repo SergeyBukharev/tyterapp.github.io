@@ -7,13 +7,16 @@ export default function CinemaTimeline({ copy }) {
       <ol className="cinema-timeline" role="list">
         {CINEMA_TIMELINE.map(({ year, image, title, body, sources }) => {
           const date = typeof year === "string" ? year : copy(year);
+          const imagePath = `/brand/cinema-history/${image}`;
           return (
             <li key={date} className="cinema-timeline__entry">
               <div className="cinema-timeline__meta">
                 <span className="cinema-timeline__date">{date}</span>
                 <img
                   className="cinema-timeline__thumbnail"
-                  src={`/brand/cinema-history/${image}.webp`}
+                  src={`${imagePath}.webp`}
+                  srcSet={`${imagePath}.webp 320w, ${imagePath}-528.webp 528w`}
+                  sizes="auto, (max-width: 700px) min(420px, calc(100vw - 82px)), 112px"
                   alt=""
                   width="320"
                   height="180"
