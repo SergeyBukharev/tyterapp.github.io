@@ -1,6 +1,7 @@
 export const CINEMA_TIMELINE = [
   {
     year: ["Палеолит", "Paleolithic"],
+    image: "cave-fire",
     title: ["Движение на стенах пещеры", "Movement on cave walls"],
     body: [
       "Некоторые чёрные рисунки Шове датируют примерно 37–35 тысячами лет назад. На отдельных изображениях художники накладывали друг на друга контуры животных. В опыте с известняковыми пластинами из Монтастрюка мерцающий свет выделял линии по очереди, и фигуры казались движущимися. Такого ли эффекта добивались авторы рисунков, неизвестно.",
@@ -21,6 +22,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1878",
+    image: "muybridge",
     title: [
       "Мейбридж снимает галоп по фазам",
       "Muybridge photographs the gallop",
@@ -39,6 +41,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1892",
+    image: "optical-theater",
     title: ["Оптический театр Эмиля Рейно", "Émile Reynaud’s Théâtre Optique"],
     body: [
       "В парижском музее Гревен Рейно показывает публике рисованные истории. Он проецирует длинную ленту с изображениями, меняет темп и повторяет движения прямо во время сеанса.",
@@ -54,6 +57,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1895",
+    image: "lumiere",
     title: [
       "Люмьеры устраивают платный киносеанс",
       "The Lumières put on a paid film screening",
@@ -72,6 +76,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1901–1902",
+    image: "turner-color",
     title: [
       "Камера записывает естественный цвет",
       "The camera records natural color",
@@ -90,6 +95,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1906",
+    image: "kelly-gang",
     title: [
       "Игровое кино выходит на полный метр",
       "Narrative film goes feature-length",
@@ -113,6 +119,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1908",
+    image: "stenka-razin",
     title: [
       "«Фантасмагория» и «Понизовая вольница»",
       "Fantasmagorie and Stenka Razin",
@@ -136,6 +143,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1910-е",
+    image: "shot-script",
     title: [
       "Сценарий становится рабочим документом съёмок",
       "The script becomes a production document",
@@ -159,6 +167,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1912",
+    image: "starevich",
     title: [
       "Старевич снимает кукольную «Люканиду»",
       "Starevich animates The Beautiful Leukanida",
@@ -177,6 +186,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1920-е",
+    image: "kuleshov",
     title: [
       "Кулешов исследует смысл монтажной склейки",
       "Kuleshov tests what an edit can do",
@@ -195,6 +205,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1925",
+    image: "potemkin",
     title: [
       "Эйзенштейн строит действие монтажом",
       "Eisenstein builds action through montage",
@@ -213,6 +224,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1927",
+    image: "vitaphone",
     title: [
       "В кинотеатре слышно голос актёра",
       "Audiences hear the actor’s voice",
@@ -227,10 +239,16 @@ export const CINEMA_TIMELINE = [
         "American Film Institute Catalog",
         "https://catalog.afi.com/Film/1535-THE-JAZZ-SINGER",
       ],
+      [
+        "Заставка Vitaphone, 1927",
+        "Vitaphone title card, 1927",
+        "https://commons.wikimedia.org/wiki/File:Vitaphone_Corporation_Intertitle_(1927).png",
+      ],
     ],
   },
   {
     year: "1931",
+    image: "joinville-dubbing",
     title: [
       "Звуковое кино учится работать с языками",
       "Sound cinema learns to cross languages",
@@ -254,6 +272,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1935",
+    image: "technicolor",
     title: [
       "Цвет на протяжении всего фильма",
       "Color across an entire feature",
@@ -272,6 +291,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1936",
+    image: "soyuzmultfilm",
     title: [
       "Регулярный телеэфир и новая студия анимации",
       "Regular television and a new animation studio",
@@ -295,6 +315,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1940",
+    image: "chroma-key",
     title: [
       "Синий экран в «Багдадском воре»",
       "Blue screen in The Thief of Bagdad",
@@ -318,6 +339,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1950",
+    image: "rashomon",
     title: [
       "Куросава показывает одно дело с разных сторон",
       "Kurosawa shows one case from several sides",
@@ -336,6 +358,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1953",
+    image: "anamorphic",
     title: ["CinemaScope расширяет кадр", "CinemaScope widens the frame"],
     body: [
       "«Плащаница» знакомит массового зрителя с CinemaScope. Анаморфотная оптика сжимает широкий кадр по горизонтали при съёмке, а объектив проектора разворачивает его на экране. Широкую композицию можно было уместить на 35-миллиметровой плёнке.",
@@ -351,6 +374,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1958",
+    image: "hitchcock",
     title: [
       "Хичкок меняет перспективу в движении",
       "Hitchcock changes perspective during a shot",
@@ -369,6 +393,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1969",
+    image: "siggraph",
     title: [
       "У компьютерной графики появляется ACM SIGGRAPH",
       "ACM SIGGRAPH gives computer graphics a forum",
@@ -387,6 +412,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1970-е",
+    image: "commercial-tabletop",
     title: [
       "Телевидение закрепляет 30-секундный ролик",
       "Television makes the 30-second commercial a standard",
@@ -405,6 +431,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1976",
+    image: "steadicam",
     title: [
       "Steadicam освобождает камеру, VHS меняет просмотр",
       "Steadicam frees the camera and VHS changes viewing",
@@ -428,6 +455,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1981",
+    image: "mtv-music-video",
     title: [
       "MTV выводит клипы в ежедневный эфир",
       "MTV puts music videos into daily rotation",
@@ -446,6 +474,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1988",
+    image: "digital-puppetry",
     title: [
       "Актёр управляет цифровой куклой в реальном времени",
       "A performer controls a digital puppet in real time",
@@ -469,6 +498,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1993",
+    image: "digital-dinosaurs",
     title: [
       "В «Парке юрского периода» CGI встречается с аниматроникой",
       "Jurassic Park combines CGI and animatronics",
@@ -487,6 +517,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1995",
+    image: "computer-animation",
     title: ["Pixar выпускает «Историю игрушек»", "Pixar releases Toy Story"],
     body: [
       "Первый полностью компьютерный анимационный полнометражный фильм Pixar строится вокруг 3D-моделей. Аниматоры задают ключевые позы цифровым персонажам, а RenderMan рассчитывает изображение каждого кадра. Оказалось, что такой процесс можно применить к фильму целиком.",
@@ -507,6 +538,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2002",
+    image: "russian-ark",
     title: [
       "Цифровая съёмка выдерживает длинный дубль",
       "Digital cinematography takes on the long take",
@@ -530,6 +562,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2007–2008",
+    image: "streaming",
     title: [
       "Онлайн-просмотр становится предметом переговоров",
       "Online viewing becomes a bargaining issue",
@@ -553,6 +586,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2009",
+    image: "performance-capture",
     title: [
       "«Аватар» переносит актёрскую игру в цифровой мир",
       "Avatar brings actors’ performances into a digital world",
@@ -576,6 +610,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2019",
+    image: "virtual-production",
     title: [
       "Игровой движок становится частью съёмочной площадки",
       "A game engine becomes part of the film set",
@@ -594,6 +629,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2020",
+    image: "parasite",
     title: [
       "«Паразиты» получают «Оскар» за лучший фильм",
       "Parasite wins the Oscar for Best Picture",
@@ -612,6 +648,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2022",
+    image: "ai-voice-vader",
     title: [
       "Архивные записи дают Вейдеру новые реплики",
       "Archival recordings give Vader new lines",
@@ -630,6 +667,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2023",
+    image: "wga-agreement",
     title: [
       "Сценаристы закрепляют в договоре правила об ИИ",
       "Writers negotiate AI terms in their contract",
@@ -648,6 +686,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2024",
+    image: "ai-deaging-here",
     title: [
       "Актёры видят цифровое омоложение на площадке",
       "Actors see digital de-aging on set",
@@ -666,6 +705,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2025",
+    image: "ai-vfx-eternaut",
     title: [
       "«Поток» выигрывает «Оскар», генеративные эффекты попадают в «Этернавта»",
       "Flow wins an Oscar and generative effects reach The Eternaut",
@@ -694,6 +734,7 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2026",
+    image: "ai-oscars-rules",
     title: [
       "Киноакадемия уточняет правила об ИИ",
       "The Academy clarifies its AI rules",

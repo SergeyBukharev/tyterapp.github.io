@@ -188,6 +188,20 @@ test("film history is discoverable and reads as one chronological article", asyn
   const numberedYears = years.slice(1).map((year) => Number(year.slice(0, 4)));
   expect(numberedYears).toEqual([...numberedYears].sort((a, b) => a - b));
   expect(new Set(years).size).toBe(years.length);
+  const thumbnails = entries.locator(".cinema-timeline__thumbnail");
+  await expect(thumbnails).toHaveCount(years.length);
+  const urls = await thumbnails.evaluateAll((images) =>
+    images.map((image) => image.getAttribute("src")),
+  );
+  expect(new Set(urls).size).toBe(years.length);
+  for (const url of urls) {
+    const file = await request.head(url);
+    expect(file.status(), url).toBe(200);
+    expect(file.headers()["content-type"], url).toBe("image/webp");
+  }
+  await expect
+    .poll(() => thumbnails.first().evaluate((image) => image.naturalWidth))
+    .toBeGreaterThan(0);
   await expect(entries.filter({ hasNot: page.getByRole("link") })).toHaveCount(
     0,
   );

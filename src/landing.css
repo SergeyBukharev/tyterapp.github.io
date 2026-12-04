@@ -1098,8 +1098,25 @@ html.site-mode body {
   box-shadow: 0 0 0 4px var(--site-bg);
   transform: translateX(-4px);
 }
-.cinema-timeline__date {
+.cinema-timeline__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
   padding-inline-end: 12px;
+}
+.cinema-timeline__thumbnail {
+  display: block;
+  width: min(112px, 100%);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--site-soft);
+  box-shadow: 0 0 0 1px var(--site-border);
+}
+.cinema-timeline__date {
   color: var(--site-accent);
   font:
     700 clamp(16px, 1.7vw, 22px)/1.35 "Tyter Courier Prime",
@@ -1139,6 +1156,11 @@ html.site-mode body {
 .cinema-timeline__source svg {
   flex-shrink: 0;
 }
+.cinema-timeline__note {
+  margin: 8px 0 0;
+  color: var(--site-muted);
+  font-size: 14px;
+}
 @media (max-width: 700px) {
   .cinema-timeline {
     --timeline-date-width: 0px;
@@ -1146,8 +1168,16 @@ html.site-mode body {
   }
   .cinema-timeline__entry {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 8px;
+    row-gap: 12px;
     padding-inline-start: var(--timeline-gutter);
+  }
+  .cinema-timeline__meta {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-inline-end: 0;
+  }
+  .cinema-timeline__thumbnail {
+    width: min(104px, 44%);
   }
   .cinema-timeline__source {
     min-height: 44px;
