@@ -184,6 +184,7 @@ export async function writeSiteSeo(output) {
     "blog",
     "help",
     "design",
+    "ds/",
     "case",
     "license",
     "tytergraph",
