@@ -1,0 +1,146 @@
+{
+  "name": "Tyter UI",
+  "colorSpace": "oklch",
+  "colors": {
+    "carbon": {
+      "name": "Углерод",
+      "group": "neutral",
+      "hex": "#111111",
+      "oklch": "oklch(0.17763777 0 0)",
+      "description": "Панель и кнопка в покое"
+    },
+    "graphite": {
+      "name": "Графит",
+      "group": "neutral",
+      "hex": "#1A1B1D",
+      "oklch": "oklch(0.22188147 0.00416972 264.48307441)",
+      "description": "Поверхность редактора"
+    },
+    "coal": {
+      "name": "Уголь",
+      "group": "neutral",
+      "hex": "#222222",
+      "oklch": "oklch(0.25196475 0 0)",
+      "description": "Кнопка при наведении"
+    },
+    "slate": {
+      "name": "Сланец",
+      "group": "neutral",
+      "hex": "#333333",
+      "oklch": "oklch(0.32109251 0 0)",
+      "description": "Кнопка при нажатии"
+    },
+    "white": {
+      "name": "Белый",
+      "group": "neutral",
+      "hex": "#FFFFFF",
+      "oklch": "oklch(1 0 0)",
+      "description": "Иконки и основной текст на тёмном"
+    },
+    "ash": {
+      "name": "Пепельный",
+      "group": "neutral",
+      "hex": "#999999",
+      "oklch": "oklch(0.6829534 0 0)",
+      "description": "Вторичный текст на тёмном"
+    },
+    "scrollbar": {
+      "name": "Серый",
+      "group": "neutral",
+      "hex": "#666666",
+      "oklch": "oklch(0.51027835 0 0)",
+      "description": "Ползунок скроллбара"
+    },
+    "indigo": {
+      "name": "Индиго",
+      "group": "accent",
+      "hex": "#434FFF",
+      "oklch": "oklch(0.54104387 0.25465891 271.31850276)",
+      "description": "Активный инструмент"
+    },
+    "focus": {
+      "name": "Барвинок",
+      "group": "accent",
+      "hex": "#8992FF",
+      "oklch": "oklch(0.70106641 0.15834152 277.9164827)",
+      "description": "Клавиатурный фокус"
+    },
+    "mint": {
+      "name": "Мята",
+      "group": "accent",
+      "hex": "#80FF97",
+      "oklch": "oklch(0.90239543 0.18149027 147.85621987)",
+      "description": "Ссылки и ссылки на компоненты на тёмных поверхностях, метки компонентов сценария"
+    },
+    "mint-on-light": {
+      "name": "Тёмная мята",
+      "group": "accent",
+      "hex": "#176737",
+      "oklch": "oklch(0.45458831 0.10780929 152.10761730)",
+      "description": "Ссылки и ссылки на компоненты на светлых поверхностях"
+    },
+    "ember": {
+      "name": "Мандарин",
+      "group": "accent",
+      "hex": "#FF6831",
+      "oklch": "oklch(0.70033296 0.19601462 39.01391966)",
+      "description": "Акцент медиафайлов"
+    },
+    "hover": {
+      "name": "Светлый индиго",
+      "group": "accent",
+      "hex": "#5362FF",
+      "oklch": "oklch(0.57976863 0.23030577 272.68217452)",
+      "description": "Наведение на основное цветное действие"
+    },
+    "violet": {
+      "name": "Фиолетовый",
+      "group": "accent",
+      "hex": "#8A38F5",
+      "oklch": "oklch(0.56093235 0.25739131 296.70403082)",
+      "description": "Дополнительный акцент палитры Tyter"
+    },
+    "black": {
+      "name": "Чёрный",
+      "group": "surface",
+      "hex": "#000000",
+      "oklch": "oklch(0 0 0)",
+      "description": "Основание многослойных панелей"
+    },
+    "pale": {
+      "name": "Бумага",
+      "group": "surface",
+      "hex": "#F6F5F1",
+      "oklch": "oklch(0.96980693 0.0054083 95.09953788)",
+      "description": "Светлая страница сценария"
+    },
+    "print": {
+      "name": "Чернила",
+      "group": "surface",
+      "hex": "#171719",
+      "oklch": "oklch(0.20548142 0.00392289 286.04946037)",
+      "description": "Текст на светлой странице"
+    },
+    "soft": {
+      "name": "Серебро",
+      "group": "surface",
+      "hex": "#C4C5C8",
+      "oklch": "oklch(0.82353414 0.00430792 271.36041663)",
+      "description": "Подписи на тёмной поверхности"
+    },
+    "hairline": {
+      "name": "Разделитель",
+      "group": "surface",
+      "hex": "#FFFFFF26",
+      "oklch": "oklch(1 0 0 / 0.14901961)",
+      "description": "Белый слой с непрозрачностью 15 %"
+    },
+    "veil": {
+      "name": "Затемнение",
+      "group": "surface",
+      "hex": "#000000B3",
+      "oklch": "oklch(0 0 0 / 0.70196078)",
+      "description": "Чёрный слой с непрозрачностью 70 %"
+    }
+  }
+}
