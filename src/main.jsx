@@ -8,12 +8,13 @@ import HouseSnapshotPage from "./HouseSnapshotPage.jsx";
 import TelegramPage from "./TelegramPage.jsx";
 import TelegraphPage from "./TelegraphPage.jsx";
 import { houseSnapshotScene } from "./house-snapshot.js";
-import { BlogPage, HelpPage } from "./SitePages.jsx";
+import { HelpPage } from "./SitePages.jsx";
 import DesignPage from "./DesignPage.jsx";
 import LegalPage from "./LegalPage.jsx";
 import { loadCasePage } from "./case-loader.js";
 import CaseLoading from "./CaseLoading.jsx";
-import { BLOG_ARTICLES, SITE_ROUTES } from "./site-content.js";
+import { SITE_ROUTES } from "./site-content.js";
+import { BLOG_ROUTE } from "./blog-content.js";
 import { EditionContext } from "./edition.js";
 import { readEditorPreferences } from "./editor-preferences.js";
 import "./minimal.css";
@@ -34,6 +35,7 @@ import "./house-snapshot.css";
 const desktop =
   location.protocol === "tyter:" && window.tyterDesktop?.edition === "pro";
 const CasePage = lazy(loadCasePage);
+const BlogPage = lazy(() => import("./BlogPage.jsx"));
 const pathname = location.pathname.replace(/\/+$/, "") || "/";
 if (!desktop && pathname === "/pay") location.replace("/beta");
 if (!desktop && pathname === "/telegraph")
@@ -42,10 +44,11 @@ const webPro = ["/pro", "/beta"].includes(pathname);
 const editor = desktop || ["/free", "/app"].includes(pathname) || webPro;
 const housePage = pathname === "/house" || !!houseSnapshotScene(pathname);
 document.documentElement.dataset.theme = readEditorPreferences().theme;
-const article = BLOG_ARTICLES.find(({ slug }) => pathname === `/blog/${slug}`);
+const blog = pathname === "/blog" || BLOG_ROUTE.test(pathname);
 const notFound =
   !editor &&
   !housePage &&
+  !blog &&
   !["/", "/pay", ...SITE_ROUTES.map((path) => `/${path}`)].includes(pathname);
 if (!editor) {
   document.documentElement.classList.add("site-mode");
@@ -84,8 +87,10 @@ createRoot(document.getElementById("root")).render(
       </Suspense>
     ) : pathname === "/help" ? (
       <HelpPage />
-    ) : pathname === "/blog" || article ? (
-      <BlogPage article={article} />
+    ) : blog ? (
+      <Suspense fallback={null}>
+        <BlogPage />
+      </Suspense>
     ) : (
       <LandingPage alternate={pathname === "/b"} />
     )}

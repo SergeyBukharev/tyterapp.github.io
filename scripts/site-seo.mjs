@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { BLOG_ARTICLES } from "../src/site-content.js";
+import { articleVersion } from "../src/blog-content.js";
 import { SITE_ORIGIN as origin } from "../src/site-origin.js";
 import {
   HOUSE_SNAPSHOT_SCENES,
@@ -14,9 +14,10 @@ const escape = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
-export function pageMetadata(html, route = "") {
+export function pageMetadata(html, route = "", articles = []) {
   const telegraph = ["telegraph", "tytergraph"].includes(route);
-  const article = BLOG_ARTICLES.find(({ slug }) => route === `blog/${slug}`);
+  const entry = articles.find(({ slug }) => route === "blog/" + slug);
+  const article = entry && articleVersion(entry, "ru");
   const houseScene = houseSnapshotScene(`/${route}`);
   const house = route === "house" || !!houseScene;
   const pages = {
@@ -78,7 +79,7 @@ export function pageMetadata(html, route = "") {
     ],
   };
   const [title, description] = article
-    ? [`${article.title[0]} — Tyter`, article.summary[0]]
+    ? [`${article.title} — Tyter`, article.summary]
     : pages[house ? "house" : telegraph ? "tytergraph" : route] || pages.free;
   const url =
     origin +
@@ -106,11 +107,11 @@ export function pageMetadata(html, route = "") {
           : "Домик OiiA в Tyter";
   html = html.replace(
     /<title>[\s\S]*?<\/title>/,
-    `<title>${escape(title)}</title>`,
+    () => `<title>${escape(title)}</title>`,
   );
   html = html.replace(
     /(<meta\s+name="description"\s+content=")[^"]*("\s*\/>)/,
-    `$1${escape(description)}$2`,
+    (_, before, after) => before + escape(description) + after,
   );
   for (const [key, value] of Object.entries({
     "og:title": title,
@@ -139,7 +140,7 @@ export function pageMetadata(html, route = "") {
       new RegExp(
         `(<meta\\s+(?:property|name)="${key}"\\s+content=")[^"]*("\\s*\\/>)`,
       ),
-      `$1${escape(value)}$2`,
+      (_, before, after) => before + escape(value) + after,
     );
   html = html.replace(
     /(<link rel="canonical" href=")[^"]*("\s*\/>)/,
@@ -175,7 +176,7 @@ export function pageMetadata(html, route = "") {
   return html;
 }
 
-export async function writeSiteSeo(output) {
+export async function writeSiteSeo(output, articles) {
   const index = path.join(output, "index.html");
   await writeFile(index, pageMetadata(await readFile(index, "utf8")));
   const urls = [
@@ -188,7 +189,7 @@ export async function writeSiteSeo(output) {
     "case",
     "license",
     "tytergraph",
-    ...BLOG_ARTICLES.map(({ slug }) => `blog/${slug}`),
+    ...articles.map(({ slug }) => "blog/" + slug),
   ];
   await writeFile(
     path.join(output, "sitemap.xml"),

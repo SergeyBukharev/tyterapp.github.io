@@ -4,6 +4,7 @@ import { stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createWebProHandler } from "./web-pro.mjs";
+import { BLOG_ROUTE } from "../src/blog-content.js";
 import { SITE_ROUTES } from "../src/site-content.js";
 import { houseSnapshotScene } from "../src/house-snapshot.js";
 import { createTelegramHandler } from "./telegram-share.mjs";
@@ -16,6 +17,7 @@ const mime = {
   ".mp4": "video/mp4",
   ".html": "text/html; charset=utf-8",
   ".webmanifest": "application/manifest+json; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".svg": "image/svg+xml",
@@ -62,7 +64,9 @@ createServer(async (req, res) => {
                 "/beta",
                 "/dildamode",
                 ...SITE_ROUTES.map((path) => `/${path}`),
-              ].includes(pathname) || houseSnapshotScene(pathname)
+              ].includes(pathname) ||
+              BLOG_ROUTE.test(pathname) ||
+              houseSnapshotScene(pathname)
             ? pathname.slice(1) + "/index.html"
             : pathname.slice(1);
       const target = path.resolve(site, relative);

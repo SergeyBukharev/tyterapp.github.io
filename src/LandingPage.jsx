@@ -1,3 +1,4 @@
+import LandingBlog from "./LandingBlog.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Check, Minus } from "lucide-react";
 import { t, useLanguage } from "./i18n.js";
@@ -283,6 +284,7 @@ export default function LandingPage({ alternate = false }) {
           <ProLink alternate={alternate} />
         </div>
       </section>
+      {!alternate && <LandingBlog />}
     </SiteLayout>
   );
 }
