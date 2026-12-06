@@ -4,6 +4,7 @@ import { localFilesPlugin } from "./local-files-plugin.js";
 import { webProPlugin } from "./web-pro-plugin.js";
 import { offlineEditorPlugin } from "./scripts/offline-editor-plugin.mjs";
 import { frozenDildaModePlugin } from "./scripts/frozen-dildamode-plugin.mjs";
+import { blogPlugin } from "./scripts/blog-plugin.mjs";
 export default defineConfig({
   plugins: [
     frozenDildaModePlugin(),
@@ -11,6 +12,7 @@ export default defineConfig({
     webProPlugin(),
     localFilesPlugin(),
     offlineEditorPlugin(),
+    blogPlugin(),
   ],
   server: {
     fs: {
