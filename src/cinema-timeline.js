@@ -282,6 +282,27 @@ export const CINEMA_TIMELINE = [
     ],
   },
   {
+    year: "1923",
+    image: "phonofilm",
+    title: ["«Фонофильм» Ли де Фореста", "Lee de Forest’s Phonofilm"],
+    body: [
+      "В апреле в нью-йоркском кинотеатре «Риволи» Ли де Форест показывает короткие фильмы с эстрадными номерами. Голоса и музыка записаны на той же плёнке, что и изображение. Вдоль края кадров тянется полоска из светлых и тёмных штрихов. При показе луч света и фотоэлемент превращают эту дорожку обратно в звуковой сигнал.",
+      "In April, Lee de Forest screens a program of vaudeville shorts at the Rivoli Theatre in New York. Voices and music share the film strip with the pictures. A narrow band of light and dark marks runs alongside the frames. During projection, a beam of light and a photoelectric cell turn the pattern back into an audio signal.",
+    ],
+    sources: [
+      [
+        "Библиотека Конгресса · показ в «Риволи»",
+        "Library of Congress · The Rivoli screening",
+        "https://www.loc.gov/collections/silent-film-scores-and-arrangements/articles-and-essays/a-warming-flame/",
+      ],
+      [
+        "Эстрадные номера на звуковой плёнке",
+        "Vaudeville on sound film",
+        "https://blogs.loc.gov/now-see-hear/2016/03/10th-orphan-film-symposium-april-6-9-2016-early-film-sound/",
+      ],
+    ],
+  },
+  {
     year: "1925",
     image: "potemkin",
     title: [
@@ -325,6 +346,27 @@ export const CINEMA_TIMELINE = [
     ],
   },
   {
+    year: "1928",
+    image: "tagefon",
+    title: ["Павел Тагер показывает «Тагефон»", "Pavel Tager demonstrates Tagefon"],
+    body: [
+      "В марте в Москве Павел Тагер публично показывает звуковой киноролик. Над системой «Тагефон» он работает с 1926 года. Звук управляет яркостью света, который оставляет на плёнке дорожку рядом с изображением. В 1929 году команда Тагера выносит аппаратуру на улицы Москвы и снимает кинохронику с синхронным звуком.",
+      "In March, Pavel Tager gives a public screening in Moscow using Tagefon, the system he began developing in 1926. Sound controls the intensity of a light beam that records a track beside the pictures on the film. In 1929, Tager’s team takes the equipment onto the streets of Moscow to film newsreel footage with synchronized sound.",
+    ],
+    sources: [
+      [
+        "Летопись МГУ · Павел Тагер",
+        "Moscow State University · Pavel Tager",
+        "https://letopis.msu.ru/node/7783",
+      ],
+      [
+        "РГАЛИ · съёмки звуковой кинохроники",
+        "Russian State Archive of Literature and Art · Sound newsreels",
+        "https://rgali.ru/news-new/846",
+      ],
+    ],
+  },
+  {
     year: "1931",
     image: "joinville-dubbing",
     title: [
@@ -332,8 +374,8 @@ export const CINEMA_TIMELINE = [
       "Sound cinema learns to cross languages",
     ],
     body: [
-      "На Universal снимают испаноязычного «Дракулу» с другим составом актёров на тех же декорациях, что и английскую версию. Параллельно студии пробуют дубляж. В СССР выходит «Путёвка в жизнь» Николая Экка со звуком, записанным на плёнку по системе Павла Тагера.",
-      "At Universal, a different cast makes a Spanish-language version of Drácula on the same sets as the English-language film. Studios are also experimenting with dubbing. In the Soviet Union, Nikolai Ekk’s Road to Life is released with sound recorded on film using Pavel Tager’s system.",
+      "На Universal снимают испаноязычного «Дракулу» с другим составом актёров на тех же декорациях, что и английскую версию. Параллельно студии пробуют дубляж. В СССР выходит «Путёвка в жизнь» Николая Экка. Звук к фильму записали по системе «Тагефон».",
+      "At Universal, a different cast makes a Spanish-language version of Drácula on the same sets as the English-language film. Studios are also experimenting with dubbing. In the Soviet Union, Nikolai Ekk’s Road to Life opens with a soundtrack recorded using Tagefon.",
     ],
     sources: [
       [
