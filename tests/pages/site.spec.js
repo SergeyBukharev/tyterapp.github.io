@@ -189,8 +189,10 @@ test("film history is discoverable and reads as one chronological article", asyn
   expect(years).toContain("1895");
   expect(years).toContain("1995");
   expect(years.at(-1)).toBe("2026");
-  expect(years[0]).toBe("Палеолит");
-  const numberedYears = years.slice(1).map((year) => Number(year.slice(0, 4)));
+  expect(years.slice(0, 7)).toEqual([
+    "Палеолит", "IV век до н. э.", "1376", "1599", "1832–1833", "1853", "1878",
+  ]);
+  const numberedYears = years.slice(2).map((year) => Number.parseInt(year, 10));
   expect(numberedYears).toEqual([...numberedYears].sort((a, b) => a - b));
   expect(new Set(years).size).toBe(years.length);
   const thumbnails = entries.locator(".cinema-timeline__thumbnail");
@@ -242,4 +244,27 @@ test("film history is discoverable and reads as one chronological article", asyn
     page.getByRole("heading", { name: "A History of Cinema", level: 1 }),
   ).toBeVisible();
   await expect(entries.last().getByRole("heading")).toContainText("Academy");
+  await expect(entries.nth(1)).toContainText("Theater at Epidaurus");
+  await expect(entries.nth(2)).toContainText("York Mystery Plays");
+  await expect(entries.nth(3)).toContainText("Shakespeare’s Globe Theatre");
+});
+
+test("the English Paleolithic label clears the timeline marker on desktop", async ({ page }) => {
+  await page.goto("/blog/istoriya-kino/");
+  await page.getByRole("button", { name: "ENG" }).click();
+  const date = page.getByText("Paleolithic", { exact: true });
+  await expect(date).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [768, 1024, 1440, 2048]) {
+    await page.setViewportSize({ width, height: 900 });
+    const clearance = await date.evaluate((element) => {
+      const entry = element.closest("li");
+      const marker = getComputedStyle(entry, "::after");
+      const markerCenter = entry.getBoundingClientRect().left + parseFloat(marker.left);
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return markerCenter - range.getBoundingClientRect().right;
+    });
+    expect(clearance, `Clearance at ${width}px`).toBeGreaterThanOrEqual(12);
+  }
 });

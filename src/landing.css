@@ -1058,7 +1058,8 @@ html.site-mode body {
   vertical-align: middle;
 }
 .cinema-timeline {
-  --timeline-date-width: clamp(108px, 10vw, 144px);
+  --timeline-date-size: clamp(16px, 1.7vw, 22px);
+  --timeline-date-width: max(128px, calc(8 * var(--timeline-date-size)));
   --timeline-gutter: 24px;
   list-style: none;
   margin: 0;
@@ -1119,7 +1120,7 @@ html.site-mode body {
 .cinema-timeline__date {
   color: var(--site-accent);
   font:
-    700 clamp(16px, 1.7vw, 22px)/1.35 "Tyter Courier Prime",
+    700 var(--timeline-date-size)/1.35 "Tyter Courier Prime",
     Courier,
     monospace;
   font-variant-numeric: tabular-nums;

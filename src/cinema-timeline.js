@@ -21,6 +21,84 @@ export const CINEMA_TIMELINE = [
     ],
   },
   {
+    year: ["IV век до н. э.", "4th century BCE"],
+    image: "epidaurus",
+    title: ["Театр в Эпидавре", "Theater at Epidaurus"],
+    body: [
+      "На склоне у святилища Асклепия строят театр. Каменные ряды расходятся полукругом вокруг площадки, где проходят драматические представления, музыкальные состязания и чтения стихов.",
+      "A theater is built on the hillside near the sanctuary of Asclepius. Stone seating fans out in a semicircle around the space used for plays, musical contests and poetry readings.",
+    ],
+    sources: [
+      [
+        "Древнегреческие театры · ЮНЕСКО",
+        "Ancient Greek Theaters · UNESCO",
+        "https://whc.unesco.org/en/tentativelists/5869/",
+      ],
+    ],
+  },
+  {
+    year: "1376",
+    image: "york-mysteries",
+    title: ["Йоркские мистерии", "The York Mystery Plays"],
+    body: [
+      "К 1376 году в Йорке уже разыгрывали на улицах цикл библейских историй. Каждый ремесленный цех отвечал за свой эпизод. Актёры играли его на повозке, а затем переезжали к следующим зрителям.",
+      "By 1376, York’s craft guilds were staging a cycle of biblical plays in the streets. Each guild took charge of an episode. Its actors performed on a wagon, then moved on to the next audience.",
+    ],
+    sources: [
+      ["История йоркских мистерий", "History of York · The Mystery Plays", "https://www.historyofyork.org.uk/timeline/medieval/the-mystery-plays"],
+      ["Постановка 2014 года · фото Roger W. Haworth", "2014 performance · photo by Roger W. Haworth", "https://commons.wikimedia.org/wiki/File:Barbers%27_Baptism_147274.jpg"],
+      ["Фрагмент фото · CC BY-SA 4.0", "Photo crop · CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+    ],
+  },
+  {
+    year: "1599",
+    image: "globe",
+    title: ["Театр Шекспира «Глобус»", "Shakespeare’s Globe Theatre"],
+    body: [
+      "Труппа, для которой пишет Уильям Шекспир, открывает в Лондоне собственный театр. Одним из первых спектаклей «Глобуса», вероятно, был «Юлий Цезарь».",
+      "The company William Shakespeare writes for opens its own theater in London. Julius Caesar was probably one of the first plays performed at the Globe.",
+    ],
+    sources: [
+      [
+        "Архив театра «Глобус»",
+        "Shakespeare’s Globe · Theatre Archive",
+        "https://www.shakespearesglobe.com/discover/about-us/globe-theatre/",
+      ],
+    ],
+  },
+  {
+    year: "1832–1833",
+    image: "phenakistoscope",
+    title: ["Фенакистископ", "The Phenakistoscope"],
+    body: [
+      "Жозеф Плато и Симон Штампфер независимо создают оптические диски. Когда зритель смотрит через прорези вращающегося диска на отражение в зеркале, последовательные рисунки сливаются в короткое повторяющееся движение.",
+      "Joseph Plateau and Simon Stampfer independently devise optical discs. When viewers look through the slits of the spinning disc at its reflection in a mirror, a sequence of drawings appears as a brief, repeating motion.",
+    ],
+    sources: [
+      [
+        "Коллекция Музея науки",
+        "Science Museum Group Collection",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8448570/phenakistoscope-disc-of-a-man-pirouetting",
+      ],
+    ],
+  },
+  {
+    year: "1853",
+    image: "camera-obscura",
+    title: ["Камера-обскура в Эдинбурге", "Edinburgh’s Camera Obscura"],
+    body: [
+      "Мария Тереза Шорт открывает обсерваторию на Каслхилле. Оптика на крыше проецирует изображение города на стол в затемнённой комнате. Посетители видят улицы Эдинбурга в реальном времени.",
+      "Maria Theresa Short opens her observatory on Castlehill. Optics on the roof project a view of the city onto a table in a darkened room. Visitors can watch Edinburgh’s streets in real time.",
+    ],
+    sources: [
+      [
+        "История эдинбургской камеры-обскуры",
+        "History of Edinburgh’s Camera Obscura",
+        "https://www.camera-obscura.co.uk/article/170th-birthday/",
+      ],
+    ],
+  },
+  {
     year: "1878",
     image: "muybridge",
     title: [
