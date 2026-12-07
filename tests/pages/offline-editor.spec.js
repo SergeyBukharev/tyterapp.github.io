@@ -21,7 +21,7 @@ test("the installed editor reloads offline, keeps document changes and loads the
     );
     sessionStorage.setItem("offline-seeded", "yes");
   }, doc);
-  await page.goto("/beta");
+  await page.goto("/pro");
   await expect(page.locator(".screenplay-editor")).toBeVisible();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;

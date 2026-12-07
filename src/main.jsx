@@ -37,7 +37,7 @@ const desktop =
 const CasePage = lazy(loadCasePage);
 const BlogPage = lazy(() => import("./BlogPage.jsx"));
 const pathname = location.pathname.replace(/\/+$/, "") || "/";
-if (!desktop && pathname === "/pay") location.replace("/beta");
+if (!desktop && pathname === "/pay") location.replace("/pro");
 if (!desktop && pathname === "/telegraph")
   location.replace(`/tytergraph/${location.search}${location.hash}`);
 const webPro = ["/pro", "/beta"].includes(pathname);

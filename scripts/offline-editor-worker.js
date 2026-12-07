@@ -1,7 +1,7 @@
 /* CACHE and RESOURCES are generated from the published build. */
 const PREFIX = "tyter-editor-";
 const resourcePaths = new Set(RESOURCES);
-const editorPaths = new Set(["/beta", "/pro", "/app", "/free"]);
+const editorPaths = new Set(["/pro", "/app", "/free"]);
 
 async function videoRange(response, range) {
   const match = /^bytes=(\d*)-(\d*)$/i.exec(range.trim());

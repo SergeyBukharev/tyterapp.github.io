@@ -31,7 +31,7 @@ test("XLSX shot report can load its exporter for the first time offline", async 
     localStorage.setItem("tyter.active", document.id);
     localStorage.setItem("tyter.language.v1", "ru");
   }, document);
-  await page.goto("/beta");
+  await page.goto("/pro");
   await expect(page.locator(".screenplay-editor")).toBeVisible();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;

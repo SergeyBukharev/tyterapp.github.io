@@ -80,7 +80,7 @@ test("Pages serves the landing and direct editor routes without an API", async (
       page.getByRole("textbox", { name: "Screenplay editor" }),
     ).toBeVisible();
   }
-  for (const route of ["/beta", "/beta/", "/pro/"]) {
+  for (const route of ["/pro", "/pro/", "/pay"]) {
     const response = await page.goto(route);
     expect(response.status()).toBe(200);
     await expect(
@@ -90,6 +90,11 @@ test("Pages serves the landing and direct editor routes without an API", async (
     await expect(
       page.getByRole("heading", { name: "Вход в Pro" }),
     ).toBeVisible();
+  }
+  for (const route of ["/beta", "/beta/"]) {
+    expect((await page.goto(route)).status()).toBe(200);
+    await expect(page.locator(".workbench")).toHaveAttribute("data-mode", "beta");
+    await expect(page.getByRole("main", { name: "Рабочий холст" })).toBeVisible();
   }
   const codes = await request.get("/codes-for-pro.txt");
   expect(codes.status()).toBe(200);
