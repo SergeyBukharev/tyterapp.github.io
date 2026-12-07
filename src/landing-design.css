@@ -1,0 +1,294 @@
+/* Tyter UI palette and type scale used by /ds. */
+@font-face {
+  font-family: "Tyter Manrope";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/brand/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Tyter Manrope";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/brand/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root.site-mode:has(.site-landing, .not-found) {
+  --site-bg: #f6f5f1;
+  --site-ink: #171719;
+  --site-muted: #5b5b60;
+  --site-soft: #eae8ef;
+  --site-card: #fff;
+  --site-border: #17171923;
+  --site-accent: #434fff;
+  --site-accent-soft: #e6e7ff;
+}
+
+:root.site-mode[data-theme="dark"]:has(.site-landing, .not-found) {
+  --site-bg: #111;
+  --site-ink: #fff;
+  --site-muted: #c4c5c8;
+  --site-soft: #333;
+  --site-card: #222;
+  --site-border: #ffffff26;
+  --site-accent: #a6adff;
+  --site-accent-soft: #24264c;
+}
+
+:is(.site-landing, .not-found) {
+  --site-control-radius: 12px;
+  --site-panel-radius: 20px;
+  font-family: "Tyter Manrope", system-ui, sans-serif;
+}
+
+.site-landing .site-nav {
+  padding: 6px;
+  gap: 4px;
+  border-radius: calc(var(--site-control-radius) + 6px);
+  background: var(--site-card);
+}
+
+.site-landing .site-nav nav a {
+  min-height: 44px;
+  padding-inline: clamp(8px, 1.1vw, 16px);
+  border-radius: var(--site-control-radius);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.site-landing .site-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--site-control-radius);
+}
+
+.site-landing :is(.site-feature, .site-comparison) {
+  border-radius: var(--site-panel-radius);
+  background: var(--site-card);
+}
+
+.site-landing .site-feature-media {
+  border-radius: calc(var(--site-panel-radius) - 6px);
+}
+
+.site-landing .site-intro p,
+.site-landing .site-feature-copy p {
+  color: var(--site-muted);
+}
+
+.site-landing .site-footer {
+  gap: 12px;
+  font-size: 14px;
+}
+
+.site-landing .site-button.black {
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: var(--site-control-radius);
+  background: #222;
+  box-shadow: inset 0 -2px 4px #0006;
+  font:
+    600 16px/22px "Tyter Manrope",
+    system-ui,
+    sans-serif;
+}
+
+.site-landing .site-button.black:hover {
+  background: #333;
+}
+
+.site-landing :is(.site-controls .language-switch button, .site-theme) {
+  min-height: 44px;
+  border-radius: var(--site-control-radius);
+  font-size: 14px;
+}
+
+.site-landing .site-controls .language-switch {
+  border-radius: calc(var(--site-control-radius) + 4px);
+}
+
+.site-landing .site-accent-button {
+  --site-accent-x: 50%;
+  --site-accent-y: 50%;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 7px 12px 7px 7px;
+  border: 1px solid #a49aff4d;
+  border-radius: var(--site-control-radius);
+  background: #353285;
+  background:
+    radial-gradient(
+      ellipse at 9% -75% in oklch,
+      oklch(58% 0.18 220 / 0.65),
+      transparent 60%
+    ),
+    linear-gradient(
+      112deg in oklch,
+      oklch(39% 0.155 253),
+      oklch(43% 0.2 277) 48%,
+      oklch(39% 0.19 306)
+    );
+  box-shadow:
+    inset 0 -2px 4px #0005,
+    0 9px 23px -13px #000b;
+  color: white;
+  font:
+    600 16px/22px "Tyter Manrope",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.site-accent-button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  border-color: #a49aff;
+}
+
+.site-accent-button__content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-accent-button__icon {
+  display: grid;
+  flex: 0 0 32px;
+  height: 32px;
+  place-items: center;
+  background: #111;
+  border-radius: 8px;
+}
+
+.site-accent-button__effect,
+.site-accent-button__effect canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.site-accent-button__effect {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.site-accent-button__effect canvas {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+.site-accent-button__effect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 70% 150% at var(--site-accent-x) var(--site-accent-y),
+    #a8a5ff66,
+    transparent 74%
+  );
+  transition: opacity 240ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-accent-button:hover .site-accent-button__effect::after {
+    opacity: 1;
+  }
+}
+
+.site-products {
+  position: relative;
+  z-index: 2;
+  flex-basis: 100%;
+}
+
+.site-products__trigger,
+.site-products__panel {
+  width: min(100%, 248px);
+}
+
+.site-products__chevron {
+  margin-inline-start: auto;
+}
+
+.site-products__trigger[aria-expanded="true"] .site-products__chevron {
+  transform: rotate(180deg);
+}
+
+.site-products__panel {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(100% + 8px);
+  padding: 4px;
+  border: 1px solid var(--site-border);
+  border-radius: 16px;
+  background: var(--site-card);
+  box-shadow: 0 6px 18px #0003;
+}
+
+.site-products__panel[hidden] {
+  display: none;
+}
+
+.site-products__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--site-control-radius);
+}
+
+.site-products__link:is(:hover, :focus-visible) {
+  background: var(--site-soft);
+}
+
+.site-products__link strong,
+.site-products__link small {
+  display: block;
+}
+
+.site-products__link strong {
+  font-size: 16px;
+}
+
+.site-products__link small {
+  color: var(--site-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .site-products__panel {
+    position: static;
+    margin-top: 8px;
+  }
+
+  .site-products__chevron {
+    transform: rotate(180deg);
+  }
+
+  .site-products__trigger[aria-expanded="true"] .site-products__chevron {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-accent-button {
+    transition: none;
+  }
+}

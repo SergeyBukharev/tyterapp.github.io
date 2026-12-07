@@ -1255,16 +1255,6 @@ html.site-mode body {
   font-size: 16px;
   line-height: 1.6;
 }
-.site-notfound-content {
-  padding: 32px;
-  background: var(--site-card);
-  border-radius: 32px;
-}
-.site-notfound-content h2 {
-  margin: 0 0 20px;
-  font-size: 32px;
-  line-height: 1.2;
-}
 @media (max-width: 1100px) and (min-width: 901px) {
   .site-shell {
     gap: 24px;

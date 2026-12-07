@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
-import { ExternalLink, Moon, Send, Sun } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Moon, Send, Sun } from "lucide-react";
 import { t, useLanguage } from "./i18n.js";
 import LanguageSwitch from "./LanguageSwitch.jsx";
 import { useEditorPreferences } from "./editor-preferences.js";
 import { loadCasePage } from "./case-loader.js";
 import BrandContextMenu from "./BrandContextMenu.jsx";
+import LandingProducts, { ButtonFluid } from "./LandingProducts.jsx";
 
 export const BOOSTY_URL = "https://boosty.to/sergeybuharev";
 export function ProLink({
   alternate = false,
+  fluid = false,
   children,
   className = "site-button purple",
   ...props
@@ -16,15 +18,27 @@ export function ProLink({
   return (
     <a
       href={alternate ? BOOSTY_URL : "/pro"}
-      className={className}
+      className={fluid ? "site-accent-button" : className}
       {...(alternate ? { target: "_blank", rel: "noreferrer" } : {})}
       {...props}
     >
-      {children || (
+      {fluid ? (
         <>
-          {t("Купить PRO")}
-          <ExternalLink size={22} aria-hidden="true" />
+          <ButtonFluid />
+          <span className="site-accent-button__content">
+            <span className="site-accent-button__icon">
+              <ArrowUpRight size={19} aria-hidden="true" />
+            </span>
+            {children || t("Купить PRO")}
+          </span>
         </>
+      ) : (
+        children || (
+          <>
+            {t("Купить PRO")}
+            <ExternalLink size={22} aria-hidden="true" />
+          </>
+        )
       )}
     </a>
   );
@@ -140,11 +154,12 @@ export default function SiteLayout({
               <a className="site-button black" href="/free">
                 {t("Попробовать бесплатно")}
               </a>
-              <ProLink alternate={alternate} />
+              <ProLink alternate={alternate} fluid={page === "product"} />
             </div>
           )}
         </section>
         <footer className="site-footer">
+          {page === "product" && <LandingProducts language={language} />}
           <div className="site-controls">
             <LanguageSwitch />
             <button

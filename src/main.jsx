@@ -19,6 +19,7 @@ import { EditionContext } from "./edition.js";
 import { readEditorPreferences } from "./editor-preferences.js";
 import "./minimal.css";
 import "./landing.css";
+import "./landing-design.css";
 import "./scrollbars.css";
 import "./editor-tools.css";
 import "./themes.css";
