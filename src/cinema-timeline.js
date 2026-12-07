@@ -367,6 +367,30 @@ export const CINEMA_TIMELINE = [
     ],
   },
   {
+    year: "1930",
+    image: "howard-hughes",
+    title: [
+      "Говард Хьюз выпускает «Ангелов ада»",
+      "Howard Hughes releases Hell’s Angels",
+    ],
+    body: [
+      "Говард Хьюз продюсирует и ставит «Ангелов ада», фильм о лётчиках Первой мировой. Воздушные сцены снимают с земли и с самолётов, а для отдельных эпизодов используют миниатюры. Начатый как немой, фильм выходит со звуком. Для звуковой версии команда отдельно записывает шум самолётов. В 1932 году выходит другой фильм Хьюза как продюсера, «Лицо со шрамом» Говарда Хоукса. Его выпуск задерживают споры с цензорами.",
+      "Howard Hughes produces and directs Hell’s Angels, a film about World War I pilots. The crew shoots aerial sequences from the ground and from aircraft, using miniatures for some effects. Begun as a silent film, it opens with sound. The crew records aircraft noise separately for the soundtrack. In 1932, Hughes produces Howard Hawks’s Scarface, whose release is delayed by disputes with censors.",
+    ],
+    sources: [
+      [
+        "Архив Хьюза · съёмки «Ангелов ада»",
+        "Hughes archive · Making Hell’s Angels",
+        "https://special.library.unlv.edu/node/678715",
+      ],
+      [
+        "AFI · «Лицо со шрамом»",
+        "AFI · Scarface",
+        "https://catalog.afi.com/catalog/moviedetails/1134",
+      ],
+    ],
+  },
+  {
     year: "1931",
     image: "joinville-dubbing",
     title: [

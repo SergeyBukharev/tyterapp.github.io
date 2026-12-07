@@ -2,6 +2,34 @@ import { test, expect } from "@playwright/test";
 import { parseProAccessList } from "../../src/pro-access.js";
 import { readFile } from "node:fs/promises";
 
+test("landing products disclosure and PRO remain usable on narrow screens and keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const products = page.getByRole("button", { name: "Продукты", exact: true });
+  const uniter = page.getByRole("link", { name: "Uniter", exact: true });
+  await expect(products).toHaveAttribute("aria-expanded", "false");
+  await expect(uniter).toBeHidden();
+  await products.focus();
+  await page.keyboard.press("Enter");
+  await expect(products).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Tab");
+  await expect(uniter).toBeFocused();
+  await expect(uniter).toHaveAttribute("href", "https://sergeybuharev.github.io/uniter");
+  await page.keyboard.press("Escape");
+  await expect(uniter).toBeHidden();
+  await expect(products).toBeFocused();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await products.click();
+  await expect(uniter).toBeVisible();
+  await expect(products.locator("canvas")).toHaveCount(0);
+  const pro = page.getByRole("link", { name: "Купить PRO", exact: true }).first();
+  await expect(pro).toHaveAttribute("href", "/pro");
+  await pro.click();
+  await expect(uniter).toBeHidden();
+  await expect(page).toHaveURL(/\/pro\/?$/);
+});
+
 test("social previews and route-specific SEO exist in the static HTML without JavaScript", async ({
   request,
 }) => {
@@ -123,11 +151,9 @@ test("Pages serves the 404 route and uses the same page for unknown URLs", async
   ]) {
     const response = await page.goto(route);
     expect(response.status()).toBe(route.startsWith("/404") ? 200 : 404);
+    await expect(page.getByText("404", { exact: true })).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "404", exact: true }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Страница не найдена" }),
+      page.getByRole("heading", { name: "Страница не найдена", level: 1 }),
     ).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
@@ -136,6 +162,9 @@ test("Pages serves the 404 route and uses the same page for unknown URLs", async
     await expect(
       page.getByRole("link", { name: "Бесплатная версия", exact: true }),
     ).toHaveAttribute("href", "/free");
+    await expect(
+      page.getByRole("link", { name: "Открыть PRO", exact: true }),
+    ).toHaveAttribute("href", "/pro");
   }
   const head = await request.head("/missing-page");
   expect(head.status()).toBe(404);
@@ -147,6 +176,18 @@ test("Pages serves the 404 route and uses the same page for unknown URLs", async
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);
   await page.screenshot({ path: testInfo.outputPath("not-found-mobile.png") });
+  await page.getByRole("button", { name: "Включить тёмную тему" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "ENG" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Page not found", level: 1 }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(
+    page.getByRole("heading", { name: "Page not found", level: 1 }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "RU", exact: true }).click();
   await page.getByRole("link", { name: "На главную", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Сценарий без хаоса" }),
