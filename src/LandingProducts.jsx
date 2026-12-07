@@ -8,10 +8,12 @@ export function ButtonFluid() {
   useEffect(() => {
     const surface = layer.current;
     const button = surface.parentElement;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
     let dispose;
     function start(event) {
-      if (dispose || motion.matches || event.pointerType === "touch") return;
+      if (dispose || !motion.matches || event.pointerType === "touch") return;
       const canvas = document.createElement("canvas");
       surface.append(canvas);
       dispose = attachButtonFluid(button, canvas, event);
@@ -88,7 +90,7 @@ export default function LandingProducts({ language }) {
       <div className="site-products__panel" id={panelId} hidden={!open}>
         <a
           className="site-products__link"
-          href="https://sergeybuharev.github.io/uniter"
+          href="/uniter/"
           aria-labelledby={`${panelId}-uniter`}
           aria-describedby={`${panelId}-description`}
         >

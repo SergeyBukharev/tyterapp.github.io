@@ -46,6 +46,11 @@
   font-family: "Tyter Manrope", system-ui, sans-serif;
 }
 
+.site-landing {
+  --site-master-button-height: 60px;
+  --site-master-icon-slot: 44px;
+}
+
 .site-landing .site-nav {
   padding: 6px;
   gap: 4px;
@@ -87,8 +92,8 @@
 }
 
 .site-landing .site-button.black {
-  min-height: 48px;
-  padding: 10px 16px;
+  min-height: var(--site-master-button-height);
+  padding: 10px 20px;
   border-radius: var(--site-control-radius);
   background: #222;
   box-shadow: inset 0 -2px 4px #0006;
@@ -113,13 +118,17 @@
 }
 
 .site-landing .site-accent-button {
-  --site-accent-x: 50%;
-  --site-accent-y: 50%;
+  --site-accent-tilt-x: 0deg;
+  --site-accent-tilt-y: 0deg;
+  --site-accent-lift: 0px;
+  --site-accent-glow: 0;
+  --site-accent-shine-x: 50%;
+  --site-accent-shine-y: 50%;
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
+  min-height: var(--site-master-button-height);
   max-width: 100%;
   padding: 7px 12px 7px 7px;
   border: 1px solid #a49aff4d;
@@ -139,7 +148,9 @@
     );
   box-shadow:
     inset 0 -2px 4px #0005,
-    0 9px 23px -13px #000b;
+    0 9px 23px -13px #000b,
+    0 17px 34px -21px
+      oklch(57% 0.22 280 / calc(0.18 + var(--site-accent-glow) * 0.42));
   color: white;
   font:
     600 16px/22px "Tyter Manrope",
@@ -147,12 +158,12 @@
     sans-serif;
   cursor: pointer;
   transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+    border-color 650ms ease,
+    filter 800ms ease;
 }
 
 .site-accent-button:is(:hover, :focus-visible, [aria-expanded="true"]) {
-  border-color: #a49aff;
+  border-color: oklch(75% 0.18 280 / 0.9);
 }
 
 .site-accent-button__content {
@@ -160,16 +171,22 @@
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 
 .site-accent-button__icon {
   display: grid;
-  flex: 0 0 32px;
-  height: 32px;
+  flex: 0 0 var(--site-master-icon-slot);
+  height: var(--site-master-icon-slot);
   place-items: center;
-  background: #111;
+  border: 1px solid #ffffff38;
+  background: transparent;
   border-radius: 8px;
+  transition: background-color 420ms cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.site-accent-button:is(:hover, :focus-visible) .site-accent-button__icon {
+  background: #333;
 }
 
 .site-accent-button__effect,
@@ -188,25 +205,76 @@
 
 .site-accent-button__effect canvas {
   opacity: 0;
-  filter: blur(2px);
+  filter: blur(3px);
 }
 
 .site-accent-button__effect::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0;
+  opacity: var(--site-accent-glow);
+  mix-blend-mode: screen;
   background: radial-gradient(
-    ellipse 70% 150% at var(--site-accent-x) var(--site-accent-y),
-    #a8a5ff66,
-    transparent 74%
+    ellipse 43% 145% at var(--site-accent-shine-x) var(--site-accent-shine-y),
+    oklch(88% 0.1 245 / 0.24),
+    oklch(74% 0.2 285 / 0.12) 42%,
+    transparent 75%
   );
-  transition: opacity 240ms ease;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .site-accent-button:hover .site-accent-button__effect::after {
-    opacity: 1;
+.site-button-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.site-button-particles[hidden] {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .site-accent-button {
+    transform: perspective(1450px) translate3d(0, var(--site-accent-lift), 0)
+      rotateX(var(--site-accent-tilt-x)) rotateY(var(--site-accent-tilt-y));
+  }
+
+  .site-accent-button:hover {
+    filter: brightness(1.035);
+  }
+}
+
+.site-accent-button__ripple {
+  position: absolute;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle in oklch,
+    oklch(76% 0.16 220 / 0.25),
+    oklch(68% 0.22 280 / 0.35) 22%,
+    oklch(68% 0.23 310 / 0.14) 42%,
+    transparent 72%
+  );
+  animation: site-button-ripple 2000ms linear both;
+}
+
+@keyframes site-button-ripple {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.18);
+  }
+  13% {
+    opacity: 0.85;
+  }
+  48% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(4.6);
   }
 }
 
@@ -287,8 +355,14 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .site-accent-button {
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .site-accent-button__effect,
+  .site-button-particles {
+    display: none;
+  }
+
+  .site-accent-button,
+  .site-accent-button__icon {
     transition: none;
   }
 }
