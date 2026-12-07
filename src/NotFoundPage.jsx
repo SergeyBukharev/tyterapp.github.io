@@ -18,7 +18,7 @@ export default function NotFoundPage() {
           <a className="site-button black" href="/free">
             {t("Бесплатная версия")}
           </a>
-          <a className="site-button purple" href="/beta">
+          <a className="site-button purple" href="/pro">
             {t("Открыть PRO")}
           </a>
         </div>

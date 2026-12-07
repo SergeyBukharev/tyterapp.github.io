@@ -134,7 +134,7 @@ export default function PaymentPage() {
         </div>
         <a
           className="site-button site-button-outline site-web-pro-link"
-          href="/beta"
+          href="/pro"
         >
           Открыть Pro в браузере <ArrowRight size={17} />
         </a>

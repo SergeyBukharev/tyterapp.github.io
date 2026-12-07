@@ -12,7 +12,7 @@ import {
   localDocumentCount,
 } from "./helpers/pro-access.js";
 
-test("beta requires email and key; a successful login persists across beta and pro", async ({
+test("PRO requires email and key; a successful login persists", async ({
   page,
   context,
 }) => {
@@ -29,7 +29,7 @@ test("beta requires email and key; a successful login persists across beta and p
   await page.addInitScript(() =>
     localStorage.setItem("tyter.onboarding.v1", "done"),
   );
-  await page.goto("/beta");
+  await page.goto("/pro");
   await expect(page.getByRole("heading", { name: "Вход в Pro" })).toBeVisible();
   await page.getByLabel("Email", { exact: true }).fill("wrong@example.test");
   await page.getByLabel("Ключ доступа").fill(login.code);
@@ -187,7 +187,7 @@ test("a verified session survives offline rechecks and editing, then locks when 
       ? route.abort("internetdisconnected")
       : route.fulfill(await listResponse(allowed ? undefined : "[ABC123][]")),
   );
-  await page.goto("/beta");
+  await page.goto("/pro");
   await expect(page.locator(".screenplay-editor")).toBeVisible();
   expect(
     await page.evaluate(

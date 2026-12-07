@@ -1822,7 +1822,7 @@ test("document limit opens Pro information and deleting a document allows a new 
   ).toHaveCount(0);
   await expect(
     subscription.getByRole("link", { name: "Открыть Tyter Pro" }),
-  ).toHaveAttribute("href", "/beta");
+  ).toHaveAttribute("href", "/pro");
   await subscription.getByRole("button", { name: "Закрыть подписку" }).click();
   await page.getByRole("button", { name: "Документы", exact: true }).click();
   await page

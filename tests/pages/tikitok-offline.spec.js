@@ -23,7 +23,7 @@ test("the supplied TikiTok video loops offline and cached byte ranges remain cor
       }),
     );
   }, createProject("Видео без интернета"));
-  await page.goto("/beta");
+  await page.goto("/pro");
   await expect(page.locator(".screenplay-editor")).toBeVisible();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
