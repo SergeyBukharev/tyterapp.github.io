@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ExternalLink, Moon, Send, Sun } from "lucide-react";
 import { t, useLanguage } from "./i18n.js";
 import LanguageSwitch from "./LanguageSwitch.jsx";
@@ -6,6 +6,7 @@ import { useEditorPreferences } from "./editor-preferences.js";
 import { loadCasePage } from "./case-loader.js";
 import BrandContextMenu from "./BrandContextMenu.jsx";
 import LandingProducts, { ButtonFluid } from "./LandingProducts.jsx";
+import { attachButtonMotion } from "./button-motion.js";
 
 export const BOOSTY_URL = "https://boosty.to/sergeybuharev";
 export function ProLink({
@@ -60,7 +61,15 @@ export default function SiteLayout({
   const [preferences, updatePreferences] = useEditorPreferences();
   const dark = preferences.theme === "dark";
   const [brandMenu, setBrandMenu] = useState(null);
+  const shell = useRef(null);
   const closeBrandMenu = useCallback(() => setBrandMenu(null), []);
+  useEffect(() => {
+    if (page === "product") {
+      return attachButtonMotion(
+        shell.current.querySelectorAll(".site-accent-button"),
+      );
+    }
+  }, [page]);
   useEffect(() => {
     document.title =
       page === "product"
@@ -68,7 +77,10 @@ export default function SiteLayout({
         : `${title} — Tyter`;
   }, [language, title, page]);
   return (
-    <div className={`site-shell${page === "product" ? " site-landing" : ""}`}>
+    <div
+      ref={shell}
+      className={`site-shell${page === "product" ? " site-landing" : ""}`}
+    >
       {brandMenu && (
         <BrandContextMenu
           position={brandMenu}

@@ -14,7 +14,7 @@ test("landing products disclosure and PRO remain usable on narrow screens and ke
   await expect(products).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Tab");
   await expect(uniter).toBeFocused();
-  await expect(uniter).toHaveAttribute("href", "https://sergeybuharev.github.io/uniter");
+  await expect(uniter).toHaveAttribute("href", "/uniter/");
   await page.keyboard.press("Escape");
   await expect(uniter).toBeHidden();
   await expect(products).toBeFocused();
@@ -28,6 +28,70 @@ test("landing products disclosure and PRO remain usable on narrow screens and ke
   await pro.click();
   await expect(uniter).toBeHidden();
   await expect(page).toHaveURL(/\/pro\/?$/);
+});
+
+test("Uniter opens on the Tyter origin and preserves calculator settings", async ({ page }) => {
+  await page.route("https://cdnjs.cloudflare.com/**", (route) => route.abort());
+  await page.goto("/");
+  await page.getByRole("button", { name: "Продукты", exact: true }).click();
+  await page.getByRole("link", { name: "Uniter", exact: true }).click();
+  await expect(page).toHaveURL(/\/uniter\/$/);
+  await expect(page).toHaveTitle(/Uniter.*калькулятор/);
+  await expect(page.locator(".metric .val").first()).toContainText("$");
+
+  await page.locator("#editTitle").click();
+  const titleInput = page.locator("#titleInput");
+  await titleInput.fill("Тестовый расчёт");
+  await titleInput.press("Enter");
+  await page.reload();
+  await expect(page.locator("#docTitle")).toHaveText("Тестовый расчёт");
+});
+
+test("Products and PRO use Master sizing and emit particles beyond the button", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...options) {
+      return type === "webgl2" ? null : original.call(this, type, ...options);
+    };
+  });
+  await page.goto("/");
+
+  const products = page.getByRole("button", { name: "Продукты", exact: true });
+  const pro = page.getByRole("link", { name: "Купить PRO", exact: true }).first();
+  const free = page.getByRole("link", { name: "Попробовать бесплатно", exact: true }).first();
+  for (const button of [products, pro, free]) {
+    expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(60);
+  }
+
+  const sky = page.locator(".site-button-particles");
+  await expect(sky).toBeHidden();
+  for (const button of [products, pro]) {
+    await button.hover({ position: { x: 28, y: 17 } });
+    const box = await button.boundingBox();
+    await expect(sky).toBeVisible();
+    await expect(button.locator(".site-accent-button__ripple").first()).toBeAttached();
+    await expect.poll(() => button.evaluate((node) => (
+      Number.parseFloat(node.style.getPropertyValue("--site-accent-lift"))
+    ))).toBeLessThan(-1);
+    await expect.poll(() => sky.evaluate((canvas, { x, y, width }) => {
+      const dpr = canvas.width / innerWidth;
+      const pixels = canvas.getContext("2d").getImageData(
+        Math.max(0, (x - 40) * dpr),
+        Math.max(0, (y - 70) * dpr),
+        (width + 80) * dpr,
+        67 * dpr,
+      ).data;
+      return pixels.some((value, index) => index % 4 === 3 && value > 20);
+    }, box)).toBe(true);
+    await page.mouse.move(2, 2);
+    await expect(sky).toBeHidden({ timeout: 5000 });
+  }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await pro.hover();
+  await expect(sky).toBeHidden();
+  await expect(pro).toHaveCSS("transform", "none");
 });
 
 test("social previews and route-specific SEO exist in the static HTML without JavaScript", async ({

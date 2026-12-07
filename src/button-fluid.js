@@ -3,7 +3,9 @@
  * hypothesis cards. Instantiated only when a pointer uses an accent button.
  */
 export function attachButtonFluid(el, canvas, initialEvent) {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = matchMedia(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  );
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
   let gl,
@@ -11,6 +13,7 @@ export function attachButtonFluid(el, canvas, initialEvent) {
     raf = 0,
     last = 0,
     lastInput = -Infinity,
+    lastRipple = -Infinity,
     origin = [0.5, 0.5],
     pointer = null,
     pending = null,
@@ -20,6 +23,29 @@ export function attachButtonFluid(el, canvas, initialEvent) {
     visible = true;
   function showFallback() {
     el.dataset.fluid = "fallback";
+  }
+  function drawRipple(point, now) {
+    const surface = canvas.parentElement;
+    if (!surface || now - lastRipple < 180 || surface.childElementCount >= 9)
+      return;
+    const ripple = document.createElement("span");
+    ripple.className = "site-accent-button__ripple";
+    ripple.style.left = point[0] * 100 + "%";
+    ripple.style.top = (1 - point[1]) * 100 + "%";
+    ripple.addEventListener("animationend", () => ripple.remove(), {
+      once: true,
+    });
+    ripple.addEventListener("animationcancel", () => ripple.remove(), {
+      once: true,
+    });
+    surface.prepend(ripple);
+    lastRipple = now;
+  }
+  function clearRipples() {
+    canvas.parentElement
+      ?.querySelectorAll(".site-accent-button__ripple")
+      .forEach((ripple) => ripple.remove());
+    lastRipple = -Infinity;
   }
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const vertex = `#version 300 es
@@ -203,8 +229,7 @@ export function attachButtonFluid(el, canvas, initialEvent) {
     gl.uniform2fv(u.aspect, asp);
     gl.uniform2fv(u.point, opts.point || origin);
     gl.uniform2fv(u.force, opts.force || [0, 0]);
-    for (const k of ["dt", "decay", "inject"])
-      gl.uniform1f(u[k], opts[k] ?? 0);
+    for (const k of ["dt", "decay", "inject"]) gl.uniform1f(u[k], opts[k] ?? 0);
     if (u.ripples !== null) {
       const data = new Float32Array(32);
       waves.forEach((w, i) =>
@@ -236,7 +261,7 @@ export function attachButtonFluid(el, canvas, initialEvent) {
   }
   function tick(now) {
     raf = 0;
-    if (!ready || reduced.matches || !visible || el.hidden || document.hidden) {
+    if (!ready || !motion.matches || !visible || el.hidden || document.hidden) {
       stop();
       return;
     }
@@ -284,11 +309,12 @@ export function attachButtonFluid(el, canvas, initialEvent) {
       stop();
       ready = false;
       showFallback();
+      drawRipple(origin, now);
     }
   }
   function input(e, enter = false) {
     if (
-      reduced.matches ||
+      !motion.matches ||
       e.pointerType === "touch" ||
       !visible ||
       document.hidden
@@ -300,11 +326,12 @@ export function attachButtonFluid(el, canvas, initialEvent) {
       clamp((e.clientX - r.left) / r.width, 0, 1),
       clamp(1 - (e.clientY - r.top) / r.height, 0, 1),
     ];
-    el.style.setProperty("--site-accent-x", p[0] * 100 + "%");
-    el.style.setProperty("--site-accent-y", (1 - p[1]) * 100 + "%");
-    if (!ready && el.dataset.fluid !== "fallback") init();
-    if (!ready) return;
     const now = performance.now();
+    if (!ready && el.dataset.fluid !== "fallback") init();
+    if (!ready) {
+      drawRipple(p, now);
+      return;
+    }
     if (enter || !raf) {
       origin = p;
       pointer = null;
@@ -367,10 +394,13 @@ export function attachButtonFluid(el, canvas, initialEvent) {
     },
     options,
   );
-  reduced.addEventListener(
+  motion.addEventListener(
     "change",
     () => {
-      if (reduced.matches) stop();
+      if (!motion.matches) {
+        stop();
+        clearRipples();
+      }
     },
     options,
   );
@@ -379,6 +409,7 @@ export function attachButtonFluid(el, canvas, initialEvent) {
     observer?.disconnect();
     listeners.abort();
     stop();
+    clearRipples();
     if (gl && !gl.isContextLost()) {
       for (const { t, f } of grid) {
         gl.deleteTexture(t);
