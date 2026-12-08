@@ -43,14 +43,32 @@ test("fullscreen holds the screenplay and Typewriter settings start off", async 
   await expect(focus).toBeVisible();
   await expect(page.getByRole("main", { name: "Рабочий холст" })).toHaveCount(0);
   const toggle = focus.getByLabel("Печатная машинка", { exact: true });
+  const paper = focus.locator(".screenplay__paper");
+  const grainOpacity = () => paper.evaluate((element) => getComputedStyle(element, "::before").opacity);
+  const triggerBounds = await toggle.boundingBox();
+  expect(await grainOpacity()).not.toBe("0.08");
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   await toggle.click();
+  const panel = focus.getByRole("region", { name: "Typewriter" });
+  await expect(panel).toBeVisible();
+  await expect(toggle).toBeHidden();
+  await expect.poll(async () => {
+    const box = await panel.boundingBox();
+    return Math.abs(box.x + box.width - triggerBounds.x - triggerBounds.width) < 1 &&
+      Math.abs(box.y + box.height - triggerBounds.y - triggerBounds.height) < 1;
+  }).toBe(true);
+  await expect.poll(grainOpacity).toBe("0.08");
   await expect(focus.locator(".typewriter-rig")).toBeVisible();
   const lamp = focus.getByRole("button", { name: "Подсветка печатной машинки" });
   const sound = focus.getByRole("button", { name: "Звук печатной машинки" });
   await expect(focus.getByRole("group", { name: "Режим подсветки" })).toHaveCount(0);
   await lamp.click();
-  await expect(focus.getByRole("group", { name: "Режим подсветки" })).toBeVisible();
+  const lightModes = focus.getByRole("group", { name: "Режим подсветки" });
+  await expect(lightModes).toBeVisible();
+  await expect.poll(async () => {
+    const box = await lightModes.boundingBox();
+    return box.y + box.height < (await panel.boundingBox()).y;
+  }).toBe(true);
   await focus.getByRole("button", { name: "Static", exact: true }).click();
   await expect(focus.locator('img[data-renderer="Static"]')).toBeVisible();
   await expect.poll(() => focus.locator('img[data-renderer="Static"]').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
@@ -60,9 +78,14 @@ test("fullscreen holds the screenplay and Typewriter settings start off", async 
   });
   await focus.getByText("Текст варианта A", { exact: true }).click();
   await page.keyboard.press("End");
-  await expect.poll(illuminatedText).toBe("таA");
+  await expect.poll(illuminatedText).toBe("аA");
   await page.keyboard.press("Home");
-  await expect.poll(illuminatedText).toBe("Тек");
+  await expect.poll(illuminatedText).toBe("Те");
+  for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
+  await expect.poll(illuminatedText).toBe("ства");
+  const glows = focus.locator(".typewriter-rig__glyph:not([hidden])");
+  await expect(glows).toHaveText(["с", "т", "в", "а"]);
+  await expect(glows.first()).toHaveCSS("text-shadow", /rgb/);
   await lamp.click();
   await expect.poll(illuminatedText).toBe("");
   await sound.click();
@@ -70,6 +93,11 @@ test("fullscreen holds the screenplay and Typewriter settings start off", async 
   await focus.getByRole("button", { name: "Закрыть настройки печатной машинки" }).click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(focus.locator(".typewriter-rig")).toBeVisible();
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  await focus.getByRole("button", { name: "Выключить печатную машинку" }).click();
+  await expect(focus.locator(".typewriter-rig")).toHaveCount(0);
+  await expect.poll(grainOpacity).not.toBe("0.08");
   await focus.getByRole("button", { name: "Вернуться на канвас" }).click();
   await expect(page.getByRole("main", { name: "Рабочий холст" })).toBeVisible();
   await page.getByRole("button", { name: "Развернуть во весь экран" }).click();
@@ -97,6 +125,57 @@ test("page separators scroll and scene versions share the same shot", async ({ p
   await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   await scene.selectOption("A");
   await expect(page.getByText("Текст варианта A")).toBeVisible();
+});
+
+test("Beta fullscreen keeps the paper behind the dock and Typewriter", async ({ page }) => {
+  await importScript(page);
+  await page.getByRole("button", { name: "Развернуть во весь экран" }).click();
+  const focus = page.getByRole("main", { name: "Полноэкранный редактор" });
+  const body = focus.locator(".screenplay__body");
+  const paper = focus.locator(".screenplay__paper");
+  const dock = focus.getByRole("group", { name: "Форматы сценария" });
+  const machine = focus.getByRole("button", { name: "Печатная машинка", exact: true });
+  const last = body.locator('[data-block-id="empty"] .script-line__content');
+
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 740 });
+    await expect.poll(async () => {
+      const view = await focus.boundingBox();
+      const scroller = await body.boundingBox();
+      return Math.abs(scroller.y + scroller.height - view.y - view.height);
+    }).toBeLessThan(2);
+    await body.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+    const surface = await paper.boundingBox();
+    const formats = await dock.boundingBox();
+    const button = await machine.boundingBox();
+    expect(formats.y + formats.height).toBeLessThan(surface.y + surface.height);
+    expect(button.y + button.height).toBeLessThanOrEqual(740);
+    expect(formats.x + formats.width).toBeLessThan(button.x);
+    const lastLine = await last.boundingBox();
+    expect(lastLine.y + lastLine.height).toBeLessThan(formats.y);
+    for (const control of [dock, machine]) {
+      expect(await control.evaluate((element) => {
+        const bounds = element.getBoundingClientRect();
+        return element.contains(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2));
+      })).toBe(true);
+    }
+  }
+  expect(await body.evaluate((element) =>
+    getComputedStyle(element).getPropertyValue("--tyter-scrollbar-thumb").trim() ===
+    getComputedStyle(element).getPropertyValue("--tyter-color-scrollbar").trim(),
+  )).toBe(true);
+  await expect.poll(() => body.evaluate((element) =>
+    getComputedStyle(element, "::-webkit-scrollbar").width,
+  )).toBe("8px");
+  await last.click();
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  await page.keyboard.insertText("Последняя строка");
+  await expect(body.getByText("Последняя строка", { exact: true })).toBeVisible();
+  await expect.poll(async () => {
+    const caretBottom = await page.evaluate(() => getSelection().getRangeAt(0).getBoundingClientRect().bottom);
+    return caretBottom - (await dock.boundingBox()).y;
+  }).toBeLessThan(0);
 });
 
 test("Enter unfolds a scene and collapsing it recovers the caret in the heading", async ({ page }) => {
@@ -219,6 +298,94 @@ test("canvas panning moves cards before committing their positions in React", as
   await expect.poll(async () => Math.round((await deck.boundingBox()).x - initialBox.x)).toBe(80);
 });
 
+test("Beta pans by wheel and temporarily activates the hand with Space", async ({ page }) => {
+  await importScript(page);
+  const stage = page.getByRole("main", { name: "Рабочий холст" });
+  const deck = stage.locator(".canvas__document");
+  const initial = await deck.boundingBox();
+  const position = async () => {
+    const box = await deck.boundingBox();
+    return [Math.round(box.x - initial.x), Math.round(box.y - initial.y)];
+  };
+  await page.mouse.move(1420, 410);
+  await page.mouse.wheel(0, 72);
+  await expect.poll(position).toEqual([0, -72]);
+  await page.keyboard.down("Shift");
+  await page.mouse.wheel(0, 96);
+  await page.keyboard.up("Shift");
+  await expect.poll(position).toEqual([-96, -72]);
+
+  await page.keyboard.down("Space");
+  await expect(stage).toHaveAttribute("data-hand", "true");
+  await page.mouse.down();
+  await page.mouse.move(1390, 433, { steps: 3 });
+  await page.keyboard.up("Space");
+  await expect(stage).not.toHaveAttribute("data-hand");
+  await page.mouse.move(1370, 442, { steps: 3 });
+  await page.mouse.up();
+  await expect.poll(position).toEqual([-146, -40]);
+
+  const paper = stage.locator(".screenplay__body");
+  await paper.hover();
+  await page.mouse.wheel(0, 120);
+  await expect.poll(() => paper.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+  expect(await position()).toEqual([-146, -40]);
+  await page.keyboard.down("Shift");
+  await page.mouse.wheel(0, 40);
+  await page.keyboard.up("Shift");
+  await expect.poll(position).toEqual([-186, -40]);
+  const line = stage.locator('[data-block-id="start"] .script-line__content');
+  await line.click();
+  await page.keyboard.press("End");
+  await page.keyboard.press("Space");
+  await page.keyboard.insertText("Б");
+  await expect(line).toHaveText("Текст варианта A Б");
+  await expect(stage).not.toHaveAttribute("data-hand");
+});
+
+test("Beta selects multiple canvas objects with a left-button marquee", async ({ page }) => {
+  await page.goto("/beta/");
+  await expect(page.locator(".project-switcher__trigger")).toBeEnabled();
+  await page.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open("tyter-editor-example", 1);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const canvas = { id: "marquee", title: "Выделение", activeId: null, scripts: [], objects:
+      [-400, -30, 340].map((x, i) => ({ id: "note-" + i, type: "note", title: "Заметка " + i, text: "", x, y: -55 })),
+    };
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("workspace", "readwrite");
+      tx.objectStore("workspace").put({ activeCanvasId: canvas.id, canvases: [canvas] }, "beta");
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  });
+  await page.reload();
+  const stage = page.getByRole("main", { name: "Рабочий холст" });
+  const first = stage.getByRole("region", { name: "Заметка 0" });
+  const second = stage.getByRole("region", { name: "Заметка 1" });
+  const third = stage.getByRole("region", { name: "Заметка 2" });
+  await expect(first).toBeVisible();
+  const left = await first.boundingBox();
+  const right = await second.boundingBox();
+  const x = left.x - 15;
+  const y = left.y - 15;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(right.x + right.width + 10, right.y + right.height + 10, { steps: 8 });
+  await expect(stage.locator(".canvas__marquee")).toBeVisible();
+  await page.mouse.up();
+  await expect(stage.locator(".canvas__marquee")).toBeHidden();
+  await expect(first).toHaveAttribute("data-canvas-selected", "true");
+  await expect(second).toHaveAttribute("data-canvas-selected", "true");
+  await expect(third).not.toHaveAttribute("data-canvas-selected");
+  await page.mouse.click(x, y);
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(0);
+});
+
 test("multiplayer Pro shows the scene label and Free has no storyboard", async ({ page }) => {
   await importScript(page, "/ds/multiplayer/pro/", "pro");
   const board = page.getByRole("region", { name: "Раскадровка" });
@@ -256,6 +423,27 @@ test("Tyter UI documents Typewriter and removes cinema history from the brand pa
 
 
 test("lamp draws the beam with WebGL and recovers from context loss", async ({ page }) => {
+  await page.addInitScript(() => {
+    const draw = WebGLRenderingContext.prototype.drawArrays;
+    WebGLRenderingContext.prototype.drawArrays = function (...args) {
+      draw.apply(this, args);
+      if (this.canvas.dataset.renderer !== "WebGL" || window.beamSymmetry) return;
+      const { drawingBufferWidth: width, drawingBufferHeight: height } = this;
+      const pixels = new Uint8Array(width * height * 4);
+      this.readPixels(0, 0, width, height, this.RGBA, this.UNSIGNED_BYTE, pixels);
+      let brightest = 0;
+      let difference = 0;
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < Math.floor(width / 2); x++) {
+          const left = pixels[(y * width + x) * 4 + 3];
+          const right = pixels[(y * width + width - 1 - x) * 4 + 3];
+          brightest = Math.max(brightest, left, right);
+          difference = Math.max(difference, Math.abs(left - right));
+        }
+      }
+      if (brightest > 90) window.beamSymmetry = difference;
+    };
+  });
   await importScript(page);
   await page.getByRole("button", { name: "Развернуть во весь экран" }).click();
   await page.getByRole("button", { name: "Печатная машинка", exact: true }).click();
@@ -266,6 +454,14 @@ test("lamp draws the beam with WebGL and recovers from context loss", async ({ p
     const gl = canvas.getContext("webgl");
     return gl?.getProgramParameter(gl.getParameter(gl.CURRENT_PROGRAM), gl.LINK_STATUS) === true;
   })).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.beamSymmetry)).toBeLessThan(8);
+  await page.getByText("Текст варианта A", { exact: true }).click();
+  await page.keyboard.press("Home");
+  await expect.poll(() => beam.evaluate((canvas) => {
+    const rect = canvas.getBoundingClientRect();
+    const caret = getSelection().getRangeAt(0).getBoundingClientRect();
+    return Math.abs(rect.left + rect.width / 2 - caret.left);
+  })).toBeLessThan(2);
   await beam.evaluate((canvas) => {
     canvas.getContext("webgl").getExtension("WEBGL_lose_context").loseContext();
   });

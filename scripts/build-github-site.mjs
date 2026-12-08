@@ -48,10 +48,6 @@ for (const page of [
   );
 }
 await writeCinemaOffline(output);
-const v2Editor = await readFile(path.join(output, "ds", "multiplayer", "pro", "index.html"), "utf8");
-await mkdir(path.join(output, "beta"), { recursive: true });
-await writeFile(path.join(output, "beta", "index.html"),
-  v2Editor.replace(/<title>[^<]+<\/title>/, "<title>Tyter Beta — редактор с канвасом</title>"));
 await writeFile(path.join(output, "404.html"), pageMetadata(html, "404"));
 await writeHouseSocialPages(output);
 await writeTelegramSocialPage(output);
