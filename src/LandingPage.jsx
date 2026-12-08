@@ -278,7 +278,7 @@ export default function LandingPage({ alternate = false }) {
           )}
         </p>
         <div className="site-comparison-actions">
-          <a className="site-button black" href="/free">
+          <a className="site-button site-button--accent-4" href="/free">
             {t("Попробовать бесплатно")}
           </a>
           <ProLink alternate={alternate} fluid />

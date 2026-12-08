@@ -252,7 +252,7 @@ export default function SiteLayout({
           </p>
           {showActions && !(footerAtBottom && page === "blog") && (
             <div className="site-actions">
-              <a className="site-button black" href="/free">
+              <a className="site-button site-button--accent-4" href="/free">
                 {t("Попробовать бесплатно")}
               </a>
               <ProLink alternate={alternate} fluid={page === "product"} />
