@@ -120,20 +120,54 @@
   font-size: 14px;
 }
 
-.site-design .site-button.black {
-  min-height: var(--site-master-button-height);
+.site-shell .site-button--accent-4 {
+  min-height: var(--site-master-button-height, 60px);
   padding: 10px 20px;
-  border-radius: var(--site-control-radius);
-  background: #222;
-  box-shadow: inset 0 -2px 4px #0006;
+  border-radius: var(--site-control-radius, 12px);
+  background-color: #fff;
+  color: #333;
+  box-shadow: inset 0 0 0 1px var(--site-border);
   font:
     600 16px/22px "Tyter Manrope",
     system-ui,
     sans-serif;
+  transform-origin: center;
+  translate: none;
+  scale: 1;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    scale 180ms ease-out;
 }
 
-.site-design .site-button.black:hover {
-  background: #333;
+.site-shell .site-button--accent-4:focus-visible {
+  background-color: var(--site-brand-indigo, #434fff);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .site-shell .site-button--accent-4:hover {
+    background-color: var(--site-brand-indigo, #434fff);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .site-shell .site-button--accent-4:hover {
+      scale: 1.025;
+    }
+  }
+
+  .site-shell .site-button--accent-4:active {
+    scale: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .site-button--accent-4 {
+    transition: none;
+  }
 }
 
 .site-design :is(.site-controls .language-switch button, .site-theme) {
