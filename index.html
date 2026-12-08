@@ -54,7 +54,24 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <script>
+      if (/^\/(?:b\/?|blog(?:\/[a-z0-9-]+)?\/?|help\/?|license\/?|case\/?|design\/?|telegram\/?|tytergraph\/?|house(?:\/[^/]+)?\/?)?$/.test(location.pathname))
+        document.documentElement.classList.add("site-public-loading");
+    </script>
+    <div id="root">
+      <div class="site-initial-loading" role="status" aria-busy="true" aria-label="Загрузка Tyter">
+        <div class="site-skeleton__card" aria-hidden="true">
+          <span class="site-skeleton__title"></span>
+          <span class="site-skeleton__line"></span>
+          <span class="site-skeleton__line site-skeleton__line--short"></span>
+        </div>
+        <div class="site-skeleton__card" aria-hidden="true">
+          <span class="site-skeleton__media"></span>
+          <span class="site-skeleton__title"></span>
+          <span class="site-skeleton__line"></span>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

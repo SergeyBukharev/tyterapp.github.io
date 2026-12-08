@@ -13,6 +13,8 @@ import DesignPage from "./DesignPage.jsx";
 import LegalPage from "./LegalPage.jsx";
 import { loadCasePage } from "./case-loader.js";
 import CaseLoading from "./CaseLoading.jsx";
+import SiteSkeleton from "./SiteSkeleton.jsx";
+import SiteLayout from "./SiteLayout.jsx";
 import { SITE_ROUTES } from "./site-content.js";
 import { BLOG_ROUTE } from "./blog-content.js";
 import { EditionContext } from "./edition.js";
@@ -46,6 +48,14 @@ const editor = desktop || ["/free", "/app"].includes(pathname) || webPro;
 const housePage = pathname === "/house" || !!houseSnapshotScene(pathname);
 document.documentElement.dataset.theme = readEditorPreferences().theme;
 const blog = pathname === "/blog" || BLOG_ROUTE.test(pathname);
+if (import.meta.env.PROD && pathname === "/blog/istoriya-kino" && "serviceWorker" in navigator) {
+  const register = () => navigator.serviceWorker.register(
+    "/blog/istoriya-kino/cinema-sw.js",
+    { updateViaCache: "none" },
+  ).catch(() => {});
+  if ("requestIdleCallback" in window) window.requestIdleCallback(register, { timeout: 3000 });
+  else setTimeout(register, 1200);
+}
 const notFound =
   !editor &&
   !housePage &&
@@ -89,7 +99,7 @@ createRoot(document.getElementById("root")).render(
     ) : pathname === "/help" ? (
       <HelpPage />
     ) : blog ? (
-      <Suspense fallback={null}>
+      <Suspense fallback={<SiteLayout page="blog" title="Tyter" showActions={false}><SiteSkeleton variant={pathname === "/blog" ? "cards" : "article"} /></SiteLayout>}>
         <BlogPage />
       </Suspense>
     ) : (

@@ -14,6 +14,7 @@ const site = path.resolve(
   "site-dist",
 );
 const mime = {
+  ".gif": "image/gif",
   ".mp4": "video/mp4",
   ".html": "text/html; charset=utf-8",
   ".webmanifest": "application/manifest+json; charset=utf-8",

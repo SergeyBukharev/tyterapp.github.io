@@ -115,6 +115,7 @@ export default function LegalPage() {
   return (
     <SiteLayout
       page="legal"
+      showActions={false}
       legalSection={section}
       title={title}
       description={

@@ -1,3 +1,4 @@
+import { writeCinemaOffline } from "./cinema-offline.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +11,7 @@ import { writeTelegramSocialPage } from "./telegram-social-page.mjs";
 import { writeTelegraphSocialPage } from "./telegraph-social-page.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "site-dist");
-await build({ root, mode: "production", build: { outDir: output } });
+await build({ root, mode: "production", build: { outDir: output, manifest: true } });
 const articles = readBlogCatalog();
 await writeSiteSeo(output, articles);
 const html = await readFile(path.join(output, "index.html"), "utf8");
@@ -30,6 +31,7 @@ for (const page of [
     pageMetadata(html, page, articles),
   );
 }
+await writeCinemaOffline(output);
 await writeFile(path.join(output, "404.html"), pageMetadata(html, "404"));
 await writeHouseSocialPages(output);
 await writeTelegramSocialPage(output);

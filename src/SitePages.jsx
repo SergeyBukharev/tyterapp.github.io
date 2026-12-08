@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  ChevronDown,
   FolderOpen,
   Keyboard,
   LifeBuoy,
@@ -59,6 +60,7 @@ export function HelpPage() {
   return (
     <SiteLayout
       page="help"
+      showActions={false}
       title={text("Помощь рядом", "Help is here")}
       description={text(
         "Короткие ответы, чтобы вы могли продолжить писать. Если вопрос остался — напишите в чат.",
@@ -66,6 +68,20 @@ export function HelpPage() {
       )}
       feedLabel={t("Помощь Tyter")}
     >
+      <div className="help-list">
+        {items.map(([Icon, question, answer], index) => (
+          <details className="help-answer" key={index} open={index === 0}>
+            <summary>
+              <Icon size={21} aria-hidden="true" />
+              <h2>{question}</h2>
+              <span className="help-answer__toggle" aria-hidden="true">
+                <ChevronDown size={19} />
+              </span>
+            </summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
       <section className="help-contact">
         <LifeBuoy size={28} aria-hidden="true" />
         <h2>{text("Давайте разберёмся", "Let’s work it out")}</h2>
@@ -75,31 +91,21 @@ export function HelpPage() {
             "Tell us what happened, along with your browser and device. We’ll help find a solution.",
           )}
         </p>
-        <a
-          className="site-button purple"
-          href="https://t.me/ultraproduct"
-          target="_blank"
-          rel="noreferrer"
-        >
-          {text("Открыть чат", "Open chat")}
-          <ArrowUpRight size={20} aria-hidden="true" />
-        </a>
-        <a className="site-text-link" href="mailto:mrbuha@ya.ru">
-          mrbuha@ya.ru
-        </a>
+        <div className="help-contact__actions">
+          <a
+            className="site-button purple"
+            href="https://t.me/ultraproduct"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {text("Открыть чат", "Open chat")}
+            <ArrowUpRight size={20} aria-hidden="true" />
+          </a>
+          <a className="site-text-link" href="mailto:mrbuha@ya.ru">
+            mrbuha@ya.ru
+          </a>
+        </div>
       </section>
-      <div className="help-list">
-        {items.map(([Icon, question, answer], index) => (
-          <details className="help-answer" key={index} open={index === 0}>
-            <summary>
-              <Icon size={21} aria-hidden="true" />
-              <h2>{question}</h2>
-              <span aria-hidden="true">+</span>
-            </summary>
-            <p>{answer}</p>
-          </details>
-        ))}
-      </div>
       <a className="site-text-link" href="/blog">
         {text(
           "Ещё больше о работе в Tyter — в блоге",

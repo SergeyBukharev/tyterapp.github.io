@@ -102,7 +102,6 @@ export const CINEMA_TIMELINE = [
     year: "1878",
     image: "muybridge",
     motion: {
-      format: "gif",
       alt: [
         "Галоп Салли Гарднер, анимация из последовательности снимков Мейбриджа",
         "Sallie Gardner galloping, animated from Muybridge’s photographs",
@@ -187,7 +186,6 @@ export const CINEMA_TIMELINE = [
     year: "1902",
     image: "melies-moon",
     motion: {
-      format: "mp4",
       alt: [
         "Фрагмент «Путешествия на Луну» Жоржа Мельеса без звука",
         "Silent excerpt from Georges Méliès’s A Trip to the Moon",

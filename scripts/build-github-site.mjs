@@ -1,3 +1,4 @@
+import { writeCinemaOffline } from "./cinema-offline.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,7 +28,7 @@ if (!codes?.trim()) {
 }
 // Never publish the raw secret: the browser needs only one-way pair proofs.
 const accessList = await createProAccessList(codes);
-await build({ root, mode: "production", base: "/", build: { outDir: output } });
+await build({ root, mode: "production", base: "/", build: { outDir: output, manifest: true } });
 const articles = readBlogCatalog();
 await writeSiteSeo(output, articles);
 const html = await readFile(path.join(output, "index.html"), "utf8");
@@ -46,6 +47,7 @@ for (const page of [
     pageMetadata(html, page, articles),
   );
 }
+await writeCinemaOffline(output);
 const v2Editor = await readFile(path.join(output, "ds", "multiplayer", "pro", "index.html"), "utf8");
 await mkdir(path.join(output, "beta"), { recursive: true });
 await writeFile(path.join(output, "beta", "index.html"),
