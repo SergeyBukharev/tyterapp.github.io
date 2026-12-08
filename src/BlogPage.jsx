@@ -12,6 +12,7 @@ import {
   prefetchBlogPage,
 } from "./blog-content.js";
 import { renderBlogMarkdown } from "./blog-markdown.js";
+import { BlogCover } from "./BlogCover.jsx";
 
 const CinemaTimeline = lazy(() => import("./CinemaTimeline.jsx"));
 
@@ -124,14 +125,8 @@ export default function BlogPage() {
                 ({ id }) => id === translated.category,
               );
               return (
-                <a
-                  className="blog-card"
-                  href={"/blog/" + translated.slug}
-                  key={translated.slug}
-                  onPointerEnter={() => prefetchBlogPage(translated.slug)}
-                  onFocus={() => prefetchBlogPage(translated.slug)}
-                >
-                  {translated.cover ? (
+                <article className="blog-card" key={translated.slug}>
+                  <BlogCover slug={translated.slug} en={en} fallback={translated.cover ? (
                     <img
                       className="blog-card-cover"
                       src={translated.cover}
@@ -153,8 +148,13 @@ export default function BlogPage() {
                             : "A → B → C"}
                       </span>
                     </div>
-                  )}
-                  <div className="blog-card-copy">
+                  )} />
+                  <a
+                    className="blog-card-copy"
+                    href={"/blog/" + translated.slug}
+                    onPointerEnter={() => prefetchBlogPage(translated.slug)}
+                    onFocus={() => prefetchBlogPage(translated.slug)}
+                  >
                     <span className="site-eyebrow">
                       {label[en ? "en" : "ru"]} · {translated.minutes}{" "}
                       {en ? "min" : "мин"}
@@ -165,8 +165,8 @@ export default function BlogPage() {
                       {t("Читать статью")}
                       <ArrowUpRight size={18} aria-hidden="true" />
                     </span>
-                  </div>
-                </a>
+                  </a>
+                </article>
               );
             })}
           </div>
