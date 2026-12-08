@@ -299,9 +299,19 @@ test("film history is discoverable and reads as one chronological article", asyn
   ]);
   const numberedYears = years.slice(2).map((year) => Number.parseInt(year, 10));
   expect(numberedYears).toEqual([...numberedYears].sort((a, b) => a - b));
-  expect(new Set(years).size).toBe(years.length);
+  const editorialEntries = [
+    ["1957", /12 разгневанных мужчин/, /12 Angry Men/],
+    ["1964", /Билл Пит/, /Bill Peet/],
+    ["1986", /Иллюзия убийства/, /F\/X/],
+    ["2023", /Нифариус/, /Nefarious/],
+  ];
+  for (const [year, title] of editorialEntries) {
+    const entry = entries.filter({ has: page.getByRole("heading", { name: title }) });
+    await expect(entry.locator(".cinema-timeline__date")).toHaveText(year);
+    await expect(entry.locator(".cinema-timeline__thumbnail")).toHaveCount(0);
+  }
   const thumbnails = entries.locator(".cinema-timeline__thumbnail");
-  await expect(thumbnails).toHaveCount(years.length);
+  await expect(thumbnails).toHaveCount(years.length - editorialEntries.length);
   const stills = entries.locator("img.cinema-timeline__thumbnail");
   const videos = entries.locator("video.cinema-timeline__thumbnail");
   const urls = await stills.evaluateAll((images) =>
@@ -355,6 +365,10 @@ test("film history is discoverable and reads as one chronological article", asyn
   await expect(entries.nth(1)).toContainText("Theater at Epidaurus");
   await expect(entries.nth(2)).toContainText("York Mystery Plays");
   await expect(entries.nth(3)).toContainText("Shakespeare’s Globe Theatre");
+  for (const [year, , title] of editorialEntries) {
+    const entry = entries.filter({ has: page.getByRole("heading", { name: title }) });
+    await expect(entry.locator(".cinema-timeline__date")).toHaveText(year);
+  }
 });
 
 test("film history plays archive covers in view and honors reduced motion", async ({

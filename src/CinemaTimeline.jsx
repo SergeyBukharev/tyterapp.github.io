@@ -94,16 +94,17 @@ export default function CinemaTimeline({ copy }) {
         {CINEMA_TIMELINE.map(
           ({ year, image, motion, title, body, sources }) => {
             const date = typeof year === "string" ? year : copy(year);
-            const imagePath = `/brand/cinema-history/${image}`;
             return (
-              <li key={date} className="cinema-timeline__entry">
+              <li key={title[1]} className="cinema-timeline__entry">
                 <div className="cinema-timeline__meta">
                   <span className="cinema-timeline__date">{date}</span>
-                  <CinemaThumbnail
-                    imagePath={imagePath}
-                    motion={motion}
-                    copy={copy}
-                  />
+                  {image && (
+                    <CinemaThumbnail
+                      imagePath={`/brand/cinema-history/${image}`}
+                      motion={motion}
+                      copy={copy}
+                    />
+                  )}
                 </div>
                 <div className="cinema-timeline__event">
                   <h2 className="cinema-timeline__title">{copy(title)}</h2>

@@ -605,6 +605,29 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1957",
+    title: [
+      "«12 разгневанных мужчин» запирает зрителя в комнате присяжных",
+      "12 Angry Men confines the audience to the jury room",
+    ],
+    body: [
+      "В полнометражном дебюте Сидни Люмета почти всё действие происходит в душной комнате, где двенадцать присяжных решают судьбу подсудимого. Один голос против обвинительного вердикта заставляет остальных заново обсудить улики и столкнуться с собственными предубеждениями. Люмет и оператор Борис Кауфман постепенно переходят к более длиннофокусным объективам и опускают камеру. В кадре появляется потолок, лица занимают всё больше места, и та же комната начинает казаться теснее.",
+      "Almost all of Sidney Lumet’s feature debut takes place in a stifling room where twelve jurors decide a defendant’s fate. One vote against a guilty verdict forces the others to reconsider the evidence and confront their own prejudices. Lumet and cinematographer Boris Kaufman gradually switch to longer lenses and lower the camera. The ceiling comes into view, faces fill more of the frame, and the same room begins to feel smaller.",
+    ],
+    sources: [
+      [
+        "Американский институт кино · «12 разгневанных мужчин»",
+        "American Film Institute · 12 Angry Men",
+        "https://catalog.afi.com/Catalog/moviedetails/53690",
+      ],
+      [
+        "BFI · как Люмет строит напряжение в кадре",
+        "BFI · how Lumet builds tension in the frame",
+        "https://www.bfi.org.uk/features/how-12-angry-men-works-25-frames",
+      ],
+    ],
+  },
+  {
+    year: "1957",
     image: "the-cranes-are-flying",
     title: [
       "«Летят журавли» — война глазами Вероники",
@@ -648,6 +671,34 @@ export const CINEMA_TIMELINE = [
         "AFI · «Головокружение»",
         "AFI · Vertigo",
         "https://catalog.afi.com/Film/52788-VERTIGO",
+      ],
+    ],
+  },
+  {
+    year: "1964",
+    title: [
+      "Билл Пит и Уолт Дисней расходятся во взглядах на «Книгу джунглей»",
+      "Bill Peet and Walt Disney clash over The Jungle Book",
+    ],
+    body: [
+      "Художник и раскадровщик Билл Пит предлагает Диснею экранизировать Киплинга и разрабатывает раннюю версию «Книги джунглей». Уолт Дисней считает её слишком мрачной и хочет больше юмора. После творческого конфликта Пит уходит из студии в 1964 году. Команда перерабатывает сюжет и персонажей, и фильм выходит в 1967-м.",
+      "Storyboard artist Bill Peet proposes adapting Kipling and develops an early version of The Jungle Book. Walt Disney finds it too dark and wants more humor. After the creative dispute, Peet leaves the studio in 1964. The team reworks the story and characters, and the film opens in 1967.",
+    ],
+    sources: [
+      [
+        "Музей семьи Уолта Диснея · Билл Пит",
+        "The Walt Disney Family Museum · Bill Peet",
+        "https://www.waltdisney.org/blog/disney-artists-holiday-wishes-highlighting-bill-peet",
+      ],
+      [
+        "Флойд Норман · как делали «Книгу джунглей»",
+        "Floyd Norman · making The Jungle Book",
+        "https://d23.com/floyd-normans-9-wild-stories-from-the-making-of-the-jungle-book-1967/",
+      ],
+      [
+        "Американский институт кино · «Книга джунглей»",
+        "American Film Institute · The Jungle Book",
+        "https://catalog.afi.com/Film/23700-THE-JUNGLE-BOOK",
       ],
     ],
   },
@@ -836,6 +887,29 @@ export const CINEMA_TIMELINE = [
         "Библиотека Конгресса · история музыкального видео",
         "Library of Congress · Music video history",
         "https://www.loc.gov/static/programs/national-recording-preservation-plan/tools-and-resources/documents/Music-Videos.pdf#page=1",
+      ],
+    ],
+  },
+  {
+    year: "1986",
+    title: [
+      "«Иллюзия убийства» делает мастера спецэффектов главным героем",
+      "F/X puts a special effects artist at the center of a thriller",
+    ],
+    body: [
+      "В триллере Роберта Мэндела «Иллюзия убийства» (F/X) специалиста по киноэффектам Ролли Тайлера нанимают инсценировать гибель свидетеля. Работа на съёмочной площадке становится частью детективной интриги. Бутафория, грим и постановочные трюки помогают Тайлеру обмануть тех, кто его преследует.",
+      "In Robert Mandel’s thriller F/X, movie effects artist Rollie Tyler is hired to stage a witness’s death. The skills he normally uses on set become part of the mystery. Props, makeup and staged tricks help Tyler fool the people pursuing him.",
+    ],
+    sources: [
+      [
+        "Американский институт кино · F/X",
+        "American Film Institute · F/X",
+        "https://catalog.afi.com/Film/57317-FX?cp=1&pos=3&sid=87167ffe-cd1f-43a9-ad9e-04929537b6bc&sr=0.08710677",
+      ],
+      [
+        "MGM · сцена изготовления слепка лица",
+        "MGM · the face-casting scene",
+        "https://www.youtube.com/watch?v=iFvZTrnH4aw",
       ],
     ],
   },
@@ -1034,6 +1108,34 @@ export const CINEMA_TIMELINE = [
         "Интервью звукорежиссёра Мэттью Вуда",
         "Interview with sound editor Matthew Wood",
         "https://www.vanityfair.com/hollywood/2022/09/darth-vaders-voice-emanated-from-war-torn-ukraine",
+      ],
+    ],
+  },
+  {
+    year: "2023",
+    title: [
+      "«Нифариус» выходит в прокат и продвигает книгу",
+      "Nefarious opens in theaters and promotes the novel",
+    ],
+    body: [
+      "14 апреля в американский прокат выходит камерный хоррор Кэри Соломона и Чака Конзелмана. Перед казнью заключённого психиатр выслушивает его заявление, что с ним говорит демон Нифариус. Стив Дейс, автор романа A Nefarious Plot, называет фильм предысторией книги. Экранная история объясняет, откуда взялась рукопись, а издательство продвигает роман специальным киноизданием с автографом.",
+      "Cary Solomon and Chuck Konzelman’s largely two-character horror film opens in US theaters on April 14. Before a prisoner’s execution, a psychiatrist hears him claim that the demon Nefarious is speaking through him. Steve Deace, author of A Nefarious Plot, describes the film as a prequel to the novel. The film dramatizes the origins of the manuscript, and the publisher promotes the novel with a signed movie edition.",
+    ],
+    sources: [
+      [
+        "Rotten Tomatoes · дата проката и сюжет",
+        "Rotten Tomatoes · release date and synopsis",
+        "https://www.rottentomatoes.com/m/nefarious_2023",
+      ],
+      [
+        "Стив Дейс · о связи фильма с романом",
+        "Steve Deace · how the film connects to the novel",
+        "https://stream.org/a-nefarious-interview-with-author-steve-deace/",
+      ],
+      [
+        "Post Hill Press · киноиздание A Nefarious Plot",
+        "Post Hill Press · A Nefarious Plot movie edition",
+        "https://nefariousbook.com/",
       ],
     ],
   },
