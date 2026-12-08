@@ -9,15 +9,16 @@ const action = (blockId, text) => ({
   type: "paragraph", attrs: { blockId, format: "action" }, content: [{ type: "text", text }],
 });
 
-async function importScript(page) {
+async function importScript(page, route = "/beta", mode = "beta") {
   const blocks = [
     header("main", "ИНТ. КАФЕ — ДЕНЬ"),
     action("start", "Текст варианта A"),
     header("next", "НАТ. ПАРК — ВЕЧЕР"),
     ...Array.from({ length: 65 }, (_, i) => action("line-" + i, "Строка " + i)),
+    header("empty", "ИНТ. АРХИВ — НОЧЬ"),
   ];
-  await page.goto("/beta");
-  await expect(page.locator(".workbench")).toHaveAttribute("data-mode", "beta");
+  await page.goto(route);
+  await expect(page.locator(".workbench")).toHaveAttribute("data-mode", mode);
   await expect(page.locator('.project-switcher__trigger')).toBeEnabled();
   await page.getByLabel("Выберите файл TYT").setInputFiles({
     name: "typewriter.tyt", mimeType: "application/vnd.tyter+json",
@@ -53,7 +54,17 @@ test("fullscreen holds the screenplay and Typewriter settings start off", async 
   await focus.getByRole("button", { name: "Static", exact: true }).click();
   await expect(focus.locator('img[data-renderer="Static"]')).toBeVisible();
   await expect.poll(() => focus.locator('img[data-renderer="Static"]').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-  await expect(focus.locator("[data-typewriter-lit]").first()).toBeVisible();
+  const illuminatedText = () => page.evaluate(() => {
+    const highlight = CSS.highlights.get("tyter-typewriter-light");
+    return highlight ? Array.from(highlight, (range) => range.toString()).join("") : "";
+  });
+  await focus.getByText("Текст варианта A", { exact: true }).click();
+  await page.keyboard.press("End");
+  await expect.poll(illuminatedText).toBe("таA");
+  await page.keyboard.press("Home");
+  await expect.poll(illuminatedText).toBe("Тек");
+  await lamp.click();
+  await expect.poll(illuminatedText).toBe("");
   await sound.click();
   await expect(sound).toHaveAttribute("aria-pressed", "true");
   await focus.getByRole("button", { name: "Закрыть настройки печатной машинки" }).click();
@@ -68,8 +79,13 @@ test("fullscreen holds the screenplay and Typewriter settings start off", async 
 test("page separators scroll and scene versions share the same shot", async ({ page }) => {
   await importScript(page);
   const scene = page.getByLabel("Версия сцены 1");
+  const board = page.getByRole("region", { name: "Раскадровка" });
+  const sceneLabel = board.locator(".storyboard__scene-label");
+  await expect(sceneLabel).toHaveText("1 A");
+  await expect(board.getByRole("combobox")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Общий кадр/ })).toBeVisible();
   await scene.selectOption("B");
+  await expect(sceneLabel).toHaveText("1 B");
   await expect(page.getByText("Текст варианта B")).toBeVisible();
   await expect(page.getByText("Текст варианта A")).toHaveCount(0);
   await expect(page.getByText("НАТ. ПАРК — ВЕЧЕР").first()).toBeVisible();
@@ -81,6 +97,93 @@ test("page separators scroll and scene versions share the same shot", async ({ p
   await expect.poll(() => body.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   await scene.selectOption("A");
   await expect(page.getByText("Текст варианта A")).toBeVisible();
+});
+
+test("Enter unfolds a scene and collapsing it recovers the caret in the heading", async ({ page }) => {
+  await importScript(page);
+  await page.getByRole("button", { name: "Развернуть во весь экран" }).click();
+  const heading = page.locator('[data-block-id="main"] .script-line__content');
+  const action = page.locator('[data-block-id="start"]');
+  const collapse = page.getByRole("button", { name: "Свернуть сцену 1", exact: true });
+  const expand = page.getByRole("button", { name: "Развернуть сцену 1", exact: true });
+  const nextLine = (id) => page.locator(".screenplay__text .script-line").evaluateAll((rows, blockId) => {
+    const index = rows.findIndex((row) => row.dataset.blockId === blockId);
+    const row = rows[index + 1];
+    return index >= 0 && row ? { id: row.dataset.blockId, format: row.dataset.format } : null;
+  }, id);
+  const caret = () => page.evaluate(() => {
+    const { focusNode, focusOffset } = getSelection();
+    const element = focusNode instanceof Element ? focusNode : focusNode?.parentElement;
+    const row = element?.closest("[data-block-id]");
+    return { id: row?.dataset.blockId, offset: focusOffset };
+  });
+
+  await action.locator(".script-line__content").click();
+  await collapse.click();
+  await expect(action).toBeHidden();
+  await expect(expand).toBeVisible();
+  await expect(page.locator(".screenplay__text")).toBeFocused();
+  await expect.poll(caret).toEqual({ id: "main", offset: (await heading.textContent()).length });
+  await page.keyboard.press("Enter");
+  await expect(action).toBeVisible();
+  await expect.poll(caret).toEqual({ id: "start", offset: 0 });
+  await expect(heading).toHaveText("ИНТ. КАФЕ — ДЕНЬ");
+  expect(await nextLine("main")).toEqual({ id: "start", format: "action" });
+
+  const emptyHeading = page.locator('[data-block-id="empty"] .script-line__content');
+  await page.getByRole("button", { name: "Свернуть сцену 3", exact: true }).click();
+  await emptyHeading.click();
+  await page.keyboard.press("Enter");
+  await expect(emptyHeading).toHaveText("ИНТ. АРХИВ — НОЧЬ");
+  await expect.poll(() => nextLine("empty")).toMatchObject({ format: "action" });
+  await expect.poll(caret).toEqual({ id: (await nextLine("empty")).id, offset: 0 });
+});
+
+test("the Typewriter lamp plays the legacy switch click on and off", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.lampClicks = [];
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.buffer) window.lampClicks.push(this.buffer.duration);
+      return start.apply(this, args);
+    };
+  });
+  await importScript(page);
+  await page.getByRole("button", { name: "Развернуть во весь экран" }).click();
+  await page.getByLabel("Печатная машинка", { exact: true }).click();
+  const lamp = page.getByRole("button", { name: "Подсветка печатной машинки" });
+  await lamp.click();
+  await expect(lamp).toHaveAttribute("aria-pressed", "true");
+  await lamp.click();
+  await expect(lamp).toHaveAttribute("aria-pressed", "false");
+  const clicks = await page.evaluate(() => window.lampClicks);
+  expect(clicks).toHaveLength(2);
+  for (const duration of clicks) expect(duration).toBeCloseTo(0.035, 4);
+});
+
+test("multiplayer Pro shows the scene label and Free has no storyboard", async ({ page }) => {
+  await importScript(page, "/ds/multiplayer/pro/", "pro");
+  const board = page.getByRole("region", { name: "Раскадровка" });
+  await expect(board.locator(".storyboard__scene-label")).toHaveText("1 A");
+  await expect(board.getByRole("combobox")).toHaveCount(0);
+  await expect(board.getByRole("group", { name: "Формат нового кадра" })).toBeVisible();
+
+  await importScript(page, "/ds/multiplayer/free/", "free");
+  await expect(page.locator(".storyboard")).toHaveCount(0);
+  await expect(page.getByLabel("Версия сцены 1")).toBeVisible();
+});
+
+test("viewer alias opens the read-only storyboard and scene selection follows the screenplay", async ({ page }) => {
+  expect((await page.goto("/ds/viewer")).status()).toBe(200);
+  await expect(page).toHaveURL(/\/ds\/multiplayer\/view\/$/);
+  await expect(page.locator(".workbench")).toHaveAttribute("data-mode", "view");
+  const board = page.getByRole("region", { name: "Раскадровка" });
+  const sceneLabel = board.locator(".storyboard__scene-label");
+  await expect(sceneLabel).toHaveText("1 A");
+  await expect(board.getByRole("combobox")).toHaveCount(0);
+  await page.getByRole("button", { name: /^Выбрать сцену 2 ·/ }).click();
+  await expect(sceneLabel).toHaveText("2 A");
+  await expect(board.getByRole("button", { name: /Отражение в окне/ })).toBeVisible();
 });
 
 test("Tyter UI documents Typewriter and removes cinema history from the brand page", async ({ page }) => {
