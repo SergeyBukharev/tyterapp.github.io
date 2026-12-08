@@ -484,6 +484,21 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1927",
+    title: [
+      "В Голливуде создают Киноакадемию США",
+      "Hollywood founds the Academy of Motion Picture Arts and Sciences",
+    ],
+    body: [
+      "В мае 36 представителей киноиндустрии учреждают Академию кинематографических искусств и наук. Среди основателей — Мэри Пикфорд, Дуглас Фэрбенкс и Луис Б. Майер. Фэрбенкс становится первым президентом. На одном из первых собраний участники обсуждают ежегодную награду за достижения в кино.",
+      "In May, 36 film industry figures establish the Academy of Motion Picture Arts and Sciences. The founders include Mary Pickford, Douglas Fairbanks and Louis B. Mayer. Fairbanks becomes its first president. At an early gathering, members discuss an annual award for achievements in filmmaking.",
+    ],
+    sources: [
+      ["Киноакадемия · история", "The Academy · History and structure", "https://www.oscars.org/academy-history-and-structure"],
+      ["Киноакадемия · история статуэтки", "The Academy · History of the statuette", "https://www.oscars.org/oscars/statuette"],
+    ],
+  },
+  {
+    year: "1927",
     image: "vitaphone",
     alt: [
       "Чёрно-белый вступительный титр Vitaphone и Warner Bros. Pictures.",
@@ -533,6 +548,19 @@ export const CINEMA_TIMELINE = [
         "Russian State Archive of Literature and Art · Sound newsreels",
         "https://rgali.ru/news-new/846",
       ],
+    ],
+  },
+  {
+    year: "1929",
+    title: ["Вручают первые «Оскары»", "The Academy presents the first Oscars"],
+    body: [
+      "16 мая Киноакадемия вручает первые награды на банкете в отеле Hollywood Roosevelt. Победителей объявили за три месяца до церемонии. Награду в категории Outstanding Picture получает немой фильм «Крылья». Статуэтку рыцаря на бобине придумал художник Седрик Гиббонс, а её объёмную форму создал скульптор Джордж Стэнли.",
+      "On May 16, the Academy presents its first awards at a banquet at the Hollywood Roosevelt Hotel. The winners were announced three months before the ceremony. The silent film Wings wins Outstanding Picture. Art director Cedric Gibbons designed the knight standing on a film reel, and sculptor George Stanley gave it three-dimensional form.",
+    ],
+    sources: [
+      ["Киноакадемия · церемония 1929 года", "The Academy · 1929 ceremony", "https://www.oscars.org/oscars/ceremonies/1929"],
+      ["Киноакадемия · история церемонии", "The Academy · Presentation history", "https://www.oscars.org/sites/oscars/files/94aa_presentation_history.pdf"],
+      ["Киноакадемия · история статуэтки", "The Academy · History of the statuette", "https://www.oscars.org/oscars/statuette"],
     ],
   },
   {
@@ -668,6 +696,29 @@ export const CINEMA_TIMELINE = [
         "The Academy · Visual effects",
         "https://www.oscars.org/sites/oscars/files/complete_visual_effects_activities_guide.pdf#page=4",
       ],
+    ],
+  },
+  {
+    year: "1944",
+    title: ["Появляется «Золотой глобус»", "The Golden Globes begin"],
+    body: [
+      "Голливудская ассоциация иностранных корреспондентов впервые награждает фильмы и актёров на неформальной встрече в студии 20th Century Fox. Лучшим фильмом становится «Песнь Бернадетт». В 1944 году победителям вручают свитки. Статуэтку с золотым глобусом впервые вручают в 1946-м.",
+      "The Hollywood Foreign Correspondents Association presents its first film and acting awards at an informal gathering at 20th Century Fox. The Song of Bernadette wins best film. The 1944 winners receive scrolls. The golden globe statuette makes its debut in 1946.",
+    ],
+    sources: [
+      ["«Золотой глобус» · история первых церемоний", "Golden Globes · The early ceremonies", "https://goldenglobes.com/articles/how-it-all-began-hfpa-started-hfca/"],
+    ],
+  },
+  {
+    year: "1946",
+    title: ["Открывается первый Каннский кинофестиваль", "The first Cannes Film Festival opens"],
+    body: [
+      "Франция планирует провести фестиваль в Каннах в сентябре 1939 года, но начало Второй мировой войны срывает программу. Первый фестиваль открывается 20 сентября 1946-го. «Золотая пальмовая ветвь» появляется в 1955 году. Первым её получает фильм «Марти» Делберта Манна.",
+      "France plans a festival in Cannes for September 1939, but the outbreak of World War II prevents it from going ahead. The first festival opens on September 20, 1946. The Palme d’Or is introduced in 1955 and first goes to Delbert Mann’s Marty.",
+    ],
+    sources: [
+      ["Каннский кинофестиваль · история", "Cannes Film Festival · History", "https://www.festival-cannes.com/en/the-festival/the-history-of-the-festival/"],
+      ["Каннский кинофестиваль · «Золотая пальмовая ветвь»", "Cannes Film Festival · The Palme d’Or", "https://www.festival-cannes.com/en/the-festival/the-palme-d-or/"],
     ],
   },
   {
@@ -1015,6 +1066,17 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1981",
+    title: ["Вручают первую «Золотую малину»", "The first Golden Raspberry Awards are handed out"],
+    body: [
+      "В ночь вручения «Оскара» Джон Уилсон собирает друзей у себя дома. Вместе с Мо Мёрфи он устраивает шуточную церемонию, на которой награждают худшие фильмы года. Первую «Золотую малину» за худший фильм получает мюзикл «Музыку не остановить».",
+      "On Oscar night, John Wilson invites friends to his home. He and Mo Murphy stage a mock awards ceremony for the year’s worst films. The musical Can’t Stop the Music takes the first Golden Raspberry for Worst Picture.",
+    ],
+    sources: [
+      ["«Золотая малина» · история премии", "The Razzies · How it all started", "https://razzies.com/razztory/"],
+    ],
+  },
+  {
+    year: "1981",
     image: "mtv-music-video",
     alt: [
       "Камера снимает музыкантов на сцене в розовом и синем свете.",
@@ -1222,6 +1284,18 @@ export const CINEMA_TIMELINE = [
         "Wētā FX · Virtual production",
         "https://www.wetafx.co.nz/research-and-tech/technology/virtual-production",
       ],
+    ],
+  },
+  {
+    year: "2014",
+    title: ["Киноакадемия выпускает ACES 1.0", "The Academy releases ACES 1.0"],
+    body: [
+      "В декабре Киноакадемия США выпускает ACES 1.0 для киноиндустрии. Система переводит материал с разных камер в общее цветовое пространство, чтобы передавать кадры между монтажом, визуальными эффектами и цветокоррекцией. Для обмена и архива используют ACES2065-1 с основными цветами AP0. Для компьютерной графики и композитинга есть ACEScg с AP1. На выходе цвет преобразуют под конкретный экран или проектор.",
+      "In December, ACES 1.0 becomes the first full release of the Academy Color Encoding System. It brings footage from different cameras into a common color space for editing, visual effects and grading. ACES2065-1 uses AP0 primaries for interchange and archiving. ACEScg uses AP1 for computer graphics and compositing. Output transforms adapt the image to a particular display or projector.",
+    ],
+    sources: [
+      ["ACES Central · выпуск версии 1.0", "ACES Central · The 1.0 release", "https://acescentral.com/hpa-tech-retreat-aces-1-0-1-year-later/"],
+      ["Документация ACES · цветовые пространства и преобразования", "ACES Documentation · Color spaces and transforms", "https://docs.acescentral.com/background/overview/"],
     ],
   },
   {

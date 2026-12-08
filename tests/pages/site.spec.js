@@ -495,9 +495,15 @@ test("film history is discoverable and reads as one chronological article", asyn
   const numberedYears = years.slice(2).map((year) => Number.parseInt(year, 10));
   expect(numberedYears).toEqual([...numberedYears].sort((a, b) => a - b));
   const editorialEntries = [
+    ["1927", /создают Киноакадемию/, /founds the Academy of Motion Picture Arts and Sciences/],
+    ["1929", /первые «Оскары»/, /presents the first Oscars/],
+    ["1944", /Появляется «Золотой глобус»/, /The Golden Globes begin/],
+    ["1946", /первый Каннский кинофестиваль/, /first Cannes Film Festival opens/],
     ["1957", /12 разгневанных мужчин/, /12 Angry Men/],
     ["1964", /Билл Пит/, /Bill Peet/],
+    ["1981", /первую «Золотую малину»/, /first Golden Raspberry Awards/],
     ["1986", /Иллюзия убийства/, /F\/X/],
+    ["2014", /Киноакадемия выпускает ACES 1\.0/, /The Academy releases ACES 1\.0/],
     ["2023", /Нифариус/, /Nefarious/],
   ];
   for (const [year, title] of editorialEntries) {
@@ -667,7 +673,7 @@ test("cinema periods fit on desktop and the cached article reopens offline", asy
   await period.click();
   await list.getByRole("option", { name: "1980s", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-period-scroll", "smooth");
-  await expect(page.getByRole("heading", { name: /F\/X puts/ })).toBeInViewport();
+  await expect(page.getByRole("heading", { name: /first Golden Raspberry Awards/ })).toBeInViewport();
   await expect(page.locator(".cinema-toolbar")).toHaveCSS("backdrop-filter", "blur(12px)");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
