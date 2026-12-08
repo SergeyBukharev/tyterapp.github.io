@@ -271,9 +271,17 @@ test("social previews and route-specific SEO exist in the static HTML without Ja
         `<link\\s+rel="canonical"\\s+href="https://tyter.app${route}"`,
       ),
     );
-    expect(html).toMatch(
-      /property="og:image"\s+content="https:\/\/tyter\.app\/brand\/tyter-social-cover.png"/,
-    );
+    const coverName = route === "/" ? "tyter-share-poster-v1.jpg" : "tyter-social-cover.png";
+    expect(html).toMatch(new RegExp(`property="og:image"\\s+content="https://tyter.app/brand/${coverName}"`));
+    if (route === "/") {
+      expect(html).toContain('property="og:video" content="https://tyter.app/brand/tyter-share-v1.mp4"');
+      expect(html).toContain('property="og:video:secure_url" content="https://tyter.app/brand/tyter-share-v1.mp4"');
+      expect(html).toContain('property="og:video:type" content="video/mp4"');
+      expect(html).toContain('property="og:video:width" content="1200"');
+      expect(html).toContain('property="og:video:height" content="630"');
+    } else {
+      expect(html).not.toContain('property="og:video"');
+    }
     expect(html).toMatch(/name="twitter:card"\s+content="summary_large_image"/);
     const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
     expect(html.match(/property="og:description"\s+content="([^"]+)"/)[1]).toBe(
@@ -293,12 +301,46 @@ test("social previews and route-specific SEO exist in the static HTML without Ja
   expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([
     2400, 1260,
   ]);
+  const poster = await request.get("/brand/tyter-share-poster-v1.jpg");
+  expect(poster.ok()).toBe(true);
+  expect(poster.headers()["content-type"]).toContain("image/jpeg");
+  const video = await request.get("/brand/tyter-share-v1.mp4");
+  expect(video.ok()).toBe(true);
+  expect(video.headers()["content-type"]).toContain("video/mp4");
+  expect((await video.body()).toString("ascii", 4, 8)).toBe("ftyp");
   expect(await (await request.get("/robots.txt")).text()).toContain(
     "Sitemap: https://tyter.app/sitemap.xml",
   );
   expect(await (await request.get("/sitemap.xml")).text()).toContain(
     "<loc>https://tyter.app/b</loc>",
   );
+});
+
+test("the three illustrated covers play independently of their article links", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/blog/");
+  const covers = page.locator(".blog-cover");
+  await expect(covers).toHaveCount(3);
+  for (const [index, part] of ["rotor", "scanner", "tray"].entries()) {
+    const cover = covers.nth(index);
+    const button = cover.getByRole("button", { name: /^Анимация/ });
+    const movingPart = cover.locator(`.blog-cover__${part}`).first();
+    await button.scrollIntoViewIfNeeded();
+    await expect(movingPart).toHaveCSS("animation-play-state", "paused");
+    await button.press("Enter");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(movingPart).toHaveCSS("animation-play-state", "running");
+    await expect(page).toHaveURL(/\/blog\/$/);
+    await button.click();
+    await expect(movingPart).toHaveCSS("animation-play-state", "paused");
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const lastCover = covers.last();
+  await lastCover.getByRole("button").click();
+  await expect(lastCover.locator(".blog-cover__tray")).toHaveCSS("animation-name", "none");
+  await expect(lastCover.locator(".blog-cover__tray")).not.toHaveCSS("translate", "none");
+  await page.getByRole("link", { name: /Сохранение и работа без интернета/ }).click();
+  await expect(page).toHaveURL(/\/blog\/sohranenie-i-oflayn\/?$/);
 });
 
 test("Pages serves the landing and direct editor routes without an API", async ({
@@ -431,10 +473,7 @@ test("film history is discoverable and reads as one chronological article", asyn
   await page.goto("/blog/");
   const card = page.getByRole("link", { name: /История кино/ });
   await expect(card).toBeVisible();
-  const cover = card.locator("img");
-  await expect
-    .poll(() => cover.evaluate((img) => img.naturalWidth))
-    .toBeGreaterThan(0);
+  await expect(page.getByRole("img", { name: "Кинопроектор", exact: true })).toBeVisible();
   await card.click();
   await expect(page).toHaveURL(/\/blog\/istoriya-kino\/$/);
   await expect(

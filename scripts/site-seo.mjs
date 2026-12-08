@@ -90,21 +90,26 @@ export function pageMetadata(html, route = "", articles = []) {
         : route
           ? `/${route}`
           : "/");
-  const cover = house
-    ? `${origin}${houseSnapshotRoute(houseScene || HOUSE_SNAPSHOT_SCENES[0])}cover.png`
-    : route === "telegram"
-      ? `${origin}/telegram/cover-generic-v2.png`
-      : telegraph
-        ? `${origin}/telegraph/cover-white-v1.png`
-        : null;
+  const homeVideo = route === "" ? `${origin}/brand/tyter-share-v1.mp4` : null;
+  const cover = homeVideo
+    ? `${origin}/brand/tyter-share-poster-v1.jpg`
+    : house
+      ? `${origin}${houseSnapshotRoute(houseScene || HOUSE_SNAPSHOT_SCENES[0])}cover.png`
+      : route === "telegram"
+        ? `${origin}/telegram/cover-generic-v2.png`
+        : telegraph
+          ? `${origin}/telegraph/cover-white-v1.png`
+          : null;
   const imageAlt =
-    route === "telegram"
-      ? "Телеграмма Tyter"
-      : telegraph
-        ? "Телеграф Tyter"
-        : houseScene?.skin
-          ? "Домик с котиком OiiA в Tyter"
-          : "Домик OiiA в Tyter";
+    homeVideo
+      ? "Tyter — сценарий без хаоса. Страница сценария рядом с раскадровкой."
+      : route === "telegram"
+        ? "Телеграмма Tyter"
+        : telegraph
+          ? "Телеграф Tyter"
+          : houseScene?.skin
+            ? "Домик с котиком OiiA в Tyter"
+            : "Домик OiiA в Tyter";
   html = html.replace(
     /<title>[\s\S]*?<\/title>/,
     () => `<title>${escape(title)}</title>`,
@@ -124,7 +129,7 @@ export function pageMetadata(html, route = "", articles = []) {
       ? {
           "og:image": cover,
           "og:image:secure_url": cover,
-          "og:image:type": "image/png",
+          "og:image:type": homeVideo ? "image/jpeg" : "image/png",
           "og:image:width": "1200",
           "og:image:height": "630",
           "og:image:alt": imageAlt,
@@ -146,6 +151,18 @@ export function pageMetadata(html, route = "", articles = []) {
     /(<link rel="canonical" href=")[^"]*("\s*\/>)/,
     `$1${url}$2`,
   );
+  if (homeVideo) {
+    const video = {
+      "og:video": homeVideo,
+      "og:video:secure_url": homeVideo,
+      "og:video:type": "video/mp4",
+      "og:video:width": "1200",
+      "og:video:height": "630",
+    };
+    html = html.replace("</head>", Object.entries(video)
+      .map(([property, content]) => `    <meta property="${property}" content="${escape(content)}" />\n`)
+      .join("") + "  </head>");
+  }
   if (route === "404")
     html = html.replace(
       "</head>",

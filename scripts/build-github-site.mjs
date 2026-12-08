@@ -30,8 +30,8 @@ if (!codes?.trim()) {
 const accessList = await createProAccessList(codes);
 await build({ root, mode: "production", base: "/", build: { outDir: output, manifest: true } });
 const articles = readBlogCatalog();
-await writeSiteSeo(output, articles);
 const html = await readFile(path.join(output, "index.html"), "utf8");
+await writeSiteSeo(output, articles);
 for (const page of [
   "app",
   "free",

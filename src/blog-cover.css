@@ -1,0 +1,124 @@
+.blog-card {
+  position: relative;
+}
+
+.blog-card-copy::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.blog-cover {
+  --cover-accent: #b1a0ff;
+  --cover-glow: #7356d447;
+  --cover-shadow: #171729;
+  --cover-shade: #353456;
+  --cover-metal: #595b89;
+  --cover-top: #7676a3;
+  --cover-edge: #adaad0;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: calc(var(--site-panel-radius) - 6px);
+  background:
+    radial-gradient(ellipse at 48% 46%, var(--cover-glow), transparent 72%),
+    radial-gradient(circle, #b8b7ff1a 1px, transparent 1.5px) 0 0 / 13px 13px,
+    var(--cover-shadow);
+}
+
+.blog-cover--storyboard {
+  --cover-accent: #b3edff;
+  --cover-glow: #399ba444;
+  --cover-shadow: #111f27;
+  --cover-shade: #284852;
+  --cover-metal: #46707a;
+  --cover-top: #68929b;
+  --cover-edge: #a9cfd6;
+}
+
+.blog-cover--drive {
+  --cover-accent: #a9f1cc;
+  --cover-glow: #4caa8147;
+  --cover-shadow: #14241f;
+  --cover-shade: #2e4e44;
+  --cover-metal: #456f5f;
+  --cover-top: #739685;
+  --cover-edge: #b3d0bd;
+}
+
+.blog-cover__figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.blog-cover .iso-fill { fill: var(--cover-shadow); }
+.blog-cover .iso-top { fill: var(--cover-top); }
+.blog-cover .iso-shade[data-shade="0"] { fill: var(--cover-shadow); }
+.blog-cover .iso-shade:is([data-shade="1"], [data-shade="2"]) { fill: var(--cover-shade); }
+.blog-cover .iso-shade[data-shade="3"] { fill: var(--cover-metal); }
+.blog-cover .iso-solid[data-lit] > .iso-top { fill: var(--cover-metal); }
+.blog-cover .iso-line { fill: none; stroke: var(--cover-edge); stroke-width: .65; }
+.blog-cover .iso-line[data-tone="faint"] { stroke-opacity: .35; }
+.blog-cover .iso-line[data-tone="lo"] { stroke-opacity: .58; }
+.blog-cover .iso-halo { fill: #000a; filter: blur(6px); transform: translateY(3px); }
+.blog-cover .iso-dots { fill: var(--cover-accent); }
+.blog-cover__metal { fill: var(--cover-metal); stroke: var(--cover-edge); stroke-width: 1; }
+.blog-cover__reel-hole { fill: var(--cover-shadow); stroke: var(--cover-edge); stroke-width: .55; }
+.blog-cover__lens { fill: #a996ff; stroke: #eee4ff; stroke-width: 1.05; }
+.blog-cover__beam { fill: var(--cover-accent); opacity: .21; }
+.blog-cover__accent, .blog-cover__indicator > .iso-top { fill: var(--cover-accent); }
+.blog-cover__paper > .iso-top { fill: #b9d8db; }
+.blog-cover__ink { fill: none; stroke: #25556a; stroke-width: 1.7; stroke-linejoin: round; }
+.blog-cover__ruler { fill: none; stroke: #c1dade; stroke-width: .65; }
+.blog-cover__board > .iso-top { fill: #386b58; }
+.blog-cover__contact > .iso-top { fill: #dfb987; }
+.blog-cover__status { fill: var(--cover-accent); }
+.blog-cover__engraving { fill: #edfff4; font: 5px ui-monospace, monospace; letter-spacing: .5px; }
+
+.blog-cover__toggle {
+  position: absolute;
+  z-index: 1;
+  inset: auto 10px 10px auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #d9d7ff54;
+  border-radius: 12px;
+  background: #161622e8;
+  color: #fff;
+  cursor: pointer;
+}
+
+.blog-cover__toggle:is(:hover, [aria-pressed="true"]) {
+  background: var(--cover-accent);
+  color: #14141e;
+}
+
+.blog-cover__rotor { animation: blog-cover-spin 5s linear infinite paused; }
+.blog-cover__scanner { animation: blog-cover-travel 2.4s ease-in-out infinite alternate paused; }
+.blog-cover__tray { animation: blog-cover-travel 2s ease-in-out infinite alternate paused; }
+.blog-cover__beam { animation: blog-cover-light 1.8s ease-in-out infinite alternate paused; }
+.blog-cover[data-active] :is(.blog-cover__rotor, .blog-cover__scanner, .blog-cover__tray, .blog-cover__beam) {
+  animation-play-state: running;
+}
+
+@keyframes blog-cover-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes blog-cover-travel {
+  to { translate: var(--travel-x) var(--travel-y); }
+}
+@keyframes blog-cover-light {
+  to { opacity: .54; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-cover :is(.blog-cover__rotor, .blog-cover__scanner, .blog-cover__tray, .blog-cover__beam) { animation: none; }
+  .blog-cover[data-active] :is(.blog-cover__scanner, .blog-cover__tray) { translate: var(--travel-x) var(--travel-y); }
+  .blog-cover[data-active] .blog-cover__rotor { transform: rotate(30deg); }
+  .blog-cover[data-active] .blog-cover__beam { opacity: .54; }
+}
