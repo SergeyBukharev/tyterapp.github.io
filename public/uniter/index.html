@@ -79,16 +79,12 @@ header{padding:9px 18px;gap:10px}.brand{font-size:14px}.logo{width:30px;height:3
 .exp-layout{grid-template-columns:minmax(0,.8fr) minmax(0,2fr)}
 .side{display:flex;flex-direction:column;min-width:0;min-height:calc(100dvh - 100px);gap:0}
 .product-switch{margin-top:auto;padding-top:16px;min-width:0}
-.product-trigger{width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1c1c1c;border:1px solid transparent;border-radius:12px;text-align:left;color:#d6d6dd;font-size:13px;padding:10px 12px;box-shadow:none}
-.product-trigger:hover,.product-trigger[aria-expanded="true"]{background:#292929;border-color:#494949}
-.product-label{display:flex;align-items:center;gap:9px;min-width:0}.product-label svg{width:17px;height:17px;flex:none;color:#aaaab5}.product-chevron{width:15px;height:15px;flex:none;color:#aaaab5;transition:transform .15s}.product-trigger[aria-expanded="true"] .product-chevron{transform:rotate(180deg)}
-.product-menu{top:auto;bottom:calc(100% - 9px);left:0;right:0;min-width:0;width:100%;max-width:100%}.product-menu a{display:flex;align-items:center;gap:10px;border-radius:8px;padding:9px;color:var(--fg);text-decoration:none;font-size:13px}.product-menu a:hover,.product-menu a:focus-visible{background:#353535;outline:none}.product-menu img{border-radius:7px;flex:none}.product-menu a span{flex:1}.product-menu a svg{width:15px;height:15px;color:var(--muted);flex:none}
 #learnOverlay{position:fixed;inset:0;z-index:100;background:#111}#learnOverlay[hidden]{display:none!important}#learnFrame{display:block;width:100%;height:100%;border:0;background:#111}
 @media(max-width:1180px){.shell{grid-template-columns:minmax(0,205px) minmax(0,1fr)}}
 @container (max-width:900px){#retention{grid-template-columns:1fr}.lab-grid{grid-template-columns:1fr}}
 @container (max-width:650px){.grid,.lab-grid,.exp-layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.exp-list{max-height:240px}}
 @container (max-width:480px){#retention #retentionFields,.fields,.nmt-fields,.nmt-seg-numbers{grid-template-columns:1fr}.chart-summary{grid-template-columns:1fr}.chart-summary .mini:last-child{grid-column:auto}.costrow{grid-template-columns:minmax(0,1fr) minmax(0,90px) 32px}.panel-body{padding:14px}.metric{padding:12px}.exp-title{grid-template-columns:1fr}.exp-status{justify-self:start}}
-@media(max-width:720px){.shell{display:block;padding:12px}.side{min-height:0;position:static}.product-switch{margin-top:0;padding-top:10px}.product-menu{bottom:auto;top:calc(100% + 7px)}.nav{max-width:100%}.actions{max-width:100%}}
+@media(max-width:720px){.shell{display:block;padding:12px}.side{min-height:0;position:static}.product-switch{margin-top:0;padding-top:10px}.nav{max-width:100%}.actions{max-width:100%}}
 @media(max-width:360px){.tabs{width:100%;flex-wrap:wrap}.tabs button{flex:1 1 auto;white-space:normal;min-width:0}.actions{gap:3px}.brand{gap:6px}.panel-head{padding:12px}.metrics{gap:8px}}
 
 
@@ -126,7 +122,6 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){#experimentBanner .banner-fluid,#experimentBanner::before{display:none!important}#experimentBanner{transition:none}}
 .exp-card textarea:not([readonly]),.exp-card select:not([disabled]){cursor:text}.exp-card select:not([disabled]){cursor:pointer}
 /* V15: current product + slow, feathered neon water */
-.product-menu a[aria-current="page"]{background:#35314e;color:#e8e4ff;box-shadow:inset 0 0 0 1px #8177fc50}.product-menu a[aria-current="page"]:hover,.product-menu a[aria-current="page"]:focus-visible{background:#403a61}.product-menu a[aria-current="page"]>svg{color:#bcb3ff}.product-menu .product-uniter-logo{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;background:var(--blue);border-radius:7px}.product-menu .product-uniter-logo svg{width:19px;height:19px;color:white}.product-menu a[aria-current="page"]>span:not(.product-uniter-logo){font-weight:600}
 #experimentBanner{transition:border-color 1500ms ease,filter 1200ms ease}#experimentBanner:hover{border-color:oklch(72% .20 295);filter:brightness(1.045)}
 #experimentBanner[data-fluid=fallback]::before{background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),transparent 5%,oklch(70% .26 304 / .56) 18%,oklch(75% .22 215 / .28) 30%,transparent 52%);transform:scale(.25)}
 #experimentBanner[data-fluid=fallback].fluid-ripple::before{animation:fluidFallback15 1600ms cubic-bezier(.22,.6,.3,1) both}@keyframes fluidFallback15{0%{opacity:0;transform:scale(.25)}18%{opacity:.75}65%{opacity:.35}100%{opacity:0;transform:scale(3.6)}}
@@ -171,21 +166,21 @@ html{scroll-behavior:smooth}
 @media(max-width:720px){.side .nav a{gap:7px}.side .nav .nav-icon{width:17px;height:17px;flex-basis:17px}}
 @media(prefers-reduced-motion:reduce){.side .nav .nav-icon{transition:none}}
 
-/* V23 — quiet dropdown controls, shared with the product switcher. */
-.dropdown-trigger, .product-trigger {
+/* V23 — quiet dropdown controls. */
+.dropdown-trigger {
   background:#242329; border:1px solid #414049; color:#dddbe7;
   box-shadow:none; transition:background 180ms ease,border-color 180ms ease,color 180ms ease;
 }
-.dropdown-trigger:hover,.product-trigger:hover {
+.dropdown-trigger:hover {
   background:#302e3b; border-color:#514d65; color:#f1efff;
 }
-.dropdown-trigger[aria-expanded="true"],.product-trigger[aria-expanded="true"] {
+.dropdown-trigger[aria-expanded="true"] {
   background:#333049; border-color:#5b557c; color:#e8e3ff;
 }
-.dropdown-trigger svg,.product-chevron {color:#aaa4c2;transition:transform 180ms ease,color 180ms ease}
+.dropdown-trigger svg {color:#aaa4c2;transition:transform 180ms ease,color 180ms ease}
 .dropdown-trigger[aria-expanded="true"] svg {transform:rotate(180deg);color:#c9c1ff}
-.dropdown-trigger:focus-visible,.product-trigger:focus-visible {outline:2px solid #8980ff;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.dropdown-trigger,.product-trigger,.dropdown-trigger svg,.product-chevron{transition:none}}
+.dropdown-trigger:focus-visible {outline:2px solid #8980ff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.dropdown-trigger,.dropdown-trigger svg{transition:none}}
 
 /* V33 — main experiment banner only: violet/lavender mesh and hover film grain. */
 #experimentBanner{
@@ -245,8 +240,8 @@ body.watch-active .shell{padding-bottom:calc(84px + env(safe-area-inset-bottom))
 
 
 /* V58 — consistent Uniter brand mark. */
-#brandHome .logo,.product-uniter-logo{background:transparent;overflow:hidden}
-#brandHome .logo svg,.product-uniter-logo svg{display:block;width:100%;height:100%;flex:none}
+#brandHome .logo{background:transparent;overflow:hidden}
+#brandHome .logo svg{display:block;width:100%;height:100%;flex:none}
 </style><style>
 /* V20: live metrics stay in view while editing Next Move Theory. */
 #nmtWorkspace{--nmt-sticky-top:62px;--nmt-anchor-offset:190px}
@@ -273,7 +268,15 @@ body.watch-active .shell{padding-bottom:calc(84px + env(safe-area-inset-bottom))
 .side-banner .independent-ripple{position:absolute;z-index:0;width:90%;aspect-ratio:1;pointer-events:none;border-radius:50%;background:radial-gradient(circle in oklch,oklch(76% .16 220 / .25),oklch(68% .22 280 / .35) 22%,oklch(68% .23 310 / .14) 42%,transparent 72%);animation:independentRipple 2000ms linear both}
 .side-banner[data-fluid=canvas2d] .independent-ripple,.side-banner[data-fluid=webgl2] .independent-ripple{display:none}
 #uniterParticleSky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:block;visibility:hidden}
-@media(min-width:721px){.side{min-height:var(--side-aligned-height,calc(100dvh - 94px))}}
+@media (min-width: 721px) {
+  .side { height: var(--side-aligned-height, calc(100dvh - 94px)); }
+  .side > .nav {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+  }
+}
 @media(prefers-reduced-motion:reduce),(hover:none){#uniterParticleSky,.side-banner .banner-shine,.side-banner .banner-fluid,.side-banner .independent-ripple{display:none!important}#experimentBanner,#experimentBanner:hover,.side-banner,.side-banner:hover{transform:none!important;filter:none!important}}
 
 /* V26 — reflected light rises from the navigation's lower edge. */
@@ -702,7 +705,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   header,
   .nav,
   .menu,
-  .product-menu,
   .project-dialog,
   .paywall-surface {
     background: var(--bg);
@@ -764,7 +766,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 
   button:not(.experiment-banner, .brand-home),
   .dropdown-trigger,
-  .product-trigger,
   input:is([type="text"], [type="number"], [type="search"]),
   select,
   textarea {
@@ -858,14 +859,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 
   .nav a:not(.experiment-banner):hover,
   .menu :is(button, a):hover,
-  .product-menu a:focus-visible,
-  .dropdown-trigger:hover,
-  .product-trigger:hover {
+  .dropdown-trigger:hover {
     background: var(--uniter-hover);
   }
 
   .nav a.active:not(.experiment-banner),
-  .product-trigger[aria-expanded="true"],
   .dropdown-trigger[aria-expanded="true"],
   #expFilters button.active,
   #watchOptions .watch-option[aria-pressed="true"],
@@ -894,7 +892,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 
   @media (pointer: coarse) {
     .nav a,
-    .product-trigger,
     .dropdown-trigger,
     input:is([type="text"], [type="number"], [type="search"]),
     select {
@@ -903,6 +900,85 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   }
 }
 
+/* Mirrors the Products disclosure on the Tyter landing page. */
+.product-switch {
+  --product-card: oklch(0.252 0 0);
+  --product-hover: oklch(0.321 0 0);
+  --product-muted: oklch(0.824 0.004 271.36);
+  --product-border: oklch(1 0 0 / 0.149);
+  z-index: 5;
+}
+
+.product-switch .product-switch__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--product-border);
+  border-radius: 12px;
+  color: white;
+  background: var(--product-card);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.product-switch .product-switch__trigger:is(:hover, [aria-expanded="true"]),
+.product-switch__option:is(:hover, :focus-visible) {
+  background: var(--product-hover);
+}
+
+.product-switch__icons {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--product-muted);
+}
+
+.product-switch__trigger[aria-expanded="true"] .product-switch__chevron {
+  transform: rotate(180deg);
+}
+
+.product-switch__panel {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(256px, calc(100% - 16px));
+  padding: 5px;
+  border: 1px solid var(--product-border);
+  border-radius: 17px;
+  background: var(--product-card);
+  box-shadow: 0 8px 28px oklch(0 0 0 / 0.2);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.product-switch__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.product-switch__option strong,
+.product-switch__option small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.product-switch__option strong { font-size: 16px; }
+.product-switch__option small { color: var(--product-muted); font-size: 13px; }
+.product-switch__option > svg { flex: none; }
+.product-switch__option:focus-visible { outline-offset: -2px; }
+
 .nmt-funnel__body { display: grid; gap: 14px; }
 .nmt-funnel__controls,
 .nmt-funnel__fields {
@@ -910,10 +986,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
   gap: 10px;
 }
-.nmt-funnel__controls { max-width: 620px; }
-.nmt-funnel__controls select { width: 100%; }
+.nmt-funnel__scope { width: min(100%, 320px); }
+.nmt-funnel__scope select { width: 100%; }
+.nmt-funnel__scope select,
 .nmt-funnel__controls :is(select, input), .nmt-funnel__fields input {
   min-height: 44px;
+}
+.nmt-funnel__settings {
+  border: 1px solid var(--line);
+  border-radius: var(--uniter-control-radius, 12px);
+}
+.nmt-funnel__settings-toggle {
+  min-height: 44px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.nmt-funnel__settings-content {
+  display: grid;
+  gap: 14px;
+  padding: 0 14px 14px;
+}
+.nmt-funnel__labels {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.nmt-funnel__labels legend {
+  margin-bottom: 6px;
+  padding: 0;
 }
 .nmt-funnel__stages {
   display: grid;
@@ -925,6 +1026,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   border-radius: var(--uniter-control-radius, 12px);
 }
 .nmt-funnel__stage { display: grid; gap: 6px; min-width: 0; }
+.nmt-funnel__stages[data-layout="funnel"] { gap: 5px; }
+.nmt-funnel__stages[data-layout="funnel"] .nmt-funnel__stage {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height: 52px;
+  gap: 12px;
+}
+.nmt-funnel__stage-copy { align-self: center; min-width: 0; }
+.nmt-funnel__stages[data-layout="bars"] .nmt-funnel__stage-copy { order: -1; }
 .nmt-funnel__stage-head {
   display: flex;
   justify-content: space-between;
@@ -932,6 +1041,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   flex-wrap: wrap;
   gap: 4px 12px;
 }
+.nmt-funnel__stage-name { max-width: 100%; overflow-wrap: anywhere; }
 .nmt-funnel__count { font-variant-numeric: tabular-nums; }
 .nmt-funnel__track {
   display: grid;
@@ -953,21 +1063,64 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   background: linear-gradient(95deg in oklch, oklch(.62 .21 268), oklch(.68 .17 295));
   transition: width 160ms ease-out;
 }
+.nmt-funnel__stages[data-layout="funnel"] .nmt-funnel__track {
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+}
+.nmt-funnel__stages[data-layout="funnel"] .nmt-funnel__fill {
+  --funnel-top: calc(var(--nmt-funnel-fill) / 2);
+  --funnel-bottom: calc(var(--nmt-funnel-next) / 2);
+  width: 100%;
+  clip-path: polygon(
+    calc(50% - var(--funnel-top)) 0, calc(50% + var(--funnel-top)) 0,
+    calc(50% + var(--funnel-bottom)) 100%, calc(50% - var(--funnel-bottom)) 100%
+  );
+  transition: clip-path 160ms ease-out;
+}
 .nmt-funnel__note, .nmt-funnel__summary { margin: 0; color: var(--muted); }
 .nmt-funnel__note { font-size: 12px; }
 .nmt-funnel__summary strong { color: var(--fg); }
 .nmt-funnel__summary[data-invalid] { color: oklch(.83 .12 78); }
+@media (max-width: 600px) {
+  .nmt-funnel__stages { padding: 10px; }
+  .nmt-funnel__stages[data-layout="funnel"] .nmt-funnel__stage {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .nmt-funnel__fill { transition: none; }
+  .nmt-funnel__stages .nmt-funnel__stage .nmt-funnel__fill { transition: none; }
 }
 @media print {
-  .nmt-funnel__track { display: none; }
+  .nmt-funnel__settings, .nmt-funnel__track { display: none; }
+  .nmt-funnel__stages[data-layout="funnel"] .nmt-funnel__stage {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
   .nmt-funnel__summary[data-invalid] { color: inherit; }
 }
 </style>
 </head><body>
 <header><button type="button" class="brand brand-home" id="brandHome" aria-label="Uniter — обзор проекта"><div class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="uniterMarkGradientHeader" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a96aff"/><stop offset=".48" stop-color="#5139f5"/><stop offset="1" stop-color="#3516bb"/></linearGradient></defs><rect width="100" height="100" rx="27" fill="url(#uniterMarkGradientHeader)"/><path d="M27 33V51a23 23 0 0 0 46 0V33" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg></div><span><strong>Uniter</strong></span></button><div class="actions"><button class="iconbtn" id="undo" title="Отменить последнее изменение (Ctrl+Z)" aria-label="Отменить"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12"/></svg></button><button class="iconbtn" id="redo" title="Повторить (Ctrl+Shift+Z)" aria-label="Повторить"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5m5 5H10a6 6 0 0 0 0 12"/></svg></button><div class="dropdown"><button class="iconbtn" id="historyToggle" title="История версий" aria-label="История версий" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/></svg></button><div class="menu history-menu" id="historyMenu" hidden><div class="menu-head">История версий</div><div id="historyList"></div></div></div><button class="iconbtn" id="reset" title="Сбросить модель" aria-label="Сбросить модель"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button><div class="dropdown"><button class="export-btn dropdown-trigger" id="exportToggle" aria-expanded="false">Экспорт <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="exportMenu" hidden><button id="xlsx">Excel (.xlsx)</button><button id="csv">CSV (.csv)</button><button id="export">JSON (.json)</button><hr><button id="import">Импорт JSON</button></div></div><input type="file" id="file" accept=".json,application/json" hidden></div></header>
-<div class="shell"><aside class="side"><div class="project-switch dropdown"><button id="projectToggle" class="dropdown-trigger" type="button" aria-label="Выбрать проект" aria-expanded="false" aria-controls="projectMenu"><span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5"/></svg></span><span id="projectLabel">Unit Economy</span><svg class="project-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="projectMenu" hidden><div class="project-menu-head"><span>Проекты</span><span id="projectCount">1 / 3</span></div><div id="projectList"></div><hr><button id="newProject" type="button"><span>＋</span> Новый проект</button><button id="deleteProject" type="button" hidden>Удалить текущий проект</button></div></div><div class="model-switch dropdown"><select id="modelType" hidden aria-hidden="true" tabindex="-1"><option value="saas">SaaS · подписка + токены</option><option value="paas">PaaS · потребление</option><option value="nmt">Next Move Theory</option></select><button id="modelToggle" class="export-btn dropdown-trigger" aria-label="Выбрать модель" aria-expanded="false" aria-controls="modelMenu"><span id="modelLabel">SaaS · подписка + токены</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="modelMenu" hidden><button data-model-choice="saas">SaaS · подписка + токены</button><button data-model-choice="paas">PaaS · потребление</button><hr><button data-model-choice="nmt">Next Move Theory <small>ex AURA</small></button><button id="learnMenuItem">Обучение NMT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></div><nav class="nav"><a href="#overview" class="active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg> Обзор</a><a href="#marginLab"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19 19 4M12 4h7v7"/><path d="M4 12v7h7" opacity=".45"/></svg> Маржа</a><a href="#model"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg> Монетизация</a><a href="#expenses"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h10"/></svg> Расходы</a><a href="#breakeven"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18 21 6M3 11l18 3"/><circle cx="12" cy="12" r="2.2" fill="var(--nav-icon-dot,#1c1c1c)"/></svg> Безубыточность</a><a href="#retention"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 8A8 8 0 0 0 6 5.5L3 9m0 0V4m0 5h5M4.5 16A8 8 0 0 0 18 18.5l3-3m0 0v5m0-5h-5"/></svg> LTV / CAC</a></nav><nav class="nav" id="nmtNav" hidden><a class="active" href="#overview"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg> Обзор</a><a href="#nmtGoal"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg> Цель и ограничение</a><a href="#nmtSegments"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="9" r="4.5"/><circle cx="16" cy="9" r="4.5"/><circle cx="12" cy="16" r="4.5"/></svg> Сегменты · AJTBD</a><a href="#nmtFunnel"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg> Воронка клиента</a><a href="#nmtEconomy"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16"/><rect x="8" y="12" width="3" height="5" rx=".7"/><rect x="15" y="6" width="3" height="11" rx=".7"/></svg> Юнит-экономика</a><a href="#nmtRat"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 9-9 9-9-9 9-9Z"/><path d="M12 7v6"/><circle cx="12" cy="16.5" r=".8" fill="currentColor" stroke="none"/></svg> RAT · гипотезы</a><a href="#nmtMove"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/><circle cx="5" cy="12" r="2" fill="var(--nav-icon-dot,#1c1c1c)"/></svg> Следующий ход</a></nav><a class="experiment-link experiment-banner side-banner" href="#experiments"><span class="banner-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v7L4.5 19a1.3 1.3 0 0 0 1.1 2h12.8a1.3 1.3 0 0 0 1.1-2L14 10V3M8 15h8"/></svg></span><span class="banner-copy"><strong>Карточки экспериментов</strong></span><svg class="banner-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><div class="product-switch dropdown"><button class="product-trigger" id="productToggle" aria-label="Выбрать продукт" aria-expanded="false" aria-controls="productMenu"><span class="product-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Продукты</span></span><svg class="product-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu product-menu" id="productMenu" hidden><a id="uniterProduct" href="#overview" aria-current="page"><span class="product-uniter-logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="uniterMarkGradientProduct" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a96aff"/><stop offset=".48" stop-color="#5139f5"/><stop offset="1" stop-color="#3516bb"/></linearGradient></defs><rect width="100" height="100" rx="27" fill="url(#uniterMarkGradientProduct)"/><path d="M27 33V51a23 23 0 0 0 46 0V33" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg></span><span>Uniter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></a><a id="tyterProduct" href="https://tyter.app" target="_blank" rel="noopener noreferrer"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAmCAIAAAAnX375AAAFDElEQVR4nLVYS2hcVRj+/nNvZpLcybvMtGpbYloQKbhwETCLQtVCFykYFSJCNl0oFQulVFx0WdyUUulCrNBNaCEiLdSAkAoRF1kURFtMEbQ1YK0k6WPymPfccz4X505m5s6MuSnx43K59z/3nO/853+c/1zp6+tDDRy3uz/5bk//kY7EAdftAQQiAEUUSYCAABCAwMYrAJIiAhICgLn1XzOrc4/+uVwq/o16SC1ld/+be/d/7sYGRNyAjNXhm6BpkwAkQFKD/tLDS0sPLmh/vQllaveJXXtOK6cd4rTk2ApEQBqynM/+8efd90rFh1auAr4XPt6157SoOERtCx+sqlAisfbO/S++fMVxu6qUvTuOpnafFBUT5YCyPYRViFJuvGNo5+5Pq5TJ5z9SKibyf/BZUkdUW3/ync6uVwGo7t6Dsfa9EGfD97YfpFjW1PsAVKL3oFKOiIpCOTSIncmwJAJERIkoz2oZ79gPKKn40X/jkxM4f7bKOjGOSxfw2nCUrgCU43THO/aptviu6Es6M4tUMmCdGMfEOO4t4M58lK4CEYg4TpfrOImIfACuTyPhBcp5Hu4t4NQZZLOR+m6o5dogZDNnTXgYG8Xbo/C8cJOV7BvEjat18jvzOHcRi8uNjCQEBEHXRmxTHD+Gw4dwZ77pEE2Q8DA0iC8v4MOTDV0EAEVEIK6ICrJzfcJ85QAOH8LkFCanIvFZpJK4+hXGRvHF5foGm3RJkhW+hixn3XLu1hb4ACwt4/5C08iRjZtbFTVb4EzFNUaGcfxYS6bb8zh3MdylHtXRld32No2ShIdUEp6HxWVksuHnUH5ogUBRVZlDpO3j+jROncH1aQCYu4VTZxpstgmnYGPzkmdNsBGDkkENQQCuACLSNC5rMTOLxWXcWwjLbTZolLdgBggXEJJRtGyV2KIkPBFACJHAllbLaPN8dti6zWppc1EkWyY8eB4SXvCcSiKbbRUVYUYSJCFwrX6b2tLi/NlqmI8MY2QYAD44ifsRbCkiVjN3S546ORXOLJlsJD6AhFUTLmkA06pU3ZnEUk2Cnru1eQpMeA1LbfMpjeVWpKZ9qdfXDj02GkWDKsZGMTSImdl6KQGQNKQG4Pr+SltsgEaLuEF5DgDIZDE5hYlx3Lga0UEAIJXE4nKTlSANYcgySFeX02SJKAOxkA9NTmFxGSPDgYtuikwWM7O4Nl2Xkio1u6YpGlMkjZvL/NzeuU+pTpGYUm2or7tuzuLmbHjoLYEkjTG6qHVe+7lCbl6tpb/X/prWWaMLNBrgttazJI1h0Zic9jPrKz8CcAvZu4Xcgqh2JS5EFDpEHFHWqM9KHhy+QKMNS9rP+uVV7a+uPf0WdhkfL132y+lS+akurxqdIUs0mjQ18UPAVC4CpnLWDDVVLhpSG1PSJueX1/xyulx6uvLku0LuN9iqIL/+U/rRtd4db9H4LkuO8ZSKi7RBRKAIClQ4cCUIMzYsBWkAEtrootF531/zy2vF/P2VR9/YD4JCJL18hdS9A0eNzinHc1xPpE2JA3FqWGxapkAIghCpHKFrCygawhhTMrpgdE7768XCX0sPPtP+k2Cc2lN0ovf1nr4jbvw5peJKxSEbZxU7NmlP8U1tVzWiJozRRbJEU1xP/5B+/DVNrvpx+F9BW3+846Wunjfscayyw9QT2X8CDStaczel0lI+80she7uY/z08vxBlHb07UDv96NAmR5Nv1fovwvdv7tRlAKEAAAAASUVORK5CYII=" alt="" width="26" height="26"><span>Tyter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></aside>
+<div class="shell"><aside class="side"><div class="project-switch dropdown"><button id="projectToggle" class="dropdown-trigger" type="button" aria-label="Выбрать проект" aria-expanded="false" aria-controls="projectMenu"><span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5"/></svg></span><span id="projectLabel">Unit Economy</span><svg class="project-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="projectMenu" hidden><div class="project-menu-head"><span>Проекты</span><span id="projectCount">1 / 3</span></div><div id="projectList"></div><hr><button id="newProject" type="button"><span>＋</span> Новый проект</button><button id="deleteProject" type="button" hidden>Удалить текущий проект</button></div></div><div class="model-switch dropdown"><select id="modelType" hidden aria-hidden="true" tabindex="-1"><option value="saas">SaaS · подписка + токены</option><option value="paas">PaaS · потребление</option><option value="nmt">Next Move Theory</option></select><button id="modelToggle" class="export-btn dropdown-trigger" aria-label="Выбрать модель" aria-expanded="false" aria-controls="modelMenu"><span id="modelLabel">SaaS · подписка + токены</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="modelMenu" hidden><button data-model-choice="saas">SaaS · подписка + токены</button><button data-model-choice="paas">PaaS · потребление</button><hr><button data-model-choice="nmt">Next Move Theory <small>ex AURA</small></button><button id="learnMenuItem">Обучение NMT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></div><nav class="nav"><a href="#overview" class="active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg> Обзор</a><a href="#marginLab"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19 19 4M12 4h7v7"/><path d="M4 12v7h7" opacity=".45"/></svg> Маржа</a><a href="#model"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg> Монетизация</a><a href="#expenses"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h10"/></svg> Расходы</a><a href="#breakeven"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18 21 6M3 11l18 3"/><circle cx="12" cy="12" r="2.2" fill="var(--nav-icon-dot,#1c1c1c)"/></svg> Безубыточность</a><a href="#retention"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 8A8 8 0 0 0 6 5.5L3 9m0 0V4m0 5h5M4.5 16A8 8 0 0 0 18 18.5l3-3m0 0v5m0-5h-5"/></svg> LTV / CAC</a><a href="#nmtFunnel"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7Z"/></svg> Воронка клиента</a></nav><nav class="nav" id="nmtNav" hidden><a class="active" href="#overview"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg> Обзор</a><a href="#nmtGoal"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg> Цель и ограничение</a><a href="#nmtSegments"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="9" r="4.5"/><circle cx="16" cy="9" r="4.5"/><circle cx="12" cy="16" r="4.5"/></svg> Сегменты · AJTBD</a><a href="#nmtFunnel"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg> Воронка клиента</a><a href="#nmtEconomy"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16"/><rect x="8" y="12" width="3" height="5" rx=".7"/><rect x="15" y="6" width="3" height="11" rx=".7"/></svg> Юнит-экономика</a><a href="#nmtRat"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 9-9 9-9-9 9-9Z"/><path d="M12 7v6"/><circle cx="12" cy="16.5" r=".8" fill="currentColor" stroke="none"/></svg> RAT · гипотезы</a><a href="#nmtMove"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/><circle cx="5" cy="12" r="2" fill="var(--nav-icon-dot,#1c1c1c)"/></svg> Следующий ход</a></nav><a class="experiment-link experiment-banner side-banner" href="#experiments"><span class="banner-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v7L4.5 19a1.3 1.3 0 0 0 1.1 2h12.8a1.3 1.3 0 0 0 1.1-2L14 10V3M8 15h8"/></svg></span><span class="banner-copy"><strong>Карточки экспериментов</strong></span><svg class="banner-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><div class="product-switch dropdown">
+  <button type="button" class="product-switch__trigger" id="productToggle" aria-expanded="false" aria-controls="productMenu">
+    <span>Продукты</span>
+    <span class="product-switch__icons" aria-hidden="true">
+      <svg class="product-switch__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    </span>
+  </button>
+  <div class="product-switch__panel" id="productMenu" hidden>
+    <a class="product-switch__option" id="uniterProduct" href="#overview" aria-current="page" aria-labelledby="uniterProductName" aria-describedby="uniterProductDescription">
+      <span><strong id="uniterProductName">Uniter</strong><small id="uniterProductDescription">Калькулятор юнит-экономики</small></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+    </a>
+    <a class="product-switch__option" id="tyterProduct" href="https://tyter.app" target="_blank" rel="noopener noreferrer" aria-labelledby="tyterProductName" aria-describedby="tyterProductDescription">
+      <span><strong id="tyterProductName">Tyter</strong><small id="tyterProductDescription">Редактор сценариев и раскадровок</small></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+    </a>
+  </div>
+</div></aside>
 <main class="main" id="overview"><section class="hero"><div class="doc-title"><h1 id="docTitle">Unit Economy</h1><input id="titleInput" type="text" maxlength="100" aria-label="Название документа" hidden><button id="editTitle" class="iconbtn" title="Редактировать название" aria-label="Редактировать название"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/></svg></button></div><div><div class="tabs" aria-label="Сценарий"><button data-scenario="low">Пессимистичный</button><button data-scenario="base" class="active">Базовый</button><button data-scenario="high">Оптимистичный</button></div><span id="saved" hidden></span></div></section>
 <section class="metrics" id="financeMetrics" aria-label="Финансовые показатели"><div class="metric"><div class="name">Выручка / мес.</div><div class="val" id="revenue">—</div><div class="desc" id="revenueSub"></div></div><div class="metric"><div class="name">Маржинальность</div><div class="val" id="margin">—</div><div class="desc">после переменных затрат</div></div><div class="metric"><div class="name">Прибыль / мес.</div><div class="val" id="profit">—</div><div class="desc" id="profitSub"></div></div><div class="metric"><div class="name">Точка безубыточности</div><div class="val" id="be">—</div><div class="desc" id="beSub">пользователей MAU</div></div></section>
 <section class="lab-grid" id="marginLab" aria-label="Основная модель и песочница">
@@ -986,12 +1139,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 <section class="panel nmt-funnel" id="nmtFunnel" aria-labelledby="nmtFunnelTitle">
   <div class="panel-head"><h2 id="nmtFunnelTitle">Воронка клиента</h2></div>
   <div class="panel-body nmt-funnel__body">
-    <div class="nmt-funnel__controls">
-      <div class="nmt-field"><label for="nmtFunnelSegment">Сегмент воронки</label><select id="nmtFunnelSegment"></select></div>
-      <div class="nmt-field"><label for="nmtFunnelPeriod">Период</label><input id="nmtFunnelPeriod" type="text" maxlength="100" data-nmt-key="funnelPeriod" placeholder="Например, ноябрь 2026"></div>
-    </div>
-    <p class="nmt-funnel__note">Вводи количество участников одной группы за один период. «Новые платящие» — первая оплата из этой группы.</p>
-    <div class="nmt-funnel__fields" id="nmtFunnelFields"></div>
+    <div class="nmt-field nmt-funnel__scope"><label for="nmtFunnelSegment">Сегмент воронки</label><select id="nmtFunnelSegment"></select></div>
+    <details class="nmt-funnel__settings">
+      <summary class="nmt-funnel__settings-toggle">Настройки воронки</summary>
+      <div class="nmt-funnel__settings-content">
+        <div class="nmt-funnel__controls">
+          <div class="nmt-field"><label for="nmtFunnelLayout">Вид графика</label><select id="nmtFunnelLayout" data-nmt-key="funnelLayout"><option value="funnel">Воронка</option><option value="bars">Полосы</option></select></div>
+          <div class="nmt-field"><label for="nmtFunnelPeriod">Период</label><input id="nmtFunnelPeriod" type="text" maxlength="100" data-nmt-key="funnelPeriod" placeholder="Например, ноябрь 2026"></div>
+        </div>
+        <fieldset class="nmt-funnel__labels"><legend>Названия этапов</legend><div class="nmt-funnel__fields" id="nmtFunnelLabels"></div></fieldset>
+        <p class="nmt-funnel__note" id="nmtFunnelFieldsHint"></p>
+        <div class="nmt-funnel__fields" id="nmtFunnelFields"></div>
+      </div>
+    </details>
+    <p class="nmt-funnel__note" id="nmtFunnelPeriodLabel" hidden></p>
     <ol class="nmt-funnel__stages" id="nmtFunnelStages" aria-label="Этапы воронки"></ol>
     <p class="nmt-funnel__summary" id="nmtFunnelSummary" aria-live="polite"></p>
   </div>
@@ -1015,13 +1176,16 @@ function projectSaveIndex(){try{localStorage.setItem(projectIndexKey,JSON.string
 function projectRead(k,fallback){try{const raw=localStorage.getItem(projectKey(k));return raw===null?fallback:JSON.parse(raw)}catch{return fallback}}
 const key='uniter-unit-economy-v1';const clone=o=>JSON.parse(JSON.stringify(o));defaults.model='saas';
 const paasDefaults={...clone(defaults),model:'paas',mau:1000,conversion:20,price:10,credits:1000,packPrice:0.012,packCredits:1,packs:500,freeCost:.12,paidCost:1,fee:2.9,feeFixed:.3,churn:4,cac:40,ops:[{name:'API-запросы',unit:'запрос',qty:2000,tokens:1,cost:.002},{name:'Вычисления',unit:'CPU-час',qty:20,tokens:20,cost:.12},{name:'Хранение',unit:'ГБ / месяц',qty:10,tokens:10,cost:.03},{name:'Исходящий трафик',unit:'ГБ',qty:10,tokens:5,cost:.02},{name:'Фоновые задачи',unit:'выполнение',qty:30,tokens:2,cost:.003},{name:'База данных',unit:'1000 запросов',qty:20,tokens:5,cost:.01}],costs:[{name:'Инфраструктура платформы',amount:350},{name:'Разработка и поддержка',amount:2500},{name:'Маркетинг',amount:500},{name:'Сервисы и подписки',amount:100}]};
-const nmtInitial={goal:'',metric:'',constraint:'',target:'',funnelPeriod:'',fixed:0,segments:[{name:'Новый сегмент',job:'',context:'',value:'',group:'—',satisfaction:'Не измерено',clients:0,price:0,cost:0,cac:0,churn:0}],risks:[{name:'',impact:3,uncertainty:3,status:'Не проверена',test:'',threshold:''}],decision:'Не принято',move:'',criterion:'',owner:''};
+const nmtInitial={goal:'',metric:'',constraint:'',target:'',funnelPeriod:'',funnelLayout:'funnel',funnelStageLabels:[],fixed:0,segments:[{name:'Новый сегмент',job:'',context:'',value:'',group:'—',satisfaction:'Не измерено',clients:0,price:0,cost:0,cac:0,churn:0}],risks:[{name:'',impact:3,uncertainty:3,status:'Не проверена',test:'',threshold:''}],decision:'Не принято',move:'',criterion:'',owner:''};
 const nmtFunnelStages = [
   ['funnelVisitors', 'Посетители'],
   ['funnelLeads', 'Заявки'],
   ['funnelActivations', 'Активации'],
   ['funnelNewCustomers', 'Новые платящие'],
 ];
+const nmtFunnelStageName = (funnel, index) =>
+  funnel.funnelStageLabels[index]?.trim() || nmtFunnelStages[index][1];
+
 function nmtFunnelCount(value) {
   if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return null;
   const count = Number(value);
@@ -1031,7 +1195,7 @@ const nmtDefaults={...clone(defaults),model:'nmt',nmt:clone(nmtInitial)};
 for(const [kind,rows] of [['cost-saas',defaults.costs],['cost-paas',paasDefaults.costs],['segment',nmtInitial.segments],['risk',nmtInitial.risks],['segment',nmtDefaults.nmt.segments],['risk',nmtDefaults.nmt.risks]])rows.forEach((r,i)=>r._watchId=kind+'-'+i);
 function watchRowIds(rows,kind){const seen=new Set();for(const r of rows){if(!r._watchId||seen.has(r._watchId))r._watchId=kind+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));seen.add(r._watchId)}}
 const defaultsFor=m=>m==='paas'?paasDefaults:m==='nmt'?nmtDefaults:defaults;let profiles={},docTitle='Unit Economy';try{profiles=JSON.parse(localStorage.getItem(projectKey('uniter-profiles-v1')))||{};docTitle=localStorage.getItem(projectKey('uniter-title-v1'))||'Unit Economy'}catch{}
-function normalizeNmt(o){const n=clone(nmtInitial);if(!o||typeof o!=='object')return n;const txt=(v,d='')=>typeof v==='string'?v.slice(0,4000):d;for(const k of ['goal','metric','constraint','target','decision','move','criterion','owner'])n[k]=txt(o[k],n[k]);n.funnelPeriod=txt(o.funnelPeriod).slice(0,100);n.fixed=val(o.fixed);if(Array.isArray(o.segments))n.segments=o.segments.slice(0,100).map((r,i)=>({_watchId:txt(r?._watchId,'segment-'+i),name:txt(r?.name,'Сегмент'),job:txt(r?.job),context:txt(r?.context),value:txt(r?.value),group:['—','A','B','C','D','X'].includes(r?.group)?r.group:'—',satisfaction:['Не измерено','Высокая','Средняя','Низкая'].includes(r?.satisfaction)?r.satisfaction:'Не измерено',clients:val(r?.clients),price:val(r?.price),cost:val(r?.cost),cac:val(r?.cac),churn:val(r?.churn,100),...Object.fromEntries(nmtFunnelStages.map(([key])=>[key,nmtFunnelCount(r?.[key])]))}));if(Array.isArray(o.risks))n.risks=o.risks.slice(0,100).map((r,i)=>({_watchId:txt(r?._watchId,'risk-'+i),name:txt(r?.name),impact:Math.max(1,val(r?.impact??3,5)),uncertainty:Math.max(1,val(r?.uncertainty??3,5)),status:['Не проверена','В работе','Подтверждена','Опровергнута'].includes(r?.status)?r.status:'Не проверена',test:txt(r?.test),threshold:txt(r?.threshold)}));return n}
+function normalizeNmt(o){const n=clone(nmtInitial);if(!o||typeof o!=='object')return n;const txt=(v,d='')=>typeof v==='string'?v.slice(0,4000):d;for(const k of ['goal','metric','constraint','target','decision','move','criterion','owner'])n[k]=txt(o[k],n[k]);n.funnelPeriod=txt(o.funnelPeriod).slice(0,100);n.funnelLayout=o.funnelLayout==='bars'?'bars':'funnel';n.funnelStageLabels=nmtFunnelStages.map((_,i)=>txt(o.funnelStageLabels?.[i]).slice(0,48));n.fixed=val(o.fixed);if(Array.isArray(o.segments))n.segments=o.segments.slice(0,100).map((r,i)=>({_watchId:txt(r?._watchId,'segment-'+i),name:txt(r?.name,'Сегмент'),job:txt(r?.job),context:txt(r?.context),value:txt(r?.value),group:['—','A','B','C','D','X'].includes(r?.group)?r.group:'—',satisfaction:['Не измерено','Высокая','Средняя','Низкая'].includes(r?.satisfaction)?r.satisfaction:'Не измерено',clients:val(r?.clients),price:val(r?.price),cost:val(r?.cost),cac:val(r?.cac),churn:val(r?.churn,100),...Object.fromEntries(nmtFunnelStages.map(([key])=>[key,nmtFunnelCount(r?.[key])]))}));if(Array.isArray(o.risks))n.risks=o.risks.slice(0,100).map((r,i)=>({_watchId:txt(r?._watchId,'risk-'+i),name:txt(r?.name),impact:Math.max(1,val(r?.impact??3,5)),uncertainty:Math.max(1,val(r?.uncertainty??3,5)),status:['Не проверена','В работе','Подтверждена','Опровергнута'].includes(r?.status)?r.status:'Не проверена',test:txt(r?.test),threshold:txt(r?.threshold)}));return n}
 function normalize(o){let x=clone(defaultsFor(o?.model));if(!o||typeof o!=='object')return x;for(const k of Object.keys(defaults)){if(typeof defaults[k]==='number'&&k in o)x[k]=val(o[k],['conversion','fee','churn'].includes(k)?100:1e9)}if(['auto','manual'].includes(o.topupMode))x.topupMode=o.topupMode;if(['base','low','high','custom'].includes(o.scenario))x.scenario=o.scenario;if(Array.isArray(o.ops))x.ops=x.ops.map((r,i)=>{let s=o.ops[i]||{};return {...r,qty:val(s.qty??r.qty),tokens:val(s.tokens??r.tokens),cost:val(s.cost??r.cost)}});if(Array.isArray(o.costs))x.costs=o.costs.slice(0,200).map((r,i)=>({_watchId:typeof r?._watchId==='string'?r._watchId:'cost-'+x.model+'-'+i,name:String(r?.name??'Расход').slice(0,200),amount:val(r?.amount)}));if(x.model==='nmt')x.nmt=normalizeNmt(o.nmt);return x}let state;try{state=normalize(JSON.parse(localStorage.getItem(projectKey(key))))}catch{state=clone(defaults)}
 const definitions={audience:[['mau','Активные пользователи (MAU)','чел.',1],['conversion','Конверсия в оплату','%',0.1,100]],pricing:[['price','Подписка / месяц','$',0.01],['credits','Токенов в подписке','TK',1],['packPrice','Цена доп. пакета','$',0.01],['packCredits','Токенов в пакете','TK',1]],topups:[['packs','Среднее число доп. пакетов','шт.',0.1]],variable:[['freeCost','Расходы / Free MAU','$',0.001],['paidCost','Базовые расходы / Pro MAU','$',0.001],['fee','Платёжная комиссия','%',0.1,100],['feeFixed','Комиссия / транзакцию','$',0.01]],retentionFields:[['churn','Отток платящих / мес.','%',0.1,100],['cac','Стоимость привлечения платящего','$',0.01]]};
 function renderInputs(){applyModelUI();renderNmtMode();for(const [id,fields] of Object.entries(definitions)){$(id).innerHTML=fields.map(([k,label,u,step,max])=>`<div class="field"><label for="f_${k}">${label}</label><div class="input-wrap"><input id="f_${k}" data-field="${k}" type="number" min="0" max="${max??1e9}" step="${step}" value="${state[k]}"><span class="unit">${u}</span></div></div>`).join('')} $('topupMode').value=state.topupMode;renderOps();renderCosts();update()}
@@ -1176,11 +1340,24 @@ function nmtSyncFunnelOptions(segments) {
 function nmtRenderFunnelFields() {
   const i = nmtFunnelIndex();
   const segment = state.nmt.segments[i];
+  $('nmtFunnelFieldsHint').textContent = segment
+    ? 'Количество участников одной группы за указанный период.'
+    : 'Выбери отдельный сегмент, чтобы ввести количество участников.';
   $('nmtFunnelFields').innerHTML = segment
-    ? nmtFunnelStages.map(([key, label]) => nmtField(key, label, segment[key] ?? '', {
+    ? nmtFunnelStages.map(([key], index) => nmtField(key, nmtFunnelStageName(state.nmt, index), segment[key] ?? '', {
       collection: 'segments', i, number: true, step: 1, placeholder: 'Нет данных'
     })).join('')
     : '';
+}
+function nmtRenderFunnelSettings(n) {
+  $('nmtFunnelLayout').value = n.funnelLayout;
+  $('nmtFunnelPeriod').value = n.funnelPeriod;
+  $('nmtFunnelLabels').innerHTML = nmtFunnelStages.map(([, label], i) => `
+    <div class="nmt-field">
+      <label for="nmt-funnel-label-${i}">Этап ${i + 1}</label>
+      <input type="text" id="nmt-funnel-label-${i}" maxlength="48" data-nmt-key="funnelStageLabels"
+        data-nmt-index="${i}" value="${esc(n.funnelStageLabels[i] || '')}" placeholder="${esc(label)}">
+    </div>`).join('');
 }
 function nmtFunnelStats(segments) {
   const cohorts = segments.map(segment => nmtFunnelStages.map(([key]) => segment[key] ?? null));
@@ -1196,21 +1373,29 @@ function nmtFunnelStats(segments) {
   return { counts, coverage, valid, conversion: valid && first > 0 && last !== null ? last / first * 100 : null };
 }
 function nmtUpdateFunnel() {
-  const segments = state.nmt.segments;
+  const n = state.nmt;
+  const { segments } = n;
   nmtSyncFunnelOptions(segments);
-  const selected = segments[nmtFunnelIndex()];
+  const selectedIndex = nmtFunnelIndex();
+  const selected = segments[selectedIndex];
   const scope = selected ? [selected] : segments;
   const { counts, coverage, valid, conversion } = nmtFunnelStats(scope);
   const maximum = Math.max(...counts, 1);
   const stages = $('nmtFunnelStages');
+  stages.dataset.layout = n.funnelLayout;
+  const periodLabel = $('nmtFunnelPeriodLabel');
+  periodLabel.textContent = n.funnelPeriod.trim();
+  periodLabel.hidden = !periodLabel.textContent;
   if (!stages.children.length) {
-    stages.innerHTML = nmtFunnelStages.map(([, label]) => `
+    stages.innerHTML = nmtFunnelStages.map(() => `
       <li class="nmt-funnel__stage">
-        <div class="nmt-funnel__stage-head">
-          <span>${label}</span><strong class="nmt-funnel__count"></strong>
-        </div>
         <div class="nmt-funnel__track" aria-hidden="true"><span class="nmt-funnel__fill"></span></div>
-        <p class="nmt-funnel__note"></p>
+        <div class="nmt-funnel__stage-copy">
+          <div class="nmt-funnel__stage-head">
+            <span class="nmt-funnel__stage-name"></span><strong class="nmt-funnel__count"></strong>
+          </div>
+          <p class="nmt-funnel__note"></p>
+        </div>
       </li>`).join('');
   }
   counts.forEach((count, i) => {
@@ -1218,9 +1403,15 @@ function nmtUpdateFunnel() {
     const track = stage.querySelector('.nmt-funnel__track');
     const note = stage.querySelector('.nmt-funnel__note');
     const previous = counts[i - 1];
+    const next = valid ? counts[i + 1] : null;
+    const label = nmtFunnelStageName(n, i);
+    stage.querySelector('.nmt-funnel__stage-name').textContent = label;
+    const countLabel = document.querySelector(`#nmtFunnelFields label[for="nmt-segments-${selectedIndex}-${nmtFunnelStages[i][0]}"]`);
+    if (countLabel && countLabel.textContent !== label) countLabel.textContent = label;
     stage.querySelector('.nmt-funnel__count').textContent = count === null ? '—' : num(count);
     track.toggleAttribute('data-missing', count === null);
     track.firstElementChild.style.setProperty('--nmt-funnel-fill', (count ?? 0) / maximum * 100 + '%');
+    track.firstElementChild.style.setProperty('--nmt-funnel-next', (count === null ? 0 : next ?? count) / maximum * 100 + '%');
     if (count === null) {
       note.textContent = scope.length > 1 ? `Данные по ${coverage[i]} из ${scope.length} сегментов` : 'Нет данных';
     } else if (valid && previous > 0) {
@@ -1234,13 +1425,13 @@ function nmtUpdateFunnel() {
   summary.toggleAttribute('data-invalid', !valid);
   if (!scope.length) summary.textContent = 'Добавь первый сегмент, чтобы заполнить воронку.';
   else if (!valid) summary.textContent = 'Проверь численность по сегментам. На каждом следующем этапе должно быть столько же или меньше участников.';
-  else if (conversion !== null) summary.textContent = `Общая конверсия в первую оплату · ${num(conversion, 1)}%`;
+  else if (conversion !== null) summary.textContent = `Конверсия от первого до последнего этапа · ${num(conversion, 1)}%`;
   else if (!selected) summary.textContent = 'Выбери сегмент для ввода данных. Итоги этапа появятся, когда он заполнен для всех сегментов.';
-  else summary.textContent = 'Для общей конверсии укажи число посетителей и новых платящих.';
+  else summary.textContent = 'Для общей конверсии укажи значения первого и последнего этапов в настройках.';
 }
 function nmtFunnelExportRows(n) {
   const rows = [[], ['Воронка клиента', n.funnelPeriod],
-    ['Сегмент', ...nmtFunnelStages.map(([, label]) => label), 'Общая конверсия, %']];
+    ['Сегмент', ...nmtFunnelStages.map((_, i) => nmtFunnelStageName(n, i)), 'Общая конверсия, %']];
   const append = (name, segments) => {
     const { counts, conversion } = nmtFunnelStats(segments);
     rows.push([name, ...counts.map(count => count ?? ''), conversion ?? '']);
@@ -1256,13 +1447,14 @@ $('nmtFunnelSegment').addEventListener('change', () => {
 function riskLevel(score){return score>=16?'high':score>=8?'medium':'low'}
 function riskLabel(score){return score>=16?'Высокий приоритет':score>=8?'Средний приоритет':'Низкий приоритет'}
 function riskPriority(r,i){const score=r.impact*r.uncertainty;const control=(key,label)=>`<div class="risk-control"><label for="nmt-risks-${i}-${key}">${label}</label><output id="risk-${key}-${i}" for="nmt-risks-${i}-${key}">${r[key]}/5</output><input id="nmt-risks-${i}-${key}" type="range" min="1" max="5" step="1" value="${r[key]}" data-nmt-key="${key}" data-nmt-collection="risks" data-nmt-index="${i}"></div>`;return `<div class="risk-priority" id="riskPriority${i}" data-level="${riskLevel(score)}"><div class="risk-caption">Приоритет проверки гипотезы</div><div class="risk-readout"><strong class="risk-score" id="nmtScore${i}">${score}/25</strong><span class="risk-level" id="riskLevel${i}">${riskLabel(score)}</span></div><div class="risk-meter" role="progressbar" aria-label="Приоритет гипотезы" aria-valuemin="0" aria-valuemax="25" aria-valuenow="${score}"><div style="width:${score/25*100}%"></div></div><div class="risk-rule"></div>${control('impact','Влияние')}${control('uncertainty','Неопределённость')}</div>`}
-function renderNmt(){const n=state.nmt;watchRowIds(n.segments,'segment');watchRowIds(n.risks,'risk');let f=nmtField;$('nmtGoalFields').innerHTML=f('goal','Бизнес-цель',n.goal,{placeholder:'Что хотим изменить?'})+f('metric','Ключевая метрика',n.metric,{placeholder:'Например, маржинальный доход'})+f('target','Целевое значение / срок',n.target,{placeholder:'Результат и дата'})+f('constraint','Главное ограничение',n.constraint,{placeholder:'Что мешает росту?',area:true});$('nmtSegmentRows').innerHTML=n.segments.map((r,i)=>{let o={collection:'segments',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Сегмент ${i+1}</strong><button data-nmt-remove="segments" data-nmt-index="${i}" title="Удалить сегмент">×</button></div><div class="nmt-fields">${f('name','Название',r.name,o)}${f('group','ABCDX · оценка вручную',r.group,{...o,options:['—','A','B','C','D','X']})}${f('job','Core Job · работа клиента',r.job,{...o,area:true,placeholder:'Какого результата хочет достичь клиент?'})}${f('context','Контекст / текущая альтернатива',r.context,{...o,area:true})}${f('value','Ценностное предложение',r.value,{...o,area:true})}${f('satisfaction','Удовлетворённость',r.satisfaction,{...o,options:['Не измерено','Высокая','Средняя','Низкая']})}</div><div class="nmt-seg-numbers">${f('clients','Платящих / мес.',r.clients,{...o,number:true,step:1})}${f('price','Доход / клиента, $',r.price,{...o,number:true})}${f('cost','Перем. затраты / клиента, $',r.cost,{...o,number:true})}${f('cac','CAC, $',r.cac,{...o,number:true})}${f('churn','Churn / мес., %',r.churn,{...o,number:true,max:100})}</div></article>`}).join('')||'<div class="hint">Добавь первый сегмент.</div>';$('nmtFixed').value=n.fixed;$('nmtRiskRows').innerHTML=n.risks.map((r,i)=>{let o={collection:'risks',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Гипотеза ${i+1}</strong><button data-nmt-remove="risks" data-nmt-index="${i}" title="Удалить гипотезу">×</button></div><div class="nmt-fields">${f('name','Рискованное предположение',r.name,{...o,wide:true,placeholder:'Что должно быть правдой для успеха?'})}${riskPriority(r,i)}${f('status','Статус',r.status,{...o,options:['Не проверена','В работе','Подтверждена','Опровергнута']})}${f('threshold','Критерий успеха',r.threshold,o)}${f('test','Эксперимент / способ проверки',r.test,{...o,area:true,wide:true})}</div></article>`}).join('')||'<div class="hint">Добавь гипотезу для проверки.</div>';$('nmtMoveFields').innerHTML=f('decision','Решение',n.decision,{options:['Не принято','GO','NARROW','PIVOT','STOP']})+f('owner','Ответственный / срок',n.owner)+f('move','Следующий ход',n.move,{area:true})+f('criterion','Критерий результата',n.criterion,{area:true});$('nmtFunnelPeriod').value=n.funnelPeriod;nmtUpdate();nmtRenderFunnelFields()}
+function renderNmt(){const n=state.nmt;watchRowIds(n.segments,'segment');watchRowIds(n.risks,'risk');let f=nmtField;$('nmtGoalFields').innerHTML=f('goal','Бизнес-цель',n.goal,{placeholder:'Что хотим изменить?'})+f('metric','Ключевая метрика',n.metric,{placeholder:'Например, маржинальный доход'})+f('target','Целевое значение / срок',n.target,{placeholder:'Результат и дата'})+f('constraint','Главное ограничение',n.constraint,{placeholder:'Что мешает росту?',area:true});$('nmtSegmentRows').innerHTML=n.segments.map((r,i)=>{let o={collection:'segments',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Сегмент ${i+1}</strong><button data-nmt-remove="segments" data-nmt-index="${i}" title="Удалить сегмент">×</button></div><div class="nmt-fields">${f('name','Название',r.name,o)}${f('group','ABCDX · оценка вручную',r.group,{...o,options:['—','A','B','C','D','X']})}${f('job','Core Job · работа клиента',r.job,{...o,area:true,placeholder:'Какого результата хочет достичь клиент?'})}${f('context','Контекст / текущая альтернатива',r.context,{...o,area:true})}${f('value','Ценностное предложение',r.value,{...o,area:true})}${f('satisfaction','Удовлетворённость',r.satisfaction,{...o,options:['Не измерено','Высокая','Средняя','Низкая']})}</div><div class="nmt-seg-numbers">${f('clients','Платящих / мес.',r.clients,{...o,number:true,step:1})}${f('price','Доход / клиента, $',r.price,{...o,number:true})}${f('cost','Перем. затраты / клиента, $',r.cost,{...o,number:true})}${f('cac','CAC, $',r.cac,{...o,number:true})}${f('churn','Churn / мес., %',r.churn,{...o,number:true,max:100})}</div></article>`}).join('')||'<div class="hint">Добавь первый сегмент.</div>';$('nmtFixed').value=n.fixed;$('nmtRiskRows').innerHTML=n.risks.map((r,i)=>{let o={collection:'risks',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Гипотеза ${i+1}</strong><button data-nmt-remove="risks" data-nmt-index="${i}" title="Удалить гипотезу">×</button></div><div class="nmt-fields">${f('name','Рискованное предположение',r.name,{...o,wide:true,placeholder:'Что должно быть правдой для успеха?'})}${riskPriority(r,i)}${f('status','Статус',r.status,{...o,options:['Не проверена','В работе','Подтверждена','Опровергнута']})}${f('threshold','Критерий успеха',r.threshold,o)}${f('test','Эксперимент / способ проверки',r.test,{...o,area:true,wide:true})}</div></article>`}).join('')||'<div class="hint">Добавь гипотезу для проверки.</div>';$('nmtMoveFields').innerHTML=f('decision','Решение',n.decision,{options:['Не принято','GO','NARROW','PIVOT','STOP']})+f('owner','Ответственный / срок',n.owner)+f('move','Следующий ход',n.move,{area:true})+f('criterion','Критерий результата',n.criterion,{area:true});nmtRenderFunnelSettings(n);nmtUpdate();nmtRenderFunnelFields()}
 function nmtCalculate(n){const rows=n.segments.map(r=>{const contribution=r.price-r.cost,rev=r.clients*r.price,gross=r.clients*contribution,ltv=r.churn>0?contribution/(r.churn/100):NaN;return {...r,contribution,rev,gross,ltv,ratio:r.cac>0&&Number.isFinite(ltv)?ltv/r.cac:NaN,payback:contribution>0?r.cac/contribution:NaN}});const revenue=rows.reduce((a,r)=>a+r.rev,0),gross=rows.reduce((a,r)=>a+r.gross,0),risks=n.risks.filter(r=>r.name.trim()&&['Не проверена','В работе'].includes(r.status)).sort((a,b)=>b.impact*b.uncertainty-a.impact*a.uncertainty);return {rows,revenue,gross,profit:gross-n.fixed,risk:risks[0]}}
 function nmtUpdate(){const n=state.nmt,r=nmtCalculate(n);nmtUpdateFunnel();set('nRevenue',usd(r.revenue,2));set('nGross',usd(r.gross,2));colored('nGross',r.gross);set('nProfit',usd(r.profit,2));colored('nProfit',r.profit);set('nMargin',r.revenue>0?num(r.gross/r.revenue*100,1)+'% маржа':'—');set('nRisk',r.risk?`${r.risk.impact*r.risk.uncertainty}/25`:'—');set('nRiskLabel',r.risk?r.risk.name:'Нет открытых гипотез');$('nmtEcoRows').innerHTML=r.rows.map(a=>`<tr><td>${esc(a.name||'Без названия')}</td><td>${usd(a.rev,2)}</td><td class="${a.gross<0?'bad':'good'}">${usd(a.gross,2)}</td><td>${Number.isFinite(a.ratio)?num(a.ratio,2)+'×':'—'}</td><td>${Number.isFinite(a.payback)?num(a.payback,1)+' мес.':'—'}</td></tr>`).join('');n.risks.forEach((a,i)=>{const score=a.impact*a.uncertainty,card=$('riskPriority'+i);if(!card)return;set('nmtScore'+i,num(score,1)+'/25');set('riskLevel'+i,riskLabel(score));set('risk-impact-'+i,a.impact+'/5');set('risk-uncertainty-'+i,a.uncertainty+'/5');card.dataset.level=riskLevel(score);const meter=card.querySelector('.risk-meter');meter.setAttribute('aria-valuenow',score);meter.firstElementChild.style.width=(score/25*100)+'%'}) ;set('nmtSuggested',r.risk?'Кандидат на следующую проверку: '+r.risk.name+' · '+r.risk.impact*r.risk.uncertainty+'/25'+(r.risk.test?' · '+r.risk.test:''):'Добавь рискованное предположение, чтобы определить приоритет проверки.');try{localStorage.setItem(projectKey(key),JSON.stringify(state));localStorage.setItem(projectKey('uniter-profiles-v1'),JSON.stringify(profiles))}catch{}scheduleNumberFit()}
 function nmtEdit(e){const t=e.target;if(state.model!=='nmt'||!t.dataset.nmtKey)return;const k=t.dataset.nmtKey, n=state.nmt, o=t.dataset.nmtCollection?n[t.dataset.nmtCollection][+t.dataset.nmtIndex]:n;
  if(!o)return;
  historyBegin('Next Move · '+(t.labels?.[0]?.textContent||k));
- if (nmtFunnelStages.some(([key]) => key === k)) o[k]=nmtFunnelCount(t.value);
+ if (k === 'funnelStageLabels') n.funnelStageLabels[Number(t.dataset.nmtIndex)] = t.value.slice(0, 48);
+ else if (nmtFunnelStages.some(([key]) => key === k)) o[k]=nmtFunnelCount(t.value);
  else o[k]=['number','range'].includes(t.type)?Math.max(Number(t.min)||0,val(t.value,Number(t.max)||1e9)):t.value;
  nmtUpdate();historyTimer=setTimeout(historyCommit,750)}
 $('nmtWorkspace').addEventListener('input',nmtEdit);$('nmtWorkspace').addEventListener('change',e=>{if(e.target.dataset.nmtKey)historyCommit()});
@@ -1324,6 +1516,17 @@ for(const id of ['projectDialog','projectPaywall']){const d=$(id);d.addEventList
 renderTitle();
 
 renderLab();renderInputs();historyUI();scheduleNumberFit();
+function openFunnelRoute() {
+  if (location.hash !== '#nmtFunnel') return;
+  if (state.model !== 'nmt') {
+    const model = $('modelType');
+    model.value = 'nmt';
+    model.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  $('nmtFunnel').scrollIntoView({ block: 'start' });
+}
+window.addEventListener('hashchange', openFunnelRoute);
+openFunnelRoute();
 
 
 // Experiment cards are deliberately separate from financial snapshots and model resets.
@@ -1402,11 +1605,76 @@ function openEmbeddedLearning(){
 function closeEmbeddedLearning(){if(!learningOpen)return;learningOpen=false;$('learnOverlay').hidden=true;document.body.style.overflow=previousBodyOverflow;$('modelToggle').focus()}
 $('learnLoadingClose').onclick=closeEmbeddedLearning;
 window.addEventListener('message',e=>{if(e.source===$('learnFrame').contentWindow&&e.data?.type==='uniter:close-learning')closeEmbeddedLearning()});
-$('productToggle').onclick=()=>toggleMenu('productMenu','productToggle');
-$('tyterProduct').addEventListener('click',()=>{$('productMenu').hidden=true;$('productToggle').setAttribute('aria-expanded','false')});
-$('productToggle').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if($('productMenu').hidden)toggleMenu('productMenu','productToggle');$('uniterProduct').focus()}});
-$('uniterProduct').addEventListener('click',e=>{e.preventDefault();$('productMenu').hidden=true;$('productToggle').setAttribute('aria-expanded','false');location.hash='overview';$('overview').classList.remove('exp-workspace');document.querySelector('.experiment-link').classList.remove('active');window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
-$('productMenu').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const items=[...$('productMenu').querySelectorAll('a')];const i=items.indexOf(document.activeElement);items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus();}if(e.key==='Escape'){$('productMenu').hidden=true;$('productToggle').setAttribute('aria-expanded','false');$('productToggle').focus()}});
+const productToggle = $('productToggle');
+const productMenu = $('productMenu');
+const productGap = 8;
+
+function positionProductMenu() {
+  if (productMenu.hidden) return;
+  const anchor = productToggle.getBoundingClientRect();
+  const { clientWidth, clientHeight } = document.documentElement;
+  const left = Math.min(anchor.left, clientWidth - productMenu.offsetWidth - productGap);
+  const header = document.querySelector('body > header').getBoundingClientRect();
+  const availableHeight = anchor.top - Math.max(0, header.bottom) - productGap * 2;
+  productMenu.style.left = `${Math.max(productGap, left)}px`;
+  productMenu.style.bottom = `${clientHeight - anchor.top + productGap}px`;
+  productMenu.style.maxHeight = `${Math.max(0, availableHeight)}px`;
+  productMenu.style.visibility = availableHeight > 0 && anchor.top < clientHeight ? '' : 'hidden';
+}
+
+function closeProductMenu() {
+  productMenu.hidden = true;
+  productToggle.setAttribute('aria-expanded', 'false');
+}
+
+function toggleProductMenu() {
+  toggleMenu('productMenu', 'productToggle');
+  if (productMenu.hidden) return;
+  productMenu.style.maxHeight = '';
+  const anchor = productToggle.getBoundingClientRect();
+  const header = document.querySelector('body > header').getBoundingClientRect();
+  if (anchor.top - Math.max(0, header.bottom) < productMenu.offsetHeight + productGap * 2 ||
+      anchor.bottom > document.documentElement.clientHeight) {
+    productToggle.scrollIntoView({ block: 'end', inline: 'nearest', behavior: 'instant' });
+  }
+  positionProductMenu();
+}
+
+window.addEventListener('resize', positionProductMenu);
+window.addEventListener('scroll', positionProductMenu, { passive: true });
+productToggle.onclick = toggleProductMenu;
+$('tyterProduct').addEventListener('click', () => {
+  closeProductMenu();
+  productToggle.focus({ preventScroll: true });
+});
+productToggle.addEventListener('keydown', (event) => {
+  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+  event.preventDefault();
+  if (productMenu.hidden) toggleProductMenu();
+  $(event.key === 'ArrowDown' ? 'uniterProduct' : 'tyterProduct').focus();
+});
+$('uniterProduct').addEventListener('click', (event) => {
+  event.preventDefault();
+  closeProductMenu();
+  productToggle.focus({ preventScroll: true });
+  location.hash = 'overview';
+  $('overview').classList.remove('exp-workspace');
+  document.querySelector('.experiment-link').classList.remove('active');
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+});
+productToggle.parentElement.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !productToggle.parentElement.contains(event.relatedTarget)) closeProductMenu();
+});
+productMenu.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeProductMenu();
+    productToggle.focus({ preventScroll: true });
+  }
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    $(document.activeElement.id === 'uniterProduct' ? 'tyterProduct' : 'uniterProduct').focus();
+  }
+});
 
 /* V14 — local, cursor-driven incompressible fluid. No external dependencies. */
 document.querySelectorAll('#experimentBanner,.side-banner').forEach(el=>{

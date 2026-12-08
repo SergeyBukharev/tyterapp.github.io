@@ -68,6 +68,7 @@ test("Uniter opens on the Tyter origin and preserves calculator settings", async
   await expect(page.getByRole("heading", { name: "Воронка клиента" })).toBeVisible();
   const funnelSegment = page.locator("#nmtFunnelSegment");
   await funnelSegment.selectOption({ index: 1 });
+  await page.getByText("Настройки воронки", { exact: true }).click();
   for (const [stage, count] of [
     ["funnelVisitors", "120"],
     ["funnelLeads", "60"],
@@ -82,6 +83,104 @@ test("Uniter opens on the Tyter origin and preserves calculator settings", async
   await page.reload();
   await funnelSegment.selectOption({ index: 1 });
   await expect(counts).toHaveText(["120", "60", "30", "12"]);
+});
+
+test("Uniter opens the funnel from the overview and saves its display settings", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/uniter/");
+  await page.getByRole("link", { name: "Воронка клиента", exact: true }).click();
+  await expect(page).toHaveURL(/#nmtFunnel$/);
+  const chart = page.locator("#nmtFunnelStages");
+  await expect(chart).toHaveAttribute("data-layout", "funnel");
+  const settings = page.getByText("Настройки воронки", { exact: true });
+  await settings.click();
+  await page.locator("#nmtFunnelSegment").selectOption({ index: 1 });
+  await page.getByLabel("Этап 2", { exact: true }).fill("Регистрации");
+  await page.getByLabel("Период", { exact: true }).fill("Декабрь 2026");
+  await page.getByLabel("Посетители", { exact: true }).fill("1000");
+  await page.getByLabel("Регистрации", { exact: true }).fill("500");
+  await expect(chart.getByText("Регистрации", { exact: true })).toBeVisible();
+  await expect(chart.locator(".nmt-funnel__fill").first()).toHaveCSS("clip-path", /^polygon\(/);
+  await expect(chart).toContainText(/50\s*% от предыдущего этапа/);
+  await page.getByLabel("Вид графика").selectOption("bars");
+  await expect(chart).toHaveAttribute("data-layout", "bars");
+  await page.reload();
+  await expect(chart).toHaveAttribute("data-layout", "bars");
+  await expect(chart.getByText("Регистрации", { exact: true })).toBeVisible();
+  await settings.click();
+  await expect(page.getByLabel("Период", { exact: true })).toHaveValue("Декабрь 2026");
+  await expect(page.getByLabel("Этап 2", { exact: true })).toHaveValue("Регистрации");
+});
+
+test("Uniter uses the landing-style Products disclosure above its trigger", async ({ page }) => {
+  await page.goto("/uniter/");
+  const products = page.getByRole("button", { name: "Продукты", exact: true });
+  const menu = page.locator("#productMenu");
+  const tyter = menu.getByRole("link", { name: "Tyter", exact: true });
+
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 580 });
+    await products.focus();
+    await page.keyboard.press("Enter");
+    await expect(products).toHaveAttribute("aria-expanded", "true");
+    await expect(tyter).toHaveAttribute("href", "https://tyter.app");
+    await expect(menu.getByRole("link", { name: "Uniter", exact: true })).toHaveAttribute("aria-current", "page");
+    await expect.poll(() => menu.evaluate((panel) => {
+      const rect = panel.getBoundingClientRect();
+      const button = panel.previousElementSibling.getBoundingClientRect();
+      return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 &&
+        rect.bottom < button.top && panel.contains(document.elementFromPoint(
+          rect.left + rect.width / 2, rect.bottom - 12,
+        ));
+    })).toBe(true);
+    await page.keyboard.press("Tab");
+    await expect(menu.getByRole("link", { name: "Uniter", exact: true })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(products).toBeFocused();
+  }
+});
+
+test("landing PRO compresses smoothly while held by mouse and touch", async ({ page, browser, baseURL }) => {
+  await page.goto("/");
+  const pro = page.getByRole("link", { name: "Купить PRO", exact: true }).first();
+  const surface = pro.locator(".site-accent-button__surface");
+  await expect(surface).toHaveCSS("transition-property", /\bscale\b/);
+  await pro.evaluate((link) => link.addEventListener("click", (event) => event.preventDefault()));
+  await pro.hover();
+  await page.mouse.down();
+  await expect(surface).toHaveCSS("scale", "0.96");
+  await page.mouse.up();
+  await expect(surface).toHaveCSS("scale", "1");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.mouse.down();
+  await expect(surface).toHaveCSS("scale", "1");
+  await page.mouse.up();
+
+  const mobile = await browser.newContext({ baseURL, isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
+  try {
+    const mobilePage = await mobile.newPage();
+    const session = await mobile.newCDPSession(mobilePage);
+    await mobilePage.goto("/");
+    const mobilePro = mobilePage.getByRole("link", { name: "Купить PRO", exact: true }).first();
+    const mobileSurface = mobilePro.locator(".site-accent-button__surface");
+    await mobilePro.evaluate((link) => link.addEventListener("click", (event) => event.preventDefault()));
+    await mobilePro.scrollIntoViewIfNeeded();
+    const bounds = await mobilePro.boundingBox();
+    const point = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
+    await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+    await expect(mobileSurface).toHaveCSS("scale", "0.96");
+    await mobilePage.waitForTimeout(650);
+    await expect(mobileSurface).toHaveCSS("scale", "0.96");
+    await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await expect(mobileSurface).toHaveCSS("scale", "1");
+    await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+    await expect(mobileSurface).toHaveCSS("scale", "0.96");
+    await session.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
+    await expect(mobileSurface).toHaveCSS("scale", "1");
+  } finally {
+    await mobile.close();
+  }
 });
 
 test("Products uses a neutral control and PRO emits particles beyond the button", async ({ page }) => {
