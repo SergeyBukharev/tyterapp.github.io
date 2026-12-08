@@ -709,6 +709,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
     border-color: var(--line);
   }
 
+  body > header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+    body > header[data-scrolled] {
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+  }
+
   .panel,
   .metric,
   .lab-card,
@@ -765,6 +778,70 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   select,
   textarea {
     min-height: 40px;
+  }
+
+  /* Tyter UI surfaces for the existing custom menus. */
+  :is(.menu, #watchPicker) {
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: var(--sub);
+    box-shadow: 0 12px 32px #0006;
+  }
+
+  .menu :is(button, a),
+  #watchOptions .watch-option {
+    min-height: 44px;
+    border-radius: var(--uniter-control-radius);
+    background: transparent;
+    color: var(--fg);
+    white-space: normal;
+  }
+
+  .menu :is(button, a):is(:hover, :focus-visible, [aria-current="true"], [aria-current="page"]),
+  #watchOptions .watch-option:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    background: var(--uniter-active);
+    color: #e4e7ff;
+  }
+
+  @supports (appearance: base-select) {
+    select:not([multiple], [size], .model-select-wrap select),
+    select:not([multiple], [size], .model-select-wrap select)::picker(select) {
+      appearance: base-select;
+    }
+
+    select::picker(select) {
+      margin-block: 4px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--sub);
+      color: var(--fg);
+      box-shadow: 0 12px 32px #0006;
+    }
+
+    select option {
+      min-height: 44px;
+      padding-inline: 10px;
+      align-items: center;
+      border-radius: var(--uniter-control-radius);
+    }
+
+    select option:is(:hover, :focus-visible, :checked) {
+      background: var(--uniter-active);
+      color: #e4e7ff;
+    }
+
+    select::picker-icon,
+    select option::checkmark {
+      color: var(--uniter-focus);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu:not([hidden]) {
+      animation: none;
+    }
   }
 
   button:is(.primary, .paywall-cta),
@@ -1433,6 +1510,14 @@ if(chartGeom)window.uniterBenchmarkPaint(chartGeom);if('ResizeObserver'in window
 })();
 </script>
 
-<script>document.documentElement.classList.remove('uniter-boot');</script>
+<script>
+document.documentElement.classList.remove('uniter-boot');
+{
+  const header = document.querySelector('body > header');
+  const updateHeader = () => header.toggleAttribute('data-scrolled', window.scrollY > 4);
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+}
+</script>
 <noscript><div style="position:fixed;inset:auto 16px 16px;padding:16px;background:#252525;border-radius:12px;color:white;z-index:9999">Uniter — калькулятор юнит-экономики SaaS и PaaS. Для интерактивных расчётов, Next Move Theory и карточек экспериментов включите JavaScript.</div></noscript>
 </body></html>

@@ -2,6 +2,10 @@ export const CINEMA_TIMELINE = [
   {
     year: ["Палеолит", "Paleolithic"],
     image: "cave-fire",
+    alt: [
+      "Свет факела освещает рисунок животных на стене пещеры.",
+      "Torchlight illuminates animal drawings on a cave wall.",
+    ],
     title: ["Движение на стенах пещеры", "Movement on cave walls"],
     body: [
       "Некоторые чёрные рисунки Шове датируют примерно 37–35 тысячами лет назад. На отдельных изображениях художники накладывали друг на друга контуры животных. В опыте с известняковыми пластинами из Монтастрюка мерцающий свет выделял линии по очереди, и фигуры казались движущимися. Такого ли эффекта добивались авторы рисунков, неизвестно.",
@@ -23,6 +27,10 @@ export const CINEMA_TIMELINE = [
   {
     year: ["IV век до н. э.", "4th century BCE"],
     image: "epidaurus",
+    alt: [
+      "Каменные ряды театра в Эпидавре полукругом спускаются к сцене.",
+      "Stone seating at the Theater of Epidaurus descends in a semicircle toward the stage.",
+    ],
     title: ["Театр в Эпидавре", "Theater at Epidaurus"],
     body: [
       "На склоне у святилища Асклепия строят театр. Каменные ряды расходятся полукругом вокруг площадки, где проходят драматические представления, музыкальные состязания и чтения стихов.",
@@ -39,6 +47,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1376",
     image: "york-mysteries",
+    alt: [
+      "Актёры в светлых костюмах играют на уличном помосте перед зрителями в Йорке.",
+      "Performers in light costumes act on an outdoor platform before an audience in York.",
+    ],
     title: ["Йоркские мистерии", "The York Mystery Plays"],
     body: [
       "К 1376 году в Йорке уже разыгрывали на улицах цикл библейских историй. Каждый ремесленный цех отвечал за свой эпизод. Актёры играли его на повозке, а затем переезжали к следующим зрителям.",
@@ -53,6 +65,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1599",
     image: "globe",
+    alt: [
+      "Деревянная сцена и многоярусные галереи под открытым небом в театре «Глобус».",
+      "The wooden stage and tiered galleries of the open-air Globe Theatre.",
+    ],
     title: ["Театр Шекспира «Глобус»", "Shakespeare’s Globe Theatre"],
     body: [
       "Труппа, для которой пишет Уильям Шекспир, открывает в Лондоне собственный театр. Одним из первых спектаклей «Глобуса», вероятно, был «Юлий Цезарь».",
@@ -69,6 +85,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1832–1833",
     image: "phenakistoscope",
+    alt: [
+      "Диск фенакистископа с прорезями и рисунками танцовщицы в разных позах.",
+      "A phenakistoscope disc with slots between drawings of a dancer in different poses.",
+    ],
     title: ["Фенакистископ", "The Phenakistoscope"],
     body: [
       "Жозеф Плато и Симон Штампфер независимо создают оптические диски. Когда зритель смотрит через прорези вращающегося диска на отражение в зеркале, последовательные рисунки сливаются в короткое повторяющееся движение.",
@@ -85,6 +105,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1853",
     image: "camera-obscura",
+    alt: [
+      "Двое смотрят на проекцию города у воды на круглом столе камеры-обскуры.",
+      "Two people watch a projection of a waterfront town on the camera obscura’s round table.",
+    ],
     title: ["Камера-обскура в Эдинбурге", "Edinburgh’s Camera Obscura"],
     body: [
       "Мария Тереза Шорт открывает обсерваторию на Каслхилле. Оптика на крыше проецирует изображение города на стол в затемнённой комнате. Посетители видят улицы Эдинбурга в реальном времени.",
@@ -101,6 +125,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1878",
     image: "muybridge",
+    alt: [
+      "Галоп Салли Гарднер на двенадцати последовательных снимках Мейбриджа.",
+      "Sallie Gardner’s gallop in twelve sequential photographs by Muybridge.",
+    ],
     motion: {
       alt: [
         "Галоп Салли Гарднер, анимация из последовательности снимков Мейбриджа",
@@ -131,6 +159,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1892",
     image: "optical-theater",
+    alt: [
+      "Рейно подаёт полосу цветных рисунков в проектор оптического театра.",
+      "Reynaud feeds a strip of color drawings into an optical theater projector.",
+    ],
     title: ["Оптический театр Эмиля Рейно", "Émile Reynaud’s Théâtre Optique"],
     body: [
       "В парижском музее Гревен Рейно показывает публике рисованные истории. Он проецирует длинную ленту с изображениями, меняет темп и повторяет движения прямо во время сеанса.",
@@ -147,6 +179,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1895",
     image: "lumiere",
+    alt: [
+      "Луч проектора освещает экран с движущимися фигурами перед зрителями в зале.",
+      "A projector beam lights a screen with moving figures in front of a seated audience.",
+    ],
     title: [
       "Люмьеры устраивают платный киносеанс",
       "The Lumières put on a paid film screening",
@@ -166,6 +202,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1901–1902",
     image: "turner-color",
+    alt: [
+      "Ручная кинокамера рядом с полосой плёнки с цветными кадрами детей.",
+      "A hand-cranked movie camera beside a strip of film with color frames of children.",
+    ],
     title: [
       "Камера записывает естественный цвет",
       "The camera records natural color",
@@ -185,10 +225,14 @@ export const CINEMA_TIMELINE = [
   {
     year: "1902",
     image: "melies-moon",
+    alt: [
+      "Кадр из «Путешествия на Луну» с капсулой в глазу Луны.",
+      "A frame from A Trip to the Moon showing the capsule lodged in the Moon’s eye.",
+    ],
     motion: {
       alt: [
-        "Фрагмент «Путешествия на Луну» Жоржа Мельеса без звука",
-        "Silent excerpt from Georges Méliès’s A Trip to the Moon",
+        "В немом фрагменте Мельеса Луна приближается, и капсула попадает ей в глаз.",
+        "In Méliès’s silent film, the Moon draws closer and a capsule strikes it in the eye.",
       ],
     },
     title: [
@@ -225,6 +269,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1906",
     image: "kelly-gang",
+    alt: [
+      "Старинный кинопроектор показывает на экране всадников.",
+      "An early film projector casts images of riders onto a screen.",
+    ],
     title: [
       "Игровое кино выходит на полный метр",
       "Narrative film goes feature-length",
@@ -249,6 +297,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1908",
     image: "stenka-razin",
+    alt: [
+      "Оператор снимает актёров в исторических костюмах на берегу реки. Позади них парусная лодка.",
+      "A cameraman films actors in period costumes on a riverbank, with a sailboat behind them.",
+    ],
     title: [
       "«Фантасмагория» и «Понизовая вольница»",
       "Fantasmagorie and Stenka Razin",
@@ -273,6 +325,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1910-е",
     image: "shot-script",
+    alt: [
+      "Листы сценария с кадрами и рукописными пометками на столе перед съёмочной площадкой.",
+      "Script pages with frame images and handwritten notes on a table beside a film set.",
+    ],
     title: [
       "Сценарий становится рабочим документом съёмок",
       "The script becomes a production document",
@@ -297,6 +353,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1912",
     image: "starevich",
+    alt: [
+      "Аниматор поправляет фигурку жука в миниатюрной декорации.",
+      "An animator adjusts a beetle figure in a miniature set.",
+    ],
     title: [
       "Старевич снимает кукольную «Люканиду»",
       "Starevich animates The Beautiful Leukanida",
@@ -316,6 +376,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1917",
     image: "fleischer-rotoscope",
+    alt: [
+      "Чертёж из патента Флейшера. Художник обводит проекцию кадра на планшете ротоскопа.",
+      "Fleischer’s patent drawing shows an artist tracing a projected frame on a rotoscope stand.",
+    ],
     title: [
       "Флейшер патентует ротоскоп",
       "Fleischer patents the rotoscope",
@@ -350,6 +414,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1920-е",
     image: "kuleshov",
+    alt: [
+      "Полосы киноплёнки с одним и тем же лицом и отдельным кадром миски на монтажном столе.",
+      "Film strips showing the same face and a separate shot of a bowl on an editing table.",
+    ],
     title: [
       "Кулешов исследует смысл монтажной склейки",
       "Kuleshov tests what an edit can do",
@@ -369,6 +437,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1923",
     image: "phonofilm",
+    alt: [
+      "Киномеханик у проектора. На экране человек выступает перед залом.",
+      "A projectionist operates a projector as a speaker appears on the screen.",
+    ],
     title: ["«Фонофильм» Ли де Фореста", "Lee de Forest’s Phonofilm"],
     body: [
       "В апреле в нью-йоркском кинотеатре «Риволи» Ли де Форест показывает короткие фильмы с эстрадными номерами. Голоса и музыка записаны на той же плёнке, что и изображение. Вдоль края кадров тянется полоска из светлых и тёмных штрихов. При показе луч света и фотоэлемент превращают эту дорожку обратно в звуковой сигнал.",
@@ -390,6 +462,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1925",
     image: "potemkin",
+    alt: [
+      "Вид сверху на толпу на широкой лестнице у одесской гавани.",
+      "An overhead view of a crowd on the broad steps overlooking Odessa harbor.",
+    ],
     title: [
       "Эйзенштейн строит действие монтажом",
       "Eisenstein builds action through montage",
@@ -409,6 +485,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1927",
     image: "vitaphone",
+    alt: [
+      "Чёрно-белый вступительный титр Vitaphone и Warner Bros. Pictures.",
+      "A black-and-white opening title card for Vitaphone and Warner Bros. Pictures.",
+    ],
     title: [
       "В кинотеатре слышно голос актёра",
       "Audiences hear the actor’s voice",
@@ -433,6 +513,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1928",
     image: "tagefon",
+    alt: [
+      "Аппарат «Тагефон» на штативе, с хромированными лентами вокруг корпуса.",
+      "The Tagefon recorder on a stand, framed by flowing chrome ribbons.",
+    ],
     title: ["Павел Тагер показывает «Тагефон»", "Pavel Tager demonstrates Tagefon"],
     body: [
       "В марте в Москве Павел Тагер публично показывает звуковой киноролик. Над системой «Тагефон» он работает с 1926 года. Звук управляет яркостью света, который оставляет на плёнке дорожку рядом с изображением. В 1929 году команда Тагера выносит аппаратуру на улицы Москвы и снимает кинохронику с синхронным звуком.",
@@ -454,6 +538,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1930",
     image: "howard-hughes",
+    alt: [
+      "Чёрно-белая иллюстрация Говарда Хьюза рядом с кинокамерой. В небе биплан.",
+      "A black-and-white illustration of Howard Hughes beside a film camera, with a biplane overhead.",
+    ],
     title: [
       "Говард Хьюз выпускает «Ангелов ада»",
       "Howard Hughes releases Hell’s Angels",
@@ -478,6 +566,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1931",
     image: "joinville-dubbing",
+    alt: [
+      "Актёр в наушниках говорит в микрофон и смотрит на экран в студии дубляжа.",
+      "A performer wearing headphones speaks into a microphone while watching a studio screen.",
+    ],
     title: [
       "Звуковое кино учится работать с языками",
       "Sound cinema learns to cross languages",
@@ -502,6 +594,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1935",
     image: "technicolor",
+    alt: [
+      "Три полосы плёнки красного, зелёного и синего цветов. Свет проходит через призму.",
+      "Red, green, and blue strips of film beside a prism splitting a beam of light.",
+    ],
     title: [
       "Цвет на протяжении всего фильма",
       "Color across an entire feature",
@@ -521,6 +617,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1936",
     image: "soyuzmultfilm",
+    alt: [
+      "Художницы раскрашивают рисунки для мультфильма на подсвеченных столах.",
+      "Artists paint animation drawings on backlit desks.",
+    ],
     title: [
       "Регулярный телеэфир и новая студия анимации",
       "Regular television and a new animation studio",
@@ -545,6 +645,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1940",
     image: "chroma-key",
+    alt: [
+      "Перед камерой человек с мечом на скале. Позади него силуэт чудовища на синем фоне.",
+      "A camera films a swordsman on a rock, with a monster’s silhouette against a blue background.",
+    ],
     title: [
       "Синий экран в «Багдадском воре»",
       "Blue screen in The Thief of Bagdad",
@@ -569,6 +673,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1950",
     image: "rashomon",
+    alt: [
+      "Трое под деревянными воротами смотрят на лес под проливным дождём.",
+      "Three figures stand under a wooden gate and look out at a forest in pouring rain.",
+    ],
     title: [
       "Куросава показывает одно дело с разных сторон",
       "Kurosawa shows one case from several sides",
@@ -588,6 +696,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1953",
     image: "anamorphic",
+    alt: [
+      "Крупный план анаморфотного объектива с горизонтальным синим бликом.",
+      "A close-up of an anamorphic lens with a horizontal blue flare.",
+    ],
     title: ["CinemaScope расширяет кадр", "CinemaScope widens the frame"],
     body: [
       "«Плащаница» знакомит массового зрителя с CinemaScope. Анаморфотная оптика сжимает широкий кадр по горизонтали при съёмке, а объектив проектора разворачивает его на экране. Широкую композицию можно было уместить на 35-миллиметровой плёнке.",
@@ -627,6 +739,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1957",
     image: "the-cranes-are-flying",
+    alt: [
+      "Чёрно-белый кадр с оператором у воды и птицами над городом.",
+      "A black-and-white image of a camera operator by the water and birds above the city.",
+    ],
     title: [
       "«Летят журавли» — война глазами Вероники",
       "The Cranes Are Flying shows the war through Veronika’s eyes",
@@ -656,6 +772,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1958",
     image: "hitchcock",
+    alt: [
+      "Вид сверху в пролёт винтовой лестницы. На нижней площадке виден человек.",
+      "A view down a spiral staircase with a person on the landing below.",
+    ],
     title: [
       "Хичкок меняет перспективу в движении",
       "Hitchcock changes perspective during a shot",
@@ -703,6 +823,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1965",
     image: "shadows-of-forgotten-ancestors",
+    alt: [
+      "Узорный красный ковёр на ограде деревянного дома, за ним горы Карпат.",
+      "A patterned red rug hangs on the railing of a wooden house, with the Carpathian Mountains beyond.",
+    ],
     title: [
       "В Киеве проходит премьера «Теней забытых предков»",
       "Shadows of Forgotten Ancestors premieres in Kyiv",
@@ -732,6 +856,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1969",
     image: "siggraph",
+    alt: [
+      "На экране старого компьютера зелёная каркасная модель человеческого лица.",
+      "An early computer monitor displays a green wireframe model of a human face.",
+    ],
     title: [
       "У компьютерной графики появляется ACM SIGGRAPH",
       "ACM SIGGRAPH gives computer graphics a forum",
@@ -751,6 +879,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1970-е",
     image: "commercial-tabletop",
+    alt: [
+      "Камера снимает синюю банку и дольку апельсина в брызгах напитка.",
+      "A camera films a blue can and an orange slice amid splashing liquid.",
+    ],
     title: [
       "Телевидение закрепляет 30-секундный ролик",
       "Television makes the 30-second commercial a standard",
@@ -770,6 +902,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1974",
     image: "red-snowball-tree",
+    alt: [
+      "Красные ягоды калины у деревенской дороги. Вдали человек идёт мимо деревянного дома.",
+      "Red viburnum berries beside a village road, with a figure walking past a wooden house in the distance.",
+    ],
     title: [
       "В прокат выходит «Калина красная» Шукшина",
       "Shukshin’s The Red Snowball Tree opens in Soviet cinemas",
@@ -804,6 +940,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1976",
     image: "steadicam",
+    alt: [
+      "Оператор в жилете несёт камеру на стабилизаторе сквозь толпу.",
+      "An operator in a vest walks through a crowd carrying a stabilized camera.",
+    ],
     title: [
       "Steadicam освобождает камеру, VHS меняет просмотр",
       "Steadicam frees the camera and VHS changes viewing",
@@ -828,6 +968,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1977",
     image: "spielberg-blue-book",
+    alt: [
+      "График наблюдений из отчёта проекта «Синяя книга» с высоким пиком в середине.",
+      "A sightings chart from Project Blue Book with a tall peak near the center.",
+    ],
     title: [
       "Спилберг снимает «Близкие контакты третьей степени»",
       "Spielberg makes Close Encounters of the Third Kind",
@@ -872,6 +1016,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1981",
     image: "mtv-music-video",
+    alt: [
+      "Камера снимает музыкантов на сцене в розовом и синем свете.",
+      "A video camera films a band on a stage lit in pink and blue.",
+    ],
     title: [
       "MTV выводит клипы в ежедневный эфир",
       "MTV puts music videos into daily rotation",
@@ -914,6 +1062,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1988",
     image: "digital-puppetry",
+    alt: [
+      "На экране ЭЛТ-монитора угловатое лицо цифрового персонажа.",
+      "A CRT monitor displays the angular face of a digital character.",
+    ],
     title: [
       "Актёр управляет цифровой куклой в реальном времени",
       "A performer controls a digital puppet in real time",
@@ -938,6 +1090,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1993",
     image: "digital-dinosaurs",
+    alt: [
+      "Полноразмерная модель динозавра рядом с монитором, на котором видна её цифровая версия.",
+      "A full-size dinosaur model beside a monitor displaying its digital counterpart.",
+    ],
     title: [
       "В «Парке юрского периода» CGI встречается с аниматроникой",
       "Jurassic Park combines CGI and animatronics",
@@ -957,6 +1113,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "1995",
     image: "computer-animation",
+    alt: [
+      "Художник смотрит на трёхмерную модель деревянной игрушки на колёсах.",
+      "An artist studies a 3D model of a wooden toy on wheels.",
+    ],
     title: ["Pixar выпускает «Историю игрушек»", "Pixar releases Toy Story"],
     body: [
       "Первый полностью компьютерный анимационный полнометражный фильм Pixar строится вокруг 3D-моделей. Аниматоры задают ключевые позы цифровым персонажам, а RenderMan рассчитывает изображение каждого кадра. Оказалось, что такой процесс можно применить к фильму целиком.",
@@ -978,6 +1138,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "2002",
     image: "russian-ark",
+    alt: [
+      "Оператор снимает людей в исторических костюмах в парадном зале дворца.",
+      "A camera operator films people in period costumes in a palace hall.",
+    ],
     title: [
       "Цифровая съёмка выдерживает длинный дубль",
       "Digital cinematography takes on the long take",
@@ -1002,6 +1166,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "2007–2008",
     image: "streaming",
+    alt: [
+      "Каталог фильмов на ноутбуке. Позади на большом экране приостановлено видео.",
+      "A film catalog on a laptop, with a paused video on a larger screen behind it.",
+    ],
     title: [
       "Netflix запускает стриминг",
       "Netflix launches streaming",
@@ -1031,6 +1199,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "2009",
     image: "performance-capture",
+    alt: [
+      "Актриса в костюме с метками захвата движения тянется рукой перед камерами.",
+      "An actor in a motion-capture suit reaches out in front of the tracking cameras.",
+    ],
     title: [
       "«Аватар» переносит актёрскую игру в цифровой мир",
       "Avatar brings actors’ performances into a digital world",
@@ -1055,6 +1227,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "2019",
     image: "virtual-production",
+    alt: [
+      "Кинокамера направлена на изогнутый LED-экран с пейзажем каньона.",
+      "A movie camera points at a curved LED wall displaying a canyon landscape.",
+    ],
     title: [
       "Игровой движок становится частью съёмочной площадки",
       "A game engine becomes part of the film set",
@@ -1074,6 +1250,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "2020",
     image: "parasite",
+    alt: [
+      "Статуэтка «Оскар» на фоне синего занавеса.",
+      "An Oscar statuette stands in front of a blue curtain.",
+    ],
     title: [
       "«Паразиты» получают «Оскар» за лучший фильм",
       "Parasite wins the Oscar for Best Picture",
@@ -1093,6 +1273,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "2022",
     image: "ai-voice-vader",
+    alt: [
+      "Студийный микрофон с поп-фильтром перед экранами со звуковыми волнами.",
+      "A studio microphone and pop filter stand in front of displays showing audio waveforms.",
+    ],
     title: [
       "Архивные записи дают Вейдеру новые реплики",
       "Archival recordings give Vader new lines",
@@ -1140,6 +1324,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "2023",
     image: "wga-agreement",
+    alt: [
+      "Участники пикета держат плакаты перед воротами киностудии.",
+      "Pickets hold signs in front of a film studio gate.",
+    ],
     title: [
       "Сценаристы закрепляют в договоре правила об ИИ",
       "Writers negotiate AI terms in their contract",
@@ -1159,6 +1347,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "2024",
     image: "ai-deaging-here",
+    alt: [
+      "На двух мониторах рядом видны более возрастная и омоложенная версии лица актрисы.",
+      "Two side-by-side monitors show older and digitally de-aged versions of an actor’s face.",
+    ],
     title: [
       "Актёры видят цифровое омоложение на площадке",
       "Actors see digital de-aging on set",
@@ -1178,6 +1370,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "2025",
     image: "ai-vfx-eternaut",
+    alt: [
+      "Угловое здание на ночной улице рушится, поднимая облако пыли.",
+      "A corner building collapses onto a city street at night, raising a cloud of dust.",
+    ],
     title: [
       "«Поток» выигрывает «Оскар», генеративные эффекты попадают в «Этернавта»",
       "Flow wins an Oscar and generative effects reach The Eternaut",
@@ -1207,6 +1403,10 @@ export const CINEMA_TIMELINE = [
   {
     year: "2026",
     image: "ai-oscars-rules",
+    alt: [
+      "Хлопушка и стопка листов перед экраном в пустом кинозале.",
+      "A clapperboard and a stack of papers in front of the screen in an empty cinema.",
+    ],
     title: [
       "Киноакадемия уточняет правила об ИИ",
       "The Academy clarifies its AI rules",

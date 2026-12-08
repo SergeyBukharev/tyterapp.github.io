@@ -14,6 +14,7 @@ export function SelectMenu({
   menuMaxHeight = 320,
   optionHeight = 40,
   autoFocus = true,
+  className = "",
   onPointerEnter,
   onPointerLeave,
 }) {
@@ -102,7 +103,7 @@ export function SelectMenu({
       role="listbox"
       aria-label={label}
       data-app-select-menu="true"
-      className={`app-select-menu${compact ? " scene-variant-menu" : ""}`}
+      className={`app-select-menu${compact ? " scene-variant-menu" : ""}${className ? " " + className : ""}`}
       style={position || { visibility: "hidden" }}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
@@ -197,6 +198,7 @@ export default function AppSelect({
   label,
   onChange,
   className = "",
+  menuClassName,
   compact = false,
   disabled = false,
   menuMaxHeight = 320,
@@ -255,6 +257,7 @@ export default function AppSelect({
           compact={compact}
           menuMaxHeight={menuMaxHeight}
           optionHeight={optionHeight}
+          className={menuClassName}
           onClose={close}
           onSelect={(next) => {
             onChange(next);

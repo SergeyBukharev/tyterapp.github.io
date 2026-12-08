@@ -74,12 +74,17 @@ html.site-mode body {
   outline-offset: 4px;
 }
 .site-fixed {
+  /* Keep hover and focus effects inside the scrollport without shifting the column. */
+  --site-fixed-gutter: 8px;
+  --site-fixed-inset: calc(var(--site-gap) - var(--site-fixed-gutter));
   position: sticky;
-  top: var(--site-gap);
+  top: var(--site-fixed-inset);
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: calc(100dvh - var(--site-gap) * 2);
+  height: calc(100dvh - var(--site-fixed-inset) * 2);
+  margin: calc(0px - var(--site-fixed-gutter));
+  padding: var(--site-fixed-gutter);
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -1196,11 +1201,13 @@ html.site-mode body {
   .site-shell {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     height: auto;
     padding: 18px;
     gap: 36px;
   }
   .site-fixed {
+    --site-fixed-gutter: 0px;
     position: static;
     height: auto;
     overflow: visible;

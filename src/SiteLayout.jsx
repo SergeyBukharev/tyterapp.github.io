@@ -47,7 +47,7 @@ export function ProLink({
   return (
     <a
       href={alternate ? BOOSTY_URL : "/pro"}
-      className={fluid ? "site-accent-button" : className}
+      className={fluid ? "site-accent-button site-accent-button--pro" : className}
       {...(alternate ? { target: "_blank", rel: "noreferrer" } : {})}
       {...props}
     >

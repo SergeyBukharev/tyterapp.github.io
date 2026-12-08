@@ -7,11 +7,16 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
+import AppSelect from "./AppSelect.jsx";
 import { CINEMA_TIMELINE } from "./cinema-timeline.js";
 import "./cinema-timeline.css";
 
 const coverPath = (image) => `/brand/cinema-history/${image}`;
 const gallery = CINEMA_TIMELINE.filter(({ image }) => image);
+const galleryIndex = (index, direction) =>
+  (index + gallery.length + direction) % gallery.length;
+const displayYear = (year, copy) =>
+  typeof year === "string" ? year : copy(year);
 const periods = new Map();
 for (const [index, { year }] of CINEMA_TIMELINE.entries()) {
   const date = Number.parseInt(year, 10);
@@ -29,8 +34,8 @@ function CinemaMedia({ entry, copy, animate, expanded = false }) {
   const [playing, setPlaying] = useState(false);
   const { motion, image } = entry;
   const path = coverPath(image);
-  const alt = copy(motion?.alt || entry.title);
   const moving = motion && animate && visible && !videoFailed;
+  const alt = copy(moving ? motion.alt : entry.alt);
   const showVideo = moving && gifFailed;
 
   useEffect(() => {
@@ -123,14 +128,68 @@ function CinemaMedia({ entry, copy, animate, expanded = false }) {
 
 function CinemaGallery({ selected, copy, animate, onClose, onChange }) {
   const dialog = useRef(null);
-  const closeButton = useRef(null);
+  const heading = useRef(null);
   const entry = gallery[selected];
-  const previous = (selected + gallery.length - 1) % gallery.length;
-  const next = (selected + 1) % gallery.length;
+  const previous = galleryIndex(selected, -1);
+  const next = galleryIndex(selected, 1);
 
   useEffect(() => {
-    dialog.current.showModal();
+    const element = dialog.current;
+    element.showModal();
+    heading.current.focus({ preventScroll: true });
   }, []);
+
+  useEffect(() => {
+    const element = dialog.current;
+    let wheelDirection = 0;
+    let wheelDistance = 0;
+    let lastInput = -Infinity;
+    let lastStep = -Infinity;
+
+    function onWheel(event) {
+      if (
+        event.ctrlKey ||
+        event.metaKey ||
+        !event.deltaY ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+      )
+        return;
+      const direction = Math.sign(event.deltaY);
+      const scrollRoom =
+        direction > 0
+          ? element.scrollHeight - element.clientHeight - element.scrollTop
+          : element.scrollTop;
+      if (scrollRoom > 1) return;
+
+      event.preventDefault();
+      if (direction !== wheelDirection || event.timeStamp - lastInput > 180) {
+        wheelDirection = direction;
+        wheelDistance = 0;
+        lastStep = -Infinity;
+      }
+      lastInput = event.timeStamp;
+      const unit =
+        event.deltaMode === 1
+          ? 16
+          : event.deltaMode === 2
+            ? element.clientHeight
+            : 1;
+      wheelDistance += Math.abs(event.deltaY) * unit;
+      if (wheelDistance < 36 || event.timeStamp - lastStep < 150) return;
+
+      wheelDistance = 0;
+      lastStep = event.timeStamp;
+      if (
+        element.querySelector(".cinema-cover").contains(document.activeElement)
+      ) {
+        heading.current.focus({ preventScroll: true });
+      }
+      onChange((index) => galleryIndex(index, direction));
+    }
+
+    element.addEventListener("wheel", onWheel, { passive: false });
+    return () => element.removeEventListener("wheel", onWheel);
+  }, [onChange]);
 
   useEffect(() => {
     if (navigator.connection?.saveData) return;
@@ -153,7 +212,7 @@ function CinemaGallery({ selected, copy, animate, onClose, onChange }) {
         if (event.target instanceof HTMLVideoElement) return;
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
-        closeButton.current.focus();
+        heading.current.focus({ preventScroll: true });
         onChange(event.key === "ArrowLeft" ? previous : next);
       }}
     >
@@ -163,11 +222,11 @@ function CinemaGallery({ selected, copy, animate, onClose, onChange }) {
             <p aria-live="polite">
               {selected + 1} / {gallery.length}
             </p>
-            <h2 id="cinema-gallery-title">{copy(entry.title)}</h2>
+            <h2 id="cinema-gallery-title" ref={heading} tabIndex={-1}>
+              {copy(entry.title)}
+            </h2>
           </div>
           <button
-            autoFocus
-            ref={closeButton}
             type="button"
             aria-label={copy(["Закрыть галерею", "Close gallery"])}
             onClick={() => dialog.current.close()}
@@ -193,6 +252,9 @@ function CinemaGallery({ selected, copy, animate, onClose, onChange }) {
           >
             <ArrowLeft size={22} />
           </button>
+          <span className="cinema-gallery__year">
+            {displayYear(entry.year, copy)}
+          </span>
           <button
             type="button"
             onClick={() => onChange(next)}
@@ -212,6 +274,9 @@ export default function CinemaTimeline({ copy }) {
   const [reducedMotion, setReducedMotion] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  const [period, setPeriod] = useState(null);
+  const [toolbarStuck, setToolbarStuck] = useState(false);
+  const toolbarStart = useRef(null);
   const opener = useRef(null);
   const animate = motionOverride ?? !reducedMotion;
 
@@ -222,32 +287,56 @@ export default function CinemaTimeline({ copy }) {
     return () => preference.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setToolbarStuck(entry.boundingClientRect.bottom <= 0);
+    });
+    observer.observe(toolbarStart.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const periodOptions = Array.from(periods, ([decade, index]) => ({
+    value: String(index),
+    label: decade
+      ? copy([`${decade}-е`, `${decade}s`])
+      : copy(["До 1900 года", "Before 1900"]),
+  }));
+
+  function jumpToPeriod(index) {
+    setPeriod(index);
+    document.getElementById(`cinema-${index}`)?.scrollIntoView({
+      behavior: reducedMotion ? "instant" : "smooth",
+      block: "start",
+    });
+  }
+
   return (
     <>
-      <div className="cinema-toolbar">
-        <label className="cinema-toolbar__period">
-          {copy(["Период", "Period"])}
-          <select
-            defaultValue=""
-            onChange={(event) => {
-              document
-                .getElementById(`cinema-${event.currentTarget.value}`)
-                ?.scrollIntoView();
-              event.currentTarget.value = "";
-            }}
-          >
-            <option value="" disabled>
-              {copy(["Перейти к периоду", "Jump to a period"])}
-            </option>
-            {Array.from(periods, ([period, index]) => (
-              <option key={period} value={index}>
-                {period
-                  ? copy([`${period}-е`, `${period}s`])
-                  : copy(["До 1900 года", "Before 1900"])}
-              </option>
-            ))}
-          </select>
-        </label>
+      <span
+        className="cinema-toolbar__sentinel"
+        ref={toolbarStart}
+        aria-hidden="true"
+      />
+      <div className="cinema-toolbar" data-stuck={toolbarStuck || undefined}>
+        <div className="cinema-toolbar__period">
+          <span aria-hidden="true">{copy(["Период", "Period"])}</span>
+          <AppSelect
+            value={period}
+            options={periodOptions}
+            label={copy(["Период", "Period"])}
+            onChange={jumpToPeriod}
+            className="cinema-toolbar__selector"
+            menuClassName="site-dropdown__panel site-dropdown__panel--listbox"
+            optionHeight={44}
+            renderValue={() => (
+              <span>
+                {periodOptions.find((option) => option.value === period)
+                  ?.label ?? copy(["Перейти к периоду", "Jump to a period"])}
+              </span>
+            )}
+          />
+        </div>
         <button
           type="button"
           aria-pressed={animate}
@@ -266,7 +355,7 @@ export default function CinemaTimeline({ copy }) {
               id={`cinema-${index}`}
             >
               <span className="cinema-timeline__date">
-                {typeof year === "string" ? year : copy(year)}
+                {displayYear(year, copy)}
               </span>
               {image && (
                 <button
@@ -276,11 +365,15 @@ export default function CinemaTimeline({ copy }) {
                     `Открыть обложку «${title[0]}»`,
                     `Open cover: ${title[1]}`,
                   ])}
+                  aria-describedby={`cinema-cover-description-${index}`}
                   onClick={(event) => {
                     opener.current = event.currentTarget;
                     setSelected(gallery.indexOf(entry));
                   }}
                 >
+                  <span id={`cinema-cover-description-${index}`} hidden>
+                    {copy(entry.alt)}
+                  </span>
                   <CinemaMedia
                     entry={entry}
                     copy={copy}
