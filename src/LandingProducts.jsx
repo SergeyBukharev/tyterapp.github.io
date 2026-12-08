@@ -12,17 +12,44 @@ export function ButtonFluid() {
       "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
     let dispose;
+    let touchPointer;
     function start(event) {
       if (dispose || !motion.matches || event.pointerType === "touch") return;
       const canvas = document.createElement("canvas");
       surface.append(canvas);
       dispose = attachButtonFluid(button, canvas, event);
     }
+    function press(event) {
+      if (event.pointerType !== "touch" || !event.isPrimary) return;
+      touchPointer = event.pointerId;
+      button.setAttribute("data-touch-pressed", "");
+    }
+    function release(event) {
+      if (event.pointerId !== touchPointer) return;
+      touchPointer = undefined;
+      button.removeAttribute("data-touch-pressed");
+    }
+    function handleContextMenu(event) {
+      if (event.pointerType === "touch" || touchPointer !== undefined) {
+        event.preventDefault();
+      }
+    }
     button.addEventListener("pointerenter", start);
     button.addEventListener("pointermove", start);
+    button.addEventListener("pointerdown", press);
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointercancel", release);
+    button.addEventListener("lostpointercapture", release);
+    button.addEventListener("contextmenu", handleContextMenu);
     return () => {
       button.removeEventListener("pointerenter", start);
       button.removeEventListener("pointermove", start);
+      button.removeEventListener("pointerdown", press);
+      button.removeEventListener("pointerup", release);
+      button.removeEventListener("pointercancel", release);
+      button.removeEventListener("lostpointercapture", release);
+      button.removeEventListener("contextmenu", handleContextMenu);
+      button.removeAttribute("data-touch-pressed");
       dispose?.();
       surface.replaceChildren();
     };

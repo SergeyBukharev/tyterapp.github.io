@@ -190,6 +190,8 @@
   display: inline-flex;
   max-width: 100%;
   border-radius: var(--site-control-radius);
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
 }
 
 .site-accent-button__surface {
@@ -209,6 +211,7 @@
   align-items: center;
   min-height: var(--site-master-button-height);
   max-width: 100%;
+  scale: 1;
   padding: 7px 7px 7px 14px;
   border: 1px solid oklch(0.736 0.144 286.839 / 0.302);
   border-radius: var(--site-control-radius);
@@ -238,7 +241,14 @@
   cursor: pointer;
   transition:
     border-color 650ms ease,
-    filter 800ms ease;
+    filter 800ms ease,
+    scale 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-accent-button:is(:active, [data-touch-pressed]) .site-accent-button__surface {
+    scale: 0.96;
+  }
 }
 
 .site-accent-button:is(:hover, :focus-visible) .site-accent-button__surface {
