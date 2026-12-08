@@ -101,6 +101,13 @@ export const CINEMA_TIMELINE = [
   {
     year: "1878",
     image: "muybridge",
+    motion: {
+      format: "gif",
+      alt: [
+        "Галоп Салли Гарднер, анимация из последовательности снимков Мейбриджа",
+        "Sallie Gardner galloping, animated from Muybridge’s photographs",
+      ],
+    },
     title: [
       "Мейбридж снимает галоп по фазам",
       "Muybridge photographs the gallop",
@@ -114,6 +121,11 @@ export const CINEMA_TIMELINE = [
         "Серия снимков · Библиотека Конгресса",
         "The photographs · Library of Congress",
         "https://www.loc.gov/item/97502309/",
+      ],
+      [
+        "Wikimedia Commons · анимация серии 1878 года",
+        "Wikimedia Commons · Animation of the 1878 sequence",
+        "https://commons.wikimedia.org/wiki/File:Horse_in_Motion_-_Sallie_Gardner_(animation).gif",
       ],
     ],
   },
@@ -168,6 +180,47 @@ export const CINEMA_TIMELINE = [
         "Британский институт кино",
         "British Film Institute",
         "https://www.bfi.org.uk/news/worlds-earliest-colour-moving-images-view",
+      ],
+    ],
+  },
+  {
+    year: "1902",
+    image: "melies-moon",
+    motion: {
+      format: "mp4",
+      alt: [
+        "Фрагмент «Путешествия на Луну» Жоржа Мельеса без звука",
+        "Silent excerpt from Georges Méliès’s A Trip to the Moon",
+      ],
+    },
+    title: [
+      "От трюков Мельеса к профессии художника по VFX",
+      "From Méliès’s camera tricks to visual effects as a profession",
+    ],
+    body: [
+      "В «Путешествии на Луну» Жорж Мельес соединяет театральные декорации с трюками, которые создаёт с помощью камеры и монтажа. Так начинает складываться ремесло визуальных эффектов (VFX), где элементы кадра создают или совмещают на плёнке, а позднее и цифровыми средствами. В 1920–1930-х студии формируют отделы эффектов. Художники пишут фоны на стекле, моделисты строят миниатюры, а операторы совмещают отдельно снятые элементы. В 1932 году RKO объединяет специалистов в отдел под руководством Вернона Уокера, который планирует эффекты вместе с художниками и операторами фильма.",
+      "In A Trip to the Moon, Georges Méliès combines theatrical sets with tricks created through camera work and editing. This helps establish the craft of visual effects (VFX), in which elements of a shot are created or combined on film and, later, digitally. Studios form effects departments in the 1920s and 1930s. Matte painters paint backgrounds on glass, model makers build miniatures, and camera specialists combine separately filmed elements. In 1932, RKO brings its effects workers into a department headed by Vernon Walker, who plans effects with the film’s art and camera departments.",
+    ],
+    sources: [
+      [
+        "Киноакадемия · ранние визуальные эффекты",
+        "The Academy · Early visual effects",
+        "https://www.oscars.org/sites/oscars/files/complete_visual_effects_activities_guide.pdf#page=2",
+      ],
+      [
+        "PBS NOVA · отделы эффектов в 1920-е",
+        "PBS NOVA · Effects departments in the 1920s",
+        "https://www.pbs.org/wgbh/nova/specialfx2/1920.html",
+      ],
+      [
+        "The Classical Hollywood Cinema · организация работы в RKO",
+        "The Classical Hollywood Cinema · Effects at RKO",
+        "https://is.muni.cz/el/1421/jaro2016/FAVBKa13/um/62087992/David_Bordwell__Janet_Staiger__Kristin_Thompson_The_Classical_Hollywood_Cinema_1998_569_11.pdf#page=6",
+      ],
+      [
+        "Wikimedia Commons · копия фильма Мельеса",
+        "Wikimedia Commons · Print of Méliès’s film",
+        "https://commons.wikimedia.org/wiki/File:Le_Voyage_Dans_La_Lune.ogv",
       ],
     ],
   },
@@ -259,6 +312,40 @@ export const CINEMA_TIMELINE = [
         "«Сеанс» · премьера и реставрация",
         "Séance · Premiere and restoration",
         "https://seance.ru/articles/starevich-lukanida/",
+      ],
+    ],
+  },
+  {
+    year: "1917",
+    image: "fleischer-rotoscope",
+    title: [
+      "Флейшер патентует ротоскоп",
+      "Fleischer patents the rotoscope",
+    ],
+    body: [
+      "Макс Флейшер получает патент на способ анимации, при котором отснятое движение проецируют по кадрам и используют как основу для рисунка. Позже ротоскопия помогает перенести живое движение в видеоигры. Для Prince of Persia (1989) Джордан Мекнер снимает на видео, как его брат Дэвид бегает и прыгает, и по этим кадрам рисует движения принца.",
+      "Max Fleischer receives a patent for a method of animation in which filmed movement is projected frame by frame and used as a drawing reference. Rotoscoping later brings live movement into video games. For Prince of Persia (1989), Jordan Mechner records his brother David running and jumping, then uses the footage to draw the prince’s movements.",
+    ],
+    sources: [
+      [
+        "Патент США № 1 242 674",
+        "U.S. Patent No. 1,242,674",
+        "https://patents.google.com/patent/US1242674A/en",
+      ],
+      [
+        "Wikimedia Commons · чертёж ротоскопа",
+        "Wikimedia Commons · Rotoscope patent drawing",
+        "https://commons.wikimedia.org/wiki/File:US_patent_1242674_figure_3.png",
+      ],
+      [
+        "Архив Джордана Мекнера · съёмки для Prince of Persia",
+        "Jordan Mechner’s archive · Prince of Persia footage",
+        "https://www.jordanmechner.com/en/library/",
+      ],
+      [
+        "Ubisoft · как создавали Prince of Persia",
+        "Ubisoft · Making Prince of Persia",
+        "https://news.ubisoft.com/en-us/article/6yLrRf7b0U1MBYxmlxE225/prince-of-persia-35th-anniversary-a-look-back-at-the-original-game",
       ],
     ],
   },
