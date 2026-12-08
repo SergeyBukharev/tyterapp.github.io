@@ -844,18 +844,23 @@ export const CINEMA_TIMELINE = [
     year: "2007–2008",
     image: "streaming",
     title: [
-      "Онлайн-просмотр становится предметом переговоров",
-      "Online viewing becomes a bargaining issue",
+      "Netflix запускает стриминг",
+      "Netflix launches streaming",
     ],
     body: [
-      "Netflix добавляет просмотр через интернет к подписке с DVD. Осенью 2007 года начинается забастовка Гильдии сценаристов США, которая длится до февраля 2008-го. Среди вопросов переговоров — оплата работы и повторного использования материала в новых медиа.",
-      "Netflix adds online viewing to its DVD subscription. The Writers Guild of America strike begins in the fall of 2007 and lasts until February 2008. Negotiations include pay for writing and reuse in new media.",
+      "Домашний видеопрокат переходит от кассет VHS к DVD. Netflix рассылает диски по почте с 1998 года, а в январе 2007-го добавляет к подписке просмотр фильмов и сериалов через интернет. Осенью 2007 года Гильдия сценаристов США начинает забастовку, которая длится до февраля 2008-го. На переговорах обсуждают оплату работы и повторного использования материала в новых медиа. Последние DVD Netflix отправит в сентябре 2023 года.",
+      "Home video rental shifts from VHS tapes to DVDs. Netflix begins mailing DVDs in 1998 and adds online viewing of films and TV series to its subscription in January 2007. That fall, the Writers Guild of America goes on strike until February 2008. Negotiations cover pay for writing and reuse in new media. Netflix ships its last DVDs in September 2023.",
     ],
     sources: [
       [
         "Netflix · запуск просмотра онлайн",
         "Netflix · Streaming launch",
         "https://about.netflix.com/en/news/netflix-offers-subscribers-the-option-of-instantly-watching-movies-on-their",
+      ],
+      [
+        "Netflix · завершение проката DVD",
+        "Netflix · End of DVD rentals",
+        "https://about.netflix.com/en/news/thanks-for-watching",
       ],
       [
         "История переговоров WGA",
