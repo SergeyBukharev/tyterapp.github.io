@@ -62,6 +62,26 @@ test("Uniter opens on the Tyter origin and preserves calculator settings", async
   await titleInput.press("Enter");
   await page.reload();
   await expect(page.locator("#docTitle")).toHaveText("Тестовый расчёт");
+
+  await page.locator("#modelToggle").click();
+  await page.locator('[data-model-choice="nmt"]').click();
+  await expect(page.getByRole("heading", { name: "Воронка клиента" })).toBeVisible();
+  const funnelSegment = page.locator("#nmtFunnelSegment");
+  await funnelSegment.selectOption({ index: 1 });
+  for (const [stage, count] of [
+    ["funnelVisitors", "120"],
+    ["funnelLeads", "60"],
+    ["funnelActivations", "30"],
+    ["funnelNewCustomers", "12"],
+  ]) {
+    await page.locator(`#nmt-segments-0-${stage}`).fill(count);
+  }
+  const counts = page.locator("#nmtFunnelStages .nmt-funnel__count");
+  await expect(counts).toHaveText(["120", "60", "30", "12"]);
+  await expect(page.locator("#nmtFunnelSummary")).toContainText(/10\s*%/);
+  await page.reload();
+  await funnelSegment.selectOption({ index: 1 });
+  await expect(counts).toHaveText(["120", "60", "30", "12"]);
 });
 
 test("Products uses a neutral control and PRO emits particles beyond the button", async ({ page }) => {
@@ -595,6 +615,7 @@ test("film history is discoverable and reads as one chronological article", asyn
     ["1986", /Иллюзия убийства/, /F\/X/],
     ["2014", /Киноакадемия выпускает ACES 1\.0/, /The Academy releases ACES 1\.0/],
     ["2023", /Нифариус/, /Nefarious/],
+    ["2024", /Тонстудия «Мосфильма» оцифровывает фонотеку/, /Mosfilm digitizes its sound archive/],
   ];
   for (const [year, title] of editorialEntries) {
     const entry = entries.filter({ has: page.getByRole("heading", { name: title }) });

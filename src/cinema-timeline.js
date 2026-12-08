@@ -1492,6 +1492,34 @@ export const CINEMA_TIMELINE = [
     ],
   },
   {
+    year: "2024",
+    image: "mosfilm-sound-archive",
+    alt: [
+      "Катушечный магнитофон в архиве, на мониторе рядом видна звуковая волна.",
+      "A reel-to-reel tape recorder in an archive beside a monitor displaying an audio waveform.",
+    ],
+    title: [
+      "Тонстудия «Мосфильма» оцифровывает фонотеку",
+      "Mosfilm digitizes its sound archive",
+    ],
+    body: [
+      "«Мосфильм» собирает звуки с 1940-х. К 2004 году Тонстудия оцифровала тогдашнюю коллекцию и продолжила пополнять архив. В 2024-м звукооформитель Ирина Цатурова передала студии шумотеку Центральной студии документальных фильмов, около 20 тысяч фонограмм. К ноябрю «Мосфильм» сообщал примерно о 150 тысячах клипов, включая музыку и шумы. Инженеры переносили в цифру ещё около трёх тысяч магнитных роликов, воспроизводя ленты в реальном времени. Среди сохранившихся звуков есть гудки паровозов, шум улиц Москвы 1940-х и звон Колокола мира в Хиросиме. После этой работы студия рассчитывала, что её фонотека станет одной из крупнейших среди киностудий мира.",
+      "Mosfilm has collected sounds since the 1940s. Its sound department digitized the original collection by 2004 and continued to add to the archive. In 2024, sound editor Irina Tsaturova gave Mosfilm the Central Documentary Film Studio’s library of around 20,000 recordings. By November, Mosfilm reported about 150,000 clips, including both music and sound effects. Engineers were transferring another 3,000 or so reels of magnetic tape, playing each in real time. The collection preserves steam whistles, the street sounds of 1940s Moscow, and the Peace Bell in Hiroshima. Mosfilm expected the work to make its archive one of the largest among film studios worldwide.",
+    ],
+    sources: [
+      [
+        "«Мосфильм» · оцифровка и примеры записей",
+        "Mosfilm · digitization and sample recordings",
+        "https://www.mosfilm.ru/about/news/fonoteka-mosfilma-stanet-odnoy-iz-krupneyshikh-v-mire/",
+      ],
+      [
+        "«Мосфильм» · передача шумотеки ЦСДФ",
+        "Mosfilm · the documentary studio’s sound effects collection",
+        "https://mosfilm.ru/about/news/mosfilm-popolnil-svoyu-unikalnuyu-fonoteku/",
+      ],
+    ],
+  },
+  {
     year: "2025",
     image: "ai-vfx-eternaut",
     alt: [
