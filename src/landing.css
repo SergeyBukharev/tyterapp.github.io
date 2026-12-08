@@ -1107,9 +1107,12 @@ html.site-mode body {
   min-width: 0;
   padding-inline-end: 12px;
 }
+.cinema-timeline__motion,
 .cinema-timeline__thumbnail {
   display: block;
   width: min(112px, 100%);
+}
+.cinema-timeline__thumbnail {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -1175,6 +1178,7 @@ html.site-mode body {
   .cinema-timeline__meta {
     padding-inline-end: 0;
   }
+  .cinema-timeline__motion,
   .cinema-timeline__thumbnail {
     width: 100%;
     max-width: 420px;

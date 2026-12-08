@@ -299,16 +299,29 @@ test("film history is discoverable and reads as one chronological article", asyn
   ]);
   const numberedYears = years.slice(2).map((year) => Number.parseInt(year, 10));
   expect(numberedYears).toEqual([...numberedYears].sort((a, b) => a - b));
-  expect(new Set(years).size).toBe(years.length);
+  const editorialEntries = [
+    ["1957", /12 разгневанных мужчин/, /12 Angry Men/],
+    ["1964", /Билл Пит/, /Bill Peet/],
+    ["1986", /Иллюзия убийства/, /F\/X/],
+    ["2023", /Нифариус/, /Nefarious/],
+  ];
+  for (const [year, title] of editorialEntries) {
+    const entry = entries.filter({ has: page.getByRole("heading", { name: title }) });
+    await expect(entry.locator(".cinema-timeline__date")).toHaveText(year);
+    await expect(entry.locator(".cinema-timeline__thumbnail")).toHaveCount(0);
+  }
   const thumbnails = entries.locator(".cinema-timeline__thumbnail");
-  await expect(thumbnails).toHaveCount(years.length);
-  const urls = await thumbnails.evaluateAll((images) =>
+  await expect(thumbnails).toHaveCount(years.length - editorialEntries.length);
+  const stills = entries.locator("img.cinema-timeline__thumbnail");
+  const videos = entries.locator("video.cinema-timeline__thumbnail");
+  const urls = await stills.evaluateAll((images) =>
     images.flatMap((image) =>
       image.srcset.split(",").map((source) => source.trim().split(" ")[0]),
     ),
   );
-  expect(new Set(urls).size).toBe(years.length * 2);
-  for (const url of urls) {
+  const posters = await videos.evaluateAll((clips) => clips.map((clip) => clip.poster));
+  expect(new Set(urls).size).toBe((await stills.count()) * 2);
+  for (const url of [...urls, ...posters]) {
     const file = await request.head(url);
     expect(file.status(), url).toBe(200);
     expect(file.headers()["content-type"], url).toBe("image/webp");
@@ -352,6 +365,45 @@ test("film history is discoverable and reads as one chronological article", asyn
   await expect(entries.nth(1)).toContainText("Theater at Epidaurus");
   await expect(entries.nth(2)).toContainText("York Mystery Plays");
   await expect(entries.nth(3)).toContainText("Shakespeare’s Globe Theatre");
+  for (const [year, , title] of editorialEntries) {
+    const entry = entries.filter({ has: page.getByRole("heading", { name: title }) });
+    await expect(entry.locator(".cinema-timeline__date")).toHaveText(year);
+  }
+});
+
+test("film history plays archive covers in view and honors reduced motion", async ({
+  page,
+  request,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/blog/istoriya-kino/");
+  const gif = page.getByAltText(/Галоп Салли Гарднер/);
+  const clip = page.locator("video.cinema-timeline__thumbnail");
+  await gif.scrollIntoViewIfNeeded();
+  await expect.poll(() => gif.evaluate((image) => image.currentSrc)).toMatch(
+    /\/muybridge(?:-528)?\.webp$/,
+  );
+  await clip.scrollIntoViewIfNeeded();
+  await expect(clip).toHaveJSProperty("paused", true);
+  await expect(clip).toHaveJSProperty("currentTime", 0);
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(clip).toHaveJSProperty("muted", true);
+  await expect.poll(() => clip.evaluate((video) => video.currentTime)).toBeGreaterThan(0);
+  await page.locator(".cinema-timeline__entry").first().scrollIntoViewIfNeeded();
+  await expect(clip).toHaveJSProperty("paused", true);
+  await gif.scrollIntoViewIfNeeded();
+  await expect.poll(() => gif.evaluate((image) => image.currentSrc)).toMatch(
+    /\/muybridge\.gif$/,
+  );
+
+  await expect(page.getByText(/Prince of Persia \(1989\)/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /профессии художника по VFX/ })).toBeVisible();
+  for (const [file, type] of [["muybridge.gif", "image/gif"], ["melies-moon.mp4", "video/mp4"]]) {
+    const response = await request.head(`/brand/cinema-history/${file}`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe(type);
+  }
 });
 
 test("the English Paleolithic label clears the timeline marker on desktop", async ({ page }) => {

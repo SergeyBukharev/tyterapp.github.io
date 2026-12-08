@@ -101,6 +101,13 @@ export const CINEMA_TIMELINE = [
   {
     year: "1878",
     image: "muybridge",
+    motion: {
+      format: "gif",
+      alt: [
+        "Галоп Салли Гарднер, анимация из последовательности снимков Мейбриджа",
+        "Sallie Gardner galloping, animated from Muybridge’s photographs",
+      ],
+    },
     title: [
       "Мейбридж снимает галоп по фазам",
       "Muybridge photographs the gallop",
@@ -114,6 +121,11 @@ export const CINEMA_TIMELINE = [
         "Серия снимков · Библиотека Конгресса",
         "The photographs · Library of Congress",
         "https://www.loc.gov/item/97502309/",
+      ],
+      [
+        "Wikimedia Commons · анимация серии 1878 года",
+        "Wikimedia Commons · Animation of the 1878 sequence",
+        "https://commons.wikimedia.org/wiki/File:Horse_in_Motion_-_Sallie_Gardner_(animation).gif",
       ],
     ],
   },
@@ -168,6 +180,47 @@ export const CINEMA_TIMELINE = [
         "Британский институт кино",
         "British Film Institute",
         "https://www.bfi.org.uk/news/worlds-earliest-colour-moving-images-view",
+      ],
+    ],
+  },
+  {
+    year: "1902",
+    image: "melies-moon",
+    motion: {
+      format: "mp4",
+      alt: [
+        "Фрагмент «Путешествия на Луну» Жоржа Мельеса без звука",
+        "Silent excerpt from Georges Méliès’s A Trip to the Moon",
+      ],
+    },
+    title: [
+      "От трюков Мельеса к профессии художника по VFX",
+      "From Méliès’s camera tricks to visual effects as a profession",
+    ],
+    body: [
+      "В «Путешествии на Луну» Жорж Мельес соединяет театральные декорации с трюками, которые создаёт с помощью камеры и монтажа. Так начинает складываться ремесло визуальных эффектов (VFX), где элементы кадра создают или совмещают на плёнке, а позднее и цифровыми средствами. В 1920–1930-х студии формируют отделы эффектов. Художники пишут фоны на стекле, моделисты строят миниатюры, а операторы совмещают отдельно снятые элементы. В 1932 году RKO объединяет специалистов в отдел под руководством Вернона Уокера, который планирует эффекты вместе с художниками и операторами фильма.",
+      "In A Trip to the Moon, Georges Méliès combines theatrical sets with tricks created through camera work and editing. This helps establish the craft of visual effects (VFX), in which elements of a shot are created or combined on film and, later, digitally. Studios form effects departments in the 1920s and 1930s. Matte painters paint backgrounds on glass, model makers build miniatures, and camera specialists combine separately filmed elements. In 1932, RKO brings its effects workers into a department headed by Vernon Walker, who plans effects with the film’s art and camera departments.",
+    ],
+    sources: [
+      [
+        "Киноакадемия · ранние визуальные эффекты",
+        "The Academy · Early visual effects",
+        "https://www.oscars.org/sites/oscars/files/complete_visual_effects_activities_guide.pdf#page=2",
+      ],
+      [
+        "PBS NOVA · отделы эффектов в 1920-е",
+        "PBS NOVA · Effects departments in the 1920s",
+        "https://www.pbs.org/wgbh/nova/specialfx2/1920.html",
+      ],
+      [
+        "The Classical Hollywood Cinema · организация работы в RKO",
+        "The Classical Hollywood Cinema · Effects at RKO",
+        "https://is.muni.cz/el/1421/jaro2016/FAVBKa13/um/62087992/David_Bordwell__Janet_Staiger__Kristin_Thompson_The_Classical_Hollywood_Cinema_1998_569_11.pdf#page=6",
+      ],
+      [
+        "Wikimedia Commons · копия фильма Мельеса",
+        "Wikimedia Commons · Print of Méliès’s film",
+        "https://commons.wikimedia.org/wiki/File:Le_Voyage_Dans_La_Lune.ogv",
       ],
     ],
   },
@@ -259,6 +312,40 @@ export const CINEMA_TIMELINE = [
         "«Сеанс» · премьера и реставрация",
         "Séance · Premiere and restoration",
         "https://seance.ru/articles/starevich-lukanida/",
+      ],
+    ],
+  },
+  {
+    year: "1917",
+    image: "fleischer-rotoscope",
+    title: [
+      "Флейшер патентует ротоскоп",
+      "Fleischer patents the rotoscope",
+    ],
+    body: [
+      "Макс Флейшер получает патент на способ анимации, при котором отснятое движение проецируют по кадрам и используют как основу для рисунка. Позже ротоскопия помогает перенести живое движение в видеоигры. Для Prince of Persia (1989) Джордан Мекнер снимает на видео, как его брат Дэвид бегает и прыгает, и по этим кадрам рисует движения принца.",
+      "Max Fleischer receives a patent for a method of animation in which filmed movement is projected frame by frame and used as a drawing reference. Rotoscoping later brings live movement into video games. For Prince of Persia (1989), Jordan Mechner records his brother David running and jumping, then uses the footage to draw the prince’s movements.",
+    ],
+    sources: [
+      [
+        "Патент США № 1 242 674",
+        "U.S. Patent No. 1,242,674",
+        "https://patents.google.com/patent/US1242674A/en",
+      ],
+      [
+        "Wikimedia Commons · чертёж ротоскопа",
+        "Wikimedia Commons · Rotoscope patent drawing",
+        "https://commons.wikimedia.org/wiki/File:US_patent_1242674_figure_3.png",
+      ],
+      [
+        "Архив Джордана Мекнера · съёмки для Prince of Persia",
+        "Jordan Mechner’s archive · Prince of Persia footage",
+        "https://www.jordanmechner.com/en/library/",
+      ],
+      [
+        "Ubisoft · как создавали Prince of Persia",
+        "Ubisoft · Making Prince of Persia",
+        "https://news.ubisoft.com/en-us/article/6yLrRf7b0U1MBYxmlxE225/prince-of-persia-35th-anniversary-a-look-back-at-the-original-game",
       ],
     ],
   },
@@ -518,6 +605,29 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1957",
+    title: [
+      "«12 разгневанных мужчин» запирает зрителя в комнате присяжных",
+      "12 Angry Men confines the audience to the jury room",
+    ],
+    body: [
+      "В полнометражном дебюте Сидни Люмета почти всё действие происходит в душной комнате, где двенадцать присяжных решают судьбу подсудимого. Один голос против обвинительного вердикта заставляет остальных заново обсудить улики и столкнуться с собственными предубеждениями. Люмет и оператор Борис Кауфман постепенно переходят к более длиннофокусным объективам и опускают камеру. В кадре появляется потолок, лица занимают всё больше места, и та же комната начинает казаться теснее.",
+      "Almost all of Sidney Lumet’s feature debut takes place in a stifling room where twelve jurors decide a defendant’s fate. One vote against a guilty verdict forces the others to reconsider the evidence and confront their own prejudices. Lumet and cinematographer Boris Kaufman gradually switch to longer lenses and lower the camera. The ceiling comes into view, faces fill more of the frame, and the same room begins to feel smaller.",
+    ],
+    sources: [
+      [
+        "Американский институт кино · «12 разгневанных мужчин»",
+        "American Film Institute · 12 Angry Men",
+        "https://catalog.afi.com/Catalog/moviedetails/53690",
+      ],
+      [
+        "BFI · как Люмет строит напряжение в кадре",
+        "BFI · how Lumet builds tension in the frame",
+        "https://www.bfi.org.uk/features/how-12-angry-men-works-25-frames",
+      ],
+    ],
+  },
+  {
+    year: "1957",
     image: "the-cranes-are-flying",
     title: [
       "«Летят журавли» — война глазами Вероники",
@@ -561,6 +671,34 @@ export const CINEMA_TIMELINE = [
         "AFI · «Головокружение»",
         "AFI · Vertigo",
         "https://catalog.afi.com/Film/52788-VERTIGO",
+      ],
+    ],
+  },
+  {
+    year: "1964",
+    title: [
+      "Билл Пит и Уолт Дисней расходятся во взглядах на «Книгу джунглей»",
+      "Bill Peet and Walt Disney clash over The Jungle Book",
+    ],
+    body: [
+      "Художник и раскадровщик Билл Пит предлагает Диснею экранизировать Киплинга и разрабатывает раннюю версию «Книги джунглей». Уолт Дисней считает её слишком мрачной и хочет больше юмора. После творческого конфликта Пит уходит из студии в 1964 году. Команда перерабатывает сюжет и персонажей, и фильм выходит в 1967-м.",
+      "Storyboard artist Bill Peet proposes adapting Kipling and develops an early version of The Jungle Book. Walt Disney finds it too dark and wants more humor. After the creative dispute, Peet leaves the studio in 1964. The team reworks the story and characters, and the film opens in 1967.",
+    ],
+    sources: [
+      [
+        "Музей семьи Уолта Диснея · Билл Пит",
+        "The Walt Disney Family Museum · Bill Peet",
+        "https://www.waltdisney.org/blog/disney-artists-holiday-wishes-highlighting-bill-peet",
+      ],
+      [
+        "Флойд Норман · как делали «Книгу джунглей»",
+        "Floyd Norman · making The Jungle Book",
+        "https://d23.com/floyd-normans-9-wild-stories-from-the-making-of-the-jungle-book-1967/",
+      ],
+      [
+        "Американский институт кино · «Книга джунглей»",
+        "American Film Institute · The Jungle Book",
+        "https://catalog.afi.com/Film/23700-THE-JUNGLE-BOOK",
       ],
     ],
   },
@@ -749,6 +887,29 @@ export const CINEMA_TIMELINE = [
         "Библиотека Конгресса · история музыкального видео",
         "Library of Congress · Music video history",
         "https://www.loc.gov/static/programs/national-recording-preservation-plan/tools-and-resources/documents/Music-Videos.pdf#page=1",
+      ],
+    ],
+  },
+  {
+    year: "1986",
+    title: [
+      "«Иллюзия убийства» делает мастера спецэффектов главным героем",
+      "F/X puts a special effects artist at the center of a thriller",
+    ],
+    body: [
+      "В триллере Роберта Мэндела «Иллюзия убийства» (F/X) специалиста по киноэффектам Ролли Тайлера нанимают инсценировать гибель свидетеля. Работа на съёмочной площадке становится частью детективной интриги. Бутафория, грим и постановочные трюки помогают Тайлеру обмануть тех, кто его преследует.",
+      "In Robert Mandel’s thriller F/X, movie effects artist Rollie Tyler is hired to stage a witness’s death. The skills he normally uses on set become part of the mystery. Props, makeup and staged tricks help Tyler fool the people pursuing him.",
+    ],
+    sources: [
+      [
+        "Американский институт кино · F/X",
+        "American Film Institute · F/X",
+        "https://catalog.afi.com/Film/57317-FX?cp=1&pos=3&sid=87167ffe-cd1f-43a9-ad9e-04929537b6bc&sr=0.08710677",
+      ],
+      [
+        "MGM · сцена изготовления слепка лица",
+        "MGM · the face-casting scene",
+        "https://www.youtube.com/watch?v=iFvZTrnH4aw",
       ],
     ],
   },
@@ -947,6 +1108,34 @@ export const CINEMA_TIMELINE = [
         "Интервью звукорежиссёра Мэттью Вуда",
         "Interview with sound editor Matthew Wood",
         "https://www.vanityfair.com/hollywood/2022/09/darth-vaders-voice-emanated-from-war-torn-ukraine",
+      ],
+    ],
+  },
+  {
+    year: "2023",
+    title: [
+      "«Нифариус» выходит в прокат и продвигает книгу",
+      "Nefarious opens in theaters and promotes the novel",
+    ],
+    body: [
+      "14 апреля в американский прокат выходит камерный хоррор Кэри Соломона и Чака Конзелмана. Перед казнью заключённого психиатр выслушивает его заявление, что с ним говорит демон Нифариус. Стив Дейс, автор романа A Nefarious Plot, называет фильм предысторией книги. Экранная история объясняет, откуда взялась рукопись, а издательство продвигает роман специальным киноизданием с автографом.",
+      "Cary Solomon and Chuck Konzelman’s largely two-character horror film opens in US theaters on April 14. Before a prisoner’s execution, a psychiatrist hears him claim that the demon Nefarious is speaking through him. Steve Deace, author of A Nefarious Plot, describes the film as a prequel to the novel. The film dramatizes the origins of the manuscript, and the publisher promotes the novel with a signed movie edition.",
+    ],
+    sources: [
+      [
+        "Rotten Tomatoes · дата проката и сюжет",
+        "Rotten Tomatoes · release date and synopsis",
+        "https://www.rottentomatoes.com/m/nefarious_2023",
+      ],
+      [
+        "Стив Дейс · о связи фильма с романом",
+        "Steve Deace · how the film connects to the novel",
+        "https://stream.org/a-nefarious-interview-with-author-steve-deace/",
+      ],
+      [
+        "Post Hill Press · киноиздание A Nefarious Plot",
+        "Post Hill Press · A Nefarious Plot movie edition",
+        "https://nefariousbook.com/",
       ],
     ],
   },
