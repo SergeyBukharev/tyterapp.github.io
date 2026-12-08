@@ -979,18 +979,96 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 .product-switch__option > svg { flex: none; }
 .product-switch__option:focus-visible { outline-offset: -2px; }
 
-.nmt-funnel__body { display: grid; gap: 14px; }
-.nmt-funnel__controls,
-.nmt-funnel__fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
-  gap: 10px;
+.nmt-funnel__body { display: grid; gap: 16px; container-type: inline-size; }
+.nmt-funnel__toolbar, .nmt-funnel__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
 }
-.nmt-funnel__scope { width: min(100%, 320px); }
+.nmt-funnel__scope { flex: 1; min-width: min(100%, 160px); max-width: 310px; }
 .nmt-funnel__scope select { width: 100%; }
-.nmt-funnel__scope select,
-.nmt-funnel__controls :is(select, input), .nmt-funnel__fields input {
-  min-height: 44px;
+.nmt-funnel__modes {
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--uniter-control-radius, 12px);
+}
+.nmt-funnel__modes button, .nmt-funnel__button, .nmt-funnel__stage-actions button {
+  color: var(--fg);
+  background: var(--sub);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+}
+.nmt-funnel__modes button, .nmt-funnel__button { min-height: 44px; padding: 0 12px; }
+.nmt-funnel__modes button { min-height: 36px; background: transparent; border-color: transparent; }
+.nmt-funnel__modes button[aria-pressed="true"] {
+  background: color-mix(in oklch, var(--blue) 25%, var(--sub));
+  border-color: color-mix(in oklch, var(--blue) 42%, var(--line));
+}
+.nmt-funnel__body button:disabled { opacity: .4; cursor: default; }
+.nmt-funnel__body button:not(:disabled):hover { border-color: var(--blue); }
+.nmt-funnel__controls { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.nmt-funnel__workbench { display: grid; gap: 14px; min-width: 0; }
+.nmt-funnel__editor, .nmt-funnel__report {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: clamp(12px, 2cqi, 20px);
+  border: 1px solid var(--line);
+  border-radius: var(--uniter-control-radius, 12px);
+}
+.nmt-funnel__editor > button { justify-self: start; }
+.nmt-funnel__editor h3, .nmt-funnel__report h3 { margin: 0; font-size: 16px; font-weight: 650; }
+.nmt-funnel__report h3 { display: flex; gap: 8px 16px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.nmt-funnel__editor-list { display: grid; gap: 7px; list-style: none; margin: 0; padding: 0; }
+.nmt-funnel__editor-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+}
+.nmt-funnel__order { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.nmt-funnel__stage-fields { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(112px, .56fr); gap: 6px; }
+.nmt-funnel__stage-fields:not(:has(.nmt-funnel__value)) { grid-template-columns: minmax(0, 1fr); }
+.nmt-funnel__stage-fields input { width: 100%; min-width: 0; min-height: 44px; }
+.nmt-funnel__value { position: relative; min-width: 0; }
+.nmt-funnel__value input { padding-inline-end: 35px; font-variant-numeric: tabular-nums; }
+.nmt-funnel__value input::-webkit-inner-spin-button { appearance: none; }
+.nmt-funnel__value span { position: absolute; inset: 0 8px 0 auto; display: grid; align-items: center; color: var(--muted); font-size: 11px; pointer-events: none; }
+.nmt-funnel__stage-actions { display: flex; gap: 2px; }
+.nmt-funnel__stage-actions button { width: 34px; min-height: 36px; padding: 0; }
+.nmt-funnel__stage-actions [data-funnel-action="remove"]:not(:disabled):hover { color: var(--red); border-color: var(--red); }
+.nmt-funnel__sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nmt-funnel__body input[aria-invalid="true"] { border-color: var(--red); }
+.nmt-funnel__goal { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.nmt-funnel__goal strong { color: var(--fg); }
+.nmt-funnel__metrics { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.nmt-funnel__metrics > div { min-width: 0; padding: 8px; background: var(--sub); border-radius: 9px; }
+.nmt-funnel__metrics dt { font-size: 11px; color: var(--muted); }
+.nmt-funnel__metrics dd { margin: 3px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.nmt-funnel__table { overflow: auto; padding: 0 12px 8px; }
+.nmt-funnel__table th:where([scope="row"]) { white-space: normal; overflow-wrap: anywhere; }
+@container (min-width: 860px) {
+  .nmt-funnel__workbench { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); align-items: start; }
+}
+@media (pointer: coarse) {
+  .nmt-funnel__editor input { font-size: 16px; }
+}
+@container (max-width: 510px) {
+  .nmt-funnel__stage-fields { display: contents; }
+  .nmt-funnel__editor-stage { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .nmt-funnel__editor-stage [data-funnel-name] { grid-column: 2 / -1; }
+  .nmt-funnel__value { grid-column: 2; }
+  .nmt-funnel__stage-actions { grid-column: 3; justify-content: flex-end; }
+  .nmt-funnel__toolbar .nmt-funnel__modes { flex-basis: 100%; }
+  .nmt-funnel__stage-actions button { width: 44px; min-height: 44px; }
+}
+@container (max-width: 310px) {
+  .nmt-funnel__value { grid-column: 2 / -1; }
 }
 .nmt-funnel__settings {
   border: 1px solid var(--line);
@@ -1005,16 +1083,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   display: grid;
   gap: 14px;
   padding: 0 14px 14px;
-}
-.nmt-funnel__labels {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.nmt-funnel__labels legend {
-  margin-bottom: 6px;
-  padding: 0;
 }
 .nmt-funnel__stages {
   display: grid;
@@ -1092,7 +1160,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   .nmt-funnel__stages .nmt-funnel__stage .nmt-funnel__fill { transition: none; }
 }
 @media print {
-  .nmt-funnel__settings, .nmt-funnel__track { display: none; }
+  .nmt-funnel__settings, .nmt-funnel__toolbar, .nmt-funnel__editor, .nmt-funnel__track { display: none; }
   .nmt-funnel__stages[data-layout="funnel"] .nmt-funnel__stage {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
@@ -1139,22 +1207,51 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 <section class="panel nmt-funnel" id="nmtFunnel" aria-labelledby="nmtFunnelTitle">
   <div class="panel-head"><h2 id="nmtFunnelTitle">Воронка клиента</h2></div>
   <div class="panel-body nmt-funnel__body">
-    <div class="nmt-field nmt-funnel__scope"><label for="nmtFunnelSegment">Сегмент воронки</label><select id="nmtFunnelSegment"></select></div>
+    <div class="nmt-funnel__toolbar">
+      <div class="nmt-funnel__modes" role="group" aria-label="Режим расчёта">
+        <button type="button" data-funnel-mode="actual" aria-pressed="true">Факт</button>
+        <button type="button" data-funnel-mode="forecast" aria-pressed="false">Прогноз</button>
+      </div>
+      <div class="nmt-field nmt-funnel__scope"><label for="nmtFunnelSegment">Сегмент воронки</label><select id="nmtFunnelSegment"></select></div>
+      <button type="button" class="nmt-funnel__button" id="nmtFunnelAddSegment" aria-label="Добавить сегмент">+ Сегмент</button>
+    </div>
     <details class="nmt-funnel__settings">
       <summary class="nmt-funnel__settings-toggle">Настройки воронки</summary>
-      <div class="nmt-funnel__settings-content">
-        <div class="nmt-funnel__controls">
-          <div class="nmt-field"><label for="nmtFunnelLayout">Вид графика</label><select id="nmtFunnelLayout" data-nmt-key="funnelLayout"><option value="funnel">Воронка</option><option value="bars">Полосы</option></select></div>
-          <div class="nmt-field"><label for="nmtFunnelPeriod">Период</label><input id="nmtFunnelPeriod" type="text" maxlength="100" data-nmt-key="funnelPeriod" placeholder="Например, ноябрь 2026"></div>
-        </div>
-        <fieldset class="nmt-funnel__labels"><legend>Названия этапов</legend><div class="nmt-funnel__fields" id="nmtFunnelLabels"></div></fieldset>
-        <p class="nmt-funnel__note" id="nmtFunnelFieldsHint"></p>
-        <div class="nmt-funnel__fields" id="nmtFunnelFields"></div>
+      <div class="nmt-funnel__settings-content nmt-funnel__controls">
+        <div class="nmt-field"><label for="nmtFunnelLayout">Вид графика</label><select id="nmtFunnelLayout" data-nmt-key="funnelLayout"><option value="funnel">Воронка</option><option value="bars">Полосы</option></select></div>
+        <div class="nmt-field"><label for="nmtFunnelPeriod">Период</label><input id="nmtFunnelPeriod" type="text" maxlength="100" data-nmt-key="funnelPeriod" placeholder="Например, ноябрь 2026"></div>
       </div>
     </details>
-    <p class="nmt-funnel__note" id="nmtFunnelPeriodLabel" hidden></p>
-    <ol class="nmt-funnel__stages" id="nmtFunnelStages" aria-label="Этапы воронки"></ol>
-    <p class="nmt-funnel__summary" id="nmtFunnelSummary" aria-live="polite"></p>
+    <div class="nmt-funnel__workbench">
+      <div class="nmt-funnel__editor">
+        <h3>Этапы</h3>
+        <p class="nmt-funnel__note" id="nmtFunnelFieldsHint"></p>
+        <ol id="nmtFunnelEditor" class="nmt-funnel__editor-list" aria-label="Редактор этапов"></ol>
+        <button type="button" class="nmt-funnel__button" id="nmtFunnelAddStage">Добавить этап</button>
+        <div id="nmtFunnelGoal" class="nmt-funnel__goal" hidden>
+          <div class="nmt-field"><label for="nmtFunnelTarget">Цель на последнем этапе</label><input id="nmtFunnelTarget" type="number" min="0" max="1000000000" step="1" placeholder="Например, 100" data-funnel-value="target"></div>
+          <p class="nmt-funnel__note">Нужно на входе <strong id="nmtFunnelRequired">—</strong></p>
+        </div>
+      </div>
+      <div class="nmt-funnel__report">
+        <h3>Результат <span id="nmtFunnelPeriodLabel" class="nmt-funnel__note" hidden></span></h3>
+        <p class="nmt-funnel__summary" id="nmtFunnelSummary" aria-live="polite"></p>
+        <dl class="nmt-funnel__metrics">
+          <div><dt>На входе</dt><dd id="nmtFunnelEntry">—</dd></div>
+          <div><dt>Дошли до конца</dt><dd id="nmtFunnelFinish">—</dd></div>
+          <div><dt>Наибольший отток</dt><dd id="nmtFunnelDrop">—</dd></div>
+        </dl>
+        <ol class="nmt-funnel__stages" id="nmtFunnelStages" aria-label="График воронки"></ol>
+      </div>
+    </div>
+    <details class="nmt-funnel__settings" id="nmtFunnelCompare" hidden>
+      <summary class="nmt-funnel__settings-toggle">Сравнить сегменты</summary>
+      <div class="nmt-funnel__table" role="region" aria-label="Сравнение сегментов" tabindex="0">
+        <table><thead><tr><th scope="col">Сегмент</th><th scope="col">Вход</th><th scope="col">Финиш</th><th scope="col">Конверсия</th></tr></thead>
+          <tbody id="nmtFunnelComparisonRows"></tbody>
+        </table>
+      </div>
+    </details>
   </div>
 </section>
 <section class="panel" id="nmtEconomy"><div class="panel-head"><h2>Юнит-экономика сегментов</h2><span class="tag">UNIT ECONOMICS</span></div><div class="panel-body"><div class="table-wrap"><table class="nmt-table"><thead><tr><th>Сегмент</th><th>Выручка / мес.</th><th>Марж. доход / мес.</th><th>LTV / CAC</th><th>Окупаемость</th></tr></thead><tbody id="nmtEcoRows"></tbody></table></div><div class="nmt-cost"><label for="nmtFixed">Постоянные расходы / мес., $</label><input id="nmtFixed" type="number" min="0" step="0.01" data-nmt-key="fixed"></div><details><summary>Формулы расчёта</summary><div class="hint">Выручка = активные платящие × доход с клиента. Маржинальный доход = выручка − переменные расходы. LTV = маржинальный доход на клиента / месячный отток. Операционная прибыль = суммарный маржинальный доход − постоянные расходы. CAC используется для LTV / CAC и окупаемости, маркетинговые расходы вводятся отдельно.</div></details></div></section>
@@ -1176,26 +1273,65 @@ function projectSaveIndex(){try{localStorage.setItem(projectIndexKey,JSON.string
 function projectRead(k,fallback){try{const raw=localStorage.getItem(projectKey(k));return raw===null?fallback:JSON.parse(raw)}catch{return fallback}}
 const key='uniter-unit-economy-v1';const clone=o=>JSON.parse(JSON.stringify(o));defaults.model='saas';
 const paasDefaults={...clone(defaults),model:'paas',mau:1000,conversion:20,price:10,credits:1000,packPrice:0.012,packCredits:1,packs:500,freeCost:.12,paidCost:1,fee:2.9,feeFixed:.3,churn:4,cac:40,ops:[{name:'API-запросы',unit:'запрос',qty:2000,tokens:1,cost:.002},{name:'Вычисления',unit:'CPU-час',qty:20,tokens:20,cost:.12},{name:'Хранение',unit:'ГБ / месяц',qty:10,tokens:10,cost:.03},{name:'Исходящий трафик',unit:'ГБ',qty:10,tokens:5,cost:.02},{name:'Фоновые задачи',unit:'выполнение',qty:30,tokens:2,cost:.003},{name:'База данных',unit:'1000 запросов',qty:20,tokens:5,cost:.01}],costs:[{name:'Инфраструктура платформы',amount:350},{name:'Разработка и поддержка',amount:2500},{name:'Маркетинг',amount:500},{name:'Сервисы и подписки',amount:100}]};
-const nmtInitial={goal:'',metric:'',constraint:'',target:'',funnelPeriod:'',funnelLayout:'funnel',funnelStageLabels:[],fixed:0,segments:[{name:'Новый сегмент',job:'',context:'',value:'',group:'—',satisfaction:'Не измерено',clients:0,price:0,cost:0,cac:0,churn:0}],risks:[{name:'',impact:3,uncertainty:3,status:'Не проверена',test:'',threshold:''}],decision:'Не принято',move:'',criterion:'',owner:''};
-const nmtFunnelStages = [
-  ['funnelVisitors', 'Посетители'],
-  ['funnelLeads', 'Заявки'],
-  ['funnelActivations', 'Активации'],
-  ['funnelNewCustomers', 'Новые платящие'],
+const nmtDefaultFunnelStages = [
+  { id: 'funnelVisitors', label: 'Посетители' },
+  { id: 'funnelLeads', label: 'Заявки' },
+  { id: 'funnelActivations', label: 'Активации' },
+  { id: 'funnelNewCustomers', label: 'Новые платящие' },
 ];
-const nmtFunnelStageName = (funnel, index) =>
-  funnel.funnelStageLabels[index]?.trim() || nmtFunnelStages[index][1];
-
+const nmtFunnelMaxStages = 12;
+const nmtFunnelStageName = (stage, index) => stage.label.trim() || 'Этап ' + (index + 1);
+const nmtFunnelMaxCount = 1e9;
+const nmtInitial={goal:'',metric:'',constraint:'',target:'',funnelPeriod:'',funnelLayout:'funnel',
+  funnelStages:clone(nmtDefaultFunnelStages),funnelMode:'actual',fixed:0,
+  segments:[{name:'Новый сегмент',job:'',context:'',value:'',group:'—',satisfaction:'Не измерено',clients:0,price:0,cost:0,cac:0,churn:0}],
+  risks:[{name:'',impact:3,uncertainty:3,status:'Не проверена',test:'',threshold:''}],
+  decision:'Не принято',move:'',criterion:'',owner:''};
 function nmtFunnelCount(value) {
   if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return null;
   const count = Number(value);
-  return Number.isInteger(count) && count >= 0 && count <= 1e9 ? count : null;
+  return Number.isInteger(count) && count >= 0 && count <= nmtFunnelMaxCount ? count : null;
+}
+function nmtFunnelRate(value) {
+  if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return null;
+  const rate = Number(value);
+  const basisPoints = Math.round(rate * 100);
+  return rate >= 0 && rate <= 100 && Math.abs(rate * 100 - basisPoints) < 1e-8 ? basisPoints : null;
+}
+function normalizeFunnelStages(saved) {
+  const ids = new Set();
+  const defaults = new Set(nmtDefaultFunnelStages.map(stage => stage.id));
+  const stages = (Array.isArray(saved.funnelStages) ? saved.funnelStages : []).slice(0, nmtFunnelMaxStages)
+    .filter(stage => {
+      if (typeof stage?.id !== 'string' || ids.has(stage.id) || (!defaults.has(stage.id) && !/^funnel-[a-z0-9-]{1,60}$/.test(stage.id))) return false;
+      ids.add(stage.id);
+      return true;
+    })
+    .map(({id, label}) => ({id, label: typeof label === 'string' ? label.slice(0, 48) : ''}));
+  return stages.length >= 2 ? stages : nmtDefaultFunnelStages.map((stage, i) => ({
+    ...stage, label: typeof saved.funnelStageLabels?.[i] === 'string'
+      ? saved.funnelStageLabels[i].trim().slice(0, 48) || stage.label : stage.label,
+  }));
+}
+function normalizeFunnelSegment(segment, stages) {
+  const forecast = segment?.funnelForecast;
+  return {
+    ...Object.fromEntries(stages.map(({id}) => [id, nmtFunnelCount(segment?.[id])])),
+    funnelForecast: {
+      entry: nmtFunnelCount(forecast?.entry),
+      target: nmtFunnelCount(forecast?.target),
+      rates: Object.fromEntries(stages.map(({id}) => {
+        const rate = nmtFunnelCount(forecast?.rates?.[id]);
+        return [id, rate !== null && rate <= 10000 ? rate : null];
+      })),
+    },
+  };
 }
 const nmtDefaults={...clone(defaults),model:'nmt',nmt:clone(nmtInitial)};
 for(const [kind,rows] of [['cost-saas',defaults.costs],['cost-paas',paasDefaults.costs],['segment',nmtInitial.segments],['risk',nmtInitial.risks],['segment',nmtDefaults.nmt.segments],['risk',nmtDefaults.nmt.risks]])rows.forEach((r,i)=>r._watchId=kind+'-'+i);
 function watchRowIds(rows,kind){const seen=new Set();for(const r of rows){if(!r._watchId||seen.has(r._watchId))r._watchId=kind+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));seen.add(r._watchId)}}
 const defaultsFor=m=>m==='paas'?paasDefaults:m==='nmt'?nmtDefaults:defaults;let profiles={},docTitle='Unit Economy';try{profiles=JSON.parse(localStorage.getItem(projectKey('uniter-profiles-v1')))||{};docTitle=localStorage.getItem(projectKey('uniter-title-v1'))||'Unit Economy'}catch{}
-function normalizeNmt(o){const n=clone(nmtInitial);if(!o||typeof o!=='object')return n;const txt=(v,d='')=>typeof v==='string'?v.slice(0,4000):d;for(const k of ['goal','metric','constraint','target','decision','move','criterion','owner'])n[k]=txt(o[k],n[k]);n.funnelPeriod=txt(o.funnelPeriod).slice(0,100);n.funnelLayout=o.funnelLayout==='bars'?'bars':'funnel';n.funnelStageLabels=nmtFunnelStages.map((_,i)=>txt(o.funnelStageLabels?.[i]).slice(0,48));n.fixed=val(o.fixed);if(Array.isArray(o.segments))n.segments=o.segments.slice(0,100).map((r,i)=>({_watchId:txt(r?._watchId,'segment-'+i),name:txt(r?.name,'Сегмент'),job:txt(r?.job),context:txt(r?.context),value:txt(r?.value),group:['—','A','B','C','D','X'].includes(r?.group)?r.group:'—',satisfaction:['Не измерено','Высокая','Средняя','Низкая'].includes(r?.satisfaction)?r.satisfaction:'Не измерено',clients:val(r?.clients),price:val(r?.price),cost:val(r?.cost),cac:val(r?.cac),churn:val(r?.churn,100),...Object.fromEntries(nmtFunnelStages.map(([key])=>[key,nmtFunnelCount(r?.[key])]))}));if(Array.isArray(o.risks))n.risks=o.risks.slice(0,100).map((r,i)=>({_watchId:txt(r?._watchId,'risk-'+i),name:txt(r?.name),impact:Math.max(1,val(r?.impact??3,5)),uncertainty:Math.max(1,val(r?.uncertainty??3,5)),status:['Не проверена','В работе','Подтверждена','Опровергнута'].includes(r?.status)?r.status:'Не проверена',test:txt(r?.test),threshold:txt(r?.threshold)}));return n}
+function normalizeNmt(o){const n=clone(nmtInitial);if(!o||typeof o!=='object')return n;const txt=(v,d='')=>typeof v==='string'?v.slice(0,4000):d;for(const k of ['goal','metric','constraint','target','decision','move','criterion','owner'])n[k]=txt(o[k],n[k]);n.funnelPeriod=txt(o.funnelPeriod).slice(0,100);n.funnelLayout=o.funnelLayout==='bars'?'bars':'funnel';n.funnelStages=normalizeFunnelStages(o);n.funnelMode=o.funnelMode==='forecast'?'forecast':'actual';n.fixed=val(o.fixed);if(Array.isArray(o.segments))n.segments=o.segments.slice(0,100).map((r,i)=>({_watchId:txt(r?._watchId,'segment-'+i),name:txt(r?.name,'Сегмент'),job:txt(r?.job),context:txt(r?.context),value:txt(r?.value),group:['—','A','B','C','D','X'].includes(r?.group)?r.group:'—',satisfaction:['Не измерено','Высокая','Средняя','Низкая'].includes(r?.satisfaction)?r.satisfaction:'Не измерено',clients:val(r?.clients),price:val(r?.price),cost:val(r?.cost),cac:val(r?.cac),churn:val(r?.churn,100),...normalizeFunnelSegment(r,n.funnelStages)}));if(Array.isArray(o.risks))n.risks=o.risks.slice(0,100).map((r,i)=>({_watchId:txt(r?._watchId,'risk-'+i),name:txt(r?.name),impact:Math.max(1,val(r?.impact??3,5)),uncertainty:Math.max(1,val(r?.uncertainty??3,5)),status:['Не проверена','В работе','Подтверждена','Опровергнута'].includes(r?.status)?r.status:'Не проверена',test:txt(r?.test),threshold:txt(r?.threshold)}));return n}
 function normalize(o){let x=clone(defaultsFor(o?.model));if(!o||typeof o!=='object')return x;for(const k of Object.keys(defaults)){if(typeof defaults[k]==='number'&&k in o)x[k]=val(o[k],['conversion','fee','churn'].includes(k)?100:1e9)}if(['auto','manual'].includes(o.topupMode))x.topupMode=o.topupMode;if(['base','low','high','custom'].includes(o.scenario))x.scenario=o.scenario;if(Array.isArray(o.ops))x.ops=x.ops.map((r,i)=>{let s=o.ops[i]||{};return {...r,qty:val(s.qty??r.qty),tokens:val(s.tokens??r.tokens),cost:val(s.cost??r.cost)}});if(Array.isArray(o.costs))x.costs=o.costs.slice(0,200).map((r,i)=>({_watchId:typeof r?._watchId==='string'?r._watchId:'cost-'+x.model+'-'+i,name:String(r?.name??'Расход').slice(0,200),amount:val(r?.amount)}));if(x.model==='nmt')x.nmt=normalizeNmt(o.nmt);return x}let state;try{state=normalize(JSON.parse(localStorage.getItem(projectKey(key))))}catch{state=clone(defaults)}
 const definitions={audience:[['mau','Активные пользователи (MAU)','чел.',1],['conversion','Конверсия в оплату','%',0.1,100]],pricing:[['price','Подписка / месяц','$',0.01],['credits','Токенов в подписке','TK',1],['packPrice','Цена доп. пакета','$',0.01],['packCredits','Токенов в пакете','TK',1]],topups:[['packs','Среднее число доп. пакетов','шт.',0.1]],variable:[['freeCost','Расходы / Free MAU','$',0.001],['paidCost','Базовые расходы / Pro MAU','$',0.001],['fee','Платёжная комиссия','%',0.1,100],['feeFixed','Комиссия / транзакцию','$',0.01]],retentionFields:[['churn','Отток платящих / мес.','%',0.1,100],['cac','Стоимость привлечения платящего','$',0.01]]};
 function renderInputs(){applyModelUI();renderNmtMode();for(const [id,fields] of Object.entries(definitions)){$(id).innerHTML=fields.map(([k,label,u,step,max])=>`<div class="field"><label for="f_${k}">${label}</label><div class="input-wrap"><input id="f_${k}" data-field="${k}" type="number" min="0" max="${max??1e9}" step="${step}" value="${state[k]}"><span class="unit">${u}</span></div></div>`).join('')} $('topupMode').value=state.topupMode;renderOps();renderCosts();update()}
@@ -1338,124 +1474,278 @@ function nmtSyncFunnelOptions(segments) {
   nmtFunnelOptions = options;
 }
 function nmtRenderFunnelFields() {
-  const i = nmtFunnelIndex();
-  const segment = state.nmt.segments[i];
-  $('nmtFunnelFieldsHint').textContent = segment
-    ? 'Количество участников одной группы за указанный период.'
-    : 'Выбери отдельный сегмент, чтобы ввести количество участников.';
-  $('nmtFunnelFields').innerHTML = segment
-    ? nmtFunnelStages.map(([key], index) => nmtField(key, nmtFunnelStageName(state.nmt, index), segment[key] ?? '', {
-      collection: 'segments', i, number: true, step: 1, placeholder: 'Нет данных'
-    })).join('')
-    : '';
+  const n = state.nmt;
+  const index = nmtFunnelIndex();
+  const segment = n.segments[index];
+  const planning = n.funnelMode === 'forecast';
+  const plan = segment?.funnelForecast;
+  $('nmtFunnelGoal').hidden = !planning || !segment;
+  $('nmtFunnelTarget').value = plan?.target ?? '';
+  $('nmtFunnelTarget').removeAttribute('aria-invalid');
+  $('nmtFunnelAddStage').disabled = n.funnelStages.length >= nmtFunnelMaxStages;
+  $('nmtFunnelAddSegment').disabled = n.segments.length >= 100;
+  $('nmtFunnelFieldsHint').textContent = !segment
+    ? 'Выбери сегмент, чтобы ввести данные. Названия и порядок общие для всех сегментов.'
+    : planning ? 'Введи число на входе и процент перехода к каждому следующему этапу.'
+      : 'Введи число участников, дошедших до каждого этапа за один период.';
+  $('nmtFunnelEditor').innerHTML = n.funnelStages.map((stage, i) => {
+    const {id, label} = stage;
+    const name = nmtFunnelStageName(stage, i);
+    const inputId = 'nmt-segments-' + index + '-' + id;
+    const percentage = planning && i > 0;
+    const rate = plan?.rates?.[id];
+    const value = planning ? (percentage ? (rate != null ? rate / 100 : '') : plan?.entry ?? '') : segment?.[id] ?? '';
+    const valueLabel = percentage ? 'Конверсия в этап «' + name + '», %' : name;
+    const number = segment ? `
+      <label class="nmt-funnel__sr" for="${inputId}" data-funnel-value-label>${esc(valueLabel)}</label>
+      <div class="nmt-funnel__value">
+        <input id="${inputId}" data-funnel-value="${planning ? percentage ? 'rate' : 'entry' : 'count'}" type="number"
+          min="0" max="${percentage ? 100 : nmtFunnelMaxCount}" step="${percentage ? '0.01' : '1'}" value="${value}"
+          inputmode="${percentage ? 'decimal' : 'numeric'}" placeholder="—">
+        <span class="unit" aria-hidden="true">${percentage ? '%' : 'чел.'}</span>
+      </div>` : '';
+    return `<li class="nmt-funnel__editor-stage" data-stage-id="${id}">
+      <span class="nmt-funnel__order" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+      <div class="nmt-funnel__stage-fields">
+        <label class="nmt-funnel__sr" for="nmt-funnel-label-${i}">Этап ${i + 1}</label>
+        <input id="nmt-funnel-label-${i}" data-funnel-name type="text" maxlength="48" value="${esc(label)}" placeholder="Название этапа">
+        ${number}
+      </div>
+      <div class="nmt-funnel__stage-actions" role="group" aria-label="Порядок этапа ${i + 1}">
+        <button type="button" data-funnel-action="up" aria-label="Поднять этап ${i + 1}" title="Выше"${i === 0 ? ' disabled' : ''}>↑</button>
+        <button type="button" data-funnel-action="down" aria-label="Опустить этап ${i + 1}" title="Ниже"${i + 1 === n.funnelStages.length ? ' disabled' : ''}>↓</button>
+        <button type="button" data-funnel-action="remove" aria-label="Удалить этап ${i + 1}" title="Удалить"${n.funnelStages.length <= 2 ? ' disabled' : ''}>×</button>
+      </div>
+    </li>`;
+  }).join('');
 }
 function nmtRenderFunnelSettings(n) {
   $('nmtFunnelLayout').value = n.funnelLayout;
   $('nmtFunnelPeriod').value = n.funnelPeriod;
-  $('nmtFunnelLabels').innerHTML = nmtFunnelStages.map(([, label], i) => `
-    <div class="nmt-field">
-      <label for="nmt-funnel-label-${i}">Этап ${i + 1}</label>
-      <input type="text" id="nmt-funnel-label-${i}" maxlength="48" data-nmt-key="funnelStageLabels"
-        data-nmt-index="${i}" value="${esc(n.funnelStageLabels[i] || '')}" placeholder="${esc(label)}">
-    </div>`).join('');
+  $('nmtFunnel').querySelectorAll('[data-funnel-mode]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.funnelMode === n.funnelMode));
+  });
 }
-function nmtFunnelStats(segments) {
-  const cohorts = segments.map(segment => nmtFunnelStages.map(([key]) => segment[key] ?? null));
-  const coverage = nmtFunnelStages.map((_, i) => cohorts.filter(row => row[i] !== null).length);
+function funnelCounts(stages, segment, mode) {
+  if (mode === 'actual') return stages.map(({id}) => segment[id] ?? null);
+  const plan = segment.funnelForecast;
+  let count = plan?.entry ?? null;
+  return stages.map(({id}, i) => {
+    if (i) {
+      const rate = plan?.rates[id] ?? null;
+      count = count === null || rate === null ? null : Math.floor(count * rate / 10000);
+    }
+    return count;
+  });
+}
+function nmtFunnelStats(stages, segments, mode = 'actual') {
+  const cohorts = segments.map(segment => funnelCounts(stages, segment, mode));
+  const coverage = stages.map((_, i) => cohorts.filter(row => row[i] !== null).length);
   const counts = coverage.map((observed, i) =>
     observed && observed === cohorts.length ? cohorts.reduce((sum, row) => sum + row[i], 0) : null);
-  const valid = cohorts.every(row => {
-    const observed = row.filter(count => count !== null);
-    return observed.every((count, i) => !i || count <= observed[i - 1]);
-  });
+  const invalid = new Set();
+  for (const row of cohorts) {
+    let previous = null;
+    row.forEach((count, i) => {
+      if (count === null) return;
+      if (previous !== null && count > previous) invalid.add(i);
+      previous = count;
+    });
+  }
+  const valid = !invalid.size;
   const first = counts[0];
   const last = counts.at(-1);
-  return { counts, coverage, valid, conversion: valid && first > 0 && last !== null ? last / first * 100 : null };
+  return {counts, coverage, valid, invalid, conversion: valid && first > 0 && last !== null ? last / first * 100 : null};
+}
+function nmtFunnelRequired(stages, plan) {
+  let required = plan?.target;
+  if (required == null) return '—';
+  if (required === 0) return '0';
+  const rates = stages.slice(1).map(({id}) => plan.rates[id] ?? null);
+  if (rates.includes(0)) return 'Недостижима';
+  if (rates.includes(null)) return '—';
+  for (const rate of rates.reverse()) {
+    required = Math.ceil(required * 10000 / rate);
+    if (required > nmtFunnelMaxCount) return 'Больше ' + num(nmtFunnelMaxCount);
+  }
+  return num(required);
 }
 function nmtUpdateFunnel() {
   const n = state.nmt;
-  const { segments } = n;
+  const {segments, funnelStages, funnelMode} = n;
   nmtSyncFunnelOptions(segments);
-  const selectedIndex = nmtFunnelIndex();
-  const selected = segments[selectedIndex];
+  const selected = segments[nmtFunnelIndex()];
   const scope = selected ? [selected] : segments;
-  const { counts, coverage, valid, conversion } = nmtFunnelStats(scope);
+  const {counts, coverage, valid, invalid, conversion} = nmtFunnelStats(funnelStages, scope, funnelMode);
   const maximum = Math.max(...counts, 1);
+  const countText = value => value === null ? '—' : num(value);
   const stages = $('nmtFunnelStages');
   stages.dataset.layout = n.funnelLayout;
-  const periodLabel = $('nmtFunnelPeriodLabel');
-  periodLabel.textContent = n.funnelPeriod.trim();
-  periodLabel.hidden = !periodLabel.textContent;
-  if (!stages.children.length) {
-    stages.innerHTML = nmtFunnelStages.map(() => `
-      <li class="nmt-funnel__stage">
-        <div class="nmt-funnel__track" aria-hidden="true"><span class="nmt-funnel__fill"></span></div>
-        <div class="nmt-funnel__stage-copy">
-          <div class="nmt-funnel__stage-head">
-            <span class="nmt-funnel__stage-name"></span><strong class="nmt-funnel__count"></strong>
-          </div>
-          <p class="nmt-funnel__note"></p>
-        </div>
-      </li>`).join('');
-  }
-  counts.forEach((count, i) => {
-    const stage = stages.children[i];
-    const track = stage.querySelector('.nmt-funnel__track');
-    const note = stage.querySelector('.nmt-funnel__note');
+  const period = $('nmtFunnelPeriodLabel');
+  period.textContent = n.funnelPeriod.trim();
+  period.hidden = !period.textContent;
+  const rows = [...$('nmtFunnelEditor').children];
+  let biggestDrop = {index: -1, count: 0};
+  stages.innerHTML = funnelStages.map((item, i) => {
+    const name = nmtFunnelStageName(item, i);
+    const count = counts[i];
     const previous = counts[i - 1];
     const next = valid ? counts[i + 1] : null;
-    const label = nmtFunnelStageName(n, i);
-    stage.querySelector('.nmt-funnel__stage-name').textContent = label;
-    const countLabel = document.querySelector(`#nmtFunnelFields label[for="nmt-segments-${selectedIndex}-${nmtFunnelStages[i][0]}"]`);
-    if (countLabel && countLabel.textContent !== label) countLabel.textContent = label;
-    stage.querySelector('.nmt-funnel__count').textContent = count === null ? '—' : num(count);
-    track.toggleAttribute('data-missing', count === null);
-    track.firstElementChild.style.setProperty('--nmt-funnel-fill', (count ?? 0) / maximum * 100 + '%');
-    track.firstElementChild.style.setProperty('--nmt-funnel-next', (count === null ? 0 : next ?? count) / maximum * 100 + '%');
-    if (count === null) {
-      note.textContent = scope.length > 1 ? `Данные по ${coverage[i]} из ${scope.length} сегментов` : 'Нет данных';
-    } else if (valid && previous > 0) {
-      note.textContent = `${num(count / previous * 100, 1)}% от предыдущего этапа · потери ${num(previous - count)}`;
-    } else {
-      note.textContent = '';
+    const bad = invalid.has(i);
+    const row = rows[i];
+    if (row?.dataset.stageId === item.id) {
+      row.toggleAttribute('data-invalid', bad && !!selected);
+      const label = row.querySelector('[data-funnel-value-label]');
+      if (label) label.textContent = funnelMode === 'forecast' && i ? 'Конверсия в этап «' + name + '», %' : name;
+      const input = row.querySelector('[data-funnel-value]');
+      if (input) {
+        if (bad || !input.validity.valid) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
     }
-    note.hidden = !note.textContent;
-  });
+    let note = '';
+    if (bad) note = 'Больше, чем на предыдущем заполненном этапе';
+    else if (count === null) {
+      note = scope.length > 1 ? `Данные по ${coverage[i]} из ${scope.length} сегментов` : 'Нет данных';
+    } else if (valid && previous > 0) {
+      const drop = previous - count;
+      note = `${num(count / previous * 100, 1)}% от предыдущего этапа · потери ${num(drop)}`;
+      if (drop > biggestDrop.count) biggestDrop = {index: i, count: drop};
+    }
+    return `<li class="nmt-funnel__stage">
+      <div class="nmt-funnel__track" aria-hidden="true"${count === null ? ' data-missing' : ''}><span class="nmt-funnel__fill"
+        style="--nmt-funnel-fill:${(count ?? 0) / maximum * 100}%;--nmt-funnel-next:${(count === null ? 0 : next ?? count) / maximum * 100}%"></span></div>
+      <div class="nmt-funnel__stage-copy">
+        <div class="nmt-funnel__stage-head"><span class="nmt-funnel__stage-name">${esc(name)}</span><strong class="nmt-funnel__count">${countText(count)}</strong></div>
+        ${note ? `<p class="nmt-funnel__note">${note}</p>` : ''}
+      </div>
+    </li>`;
+  }).join('');
+  $('nmtFunnelEntry').textContent = countText(counts[0]);
+  $('nmtFunnelFinish').textContent = countText(counts.at(-1));
+  $('nmtFunnelDrop').textContent = biggestDrop.index < 0 ? '—'
+    : '−' + num(biggestDrop.count) + ' · ' + nmtFunnelStageName(funnelStages[biggestDrop.index], biggestDrop.index);
+  $('nmtFunnelRequired').textContent = nmtFunnelRequired(funnelStages, selected?.funnelForecast);
   const summary = $('nmtFunnelSummary');
   summary.toggleAttribute('data-invalid', !valid);
   if (!scope.length) summary.textContent = 'Добавь первый сегмент, чтобы заполнить воронку.';
-  else if (!valid) summary.textContent = 'Проверь численность по сегментам. На каждом следующем этапе должно быть столько же или меньше участников.';
-  else if (conversion !== null) summary.textContent = `Конверсия от первого до последнего этапа · ${num(conversion, 1)}%`;
-  else if (!selected) summary.textContent = 'Выбери сегмент для ввода данных. Итоги этапа появятся, когда он заполнен для всех сегментов.';
-  else summary.textContent = 'Для общей конверсии укажи значения первого и последнего этапов в настройках.';
+  else if (!valid) summary.textContent = 'В одном из сегментов число участников выросло. Следующий этап не может быть больше предыдущего.';
+  else if (conversion !== null) summary.textContent = `Конверсия от первого до последнего этапа · ${num(conversion, 2)}%`;
+  else if (counts[0] === 0) summary.textContent = 'На входе 0 участников. Конверсия не определена.';
+  else summary.textContent = selected ? 'Введи данные по этапам, чтобы увидеть конверсию.'
+    : 'Итог этапа появится, когда он заполнен для всех сегментов.';
+  $('nmtFunnelCompare').hidden = segments.length < 2;
+  if (segments.length > 1 && $('nmtFunnelCompare').open) $('nmtFunnelComparisonRows').innerHTML = segments.map((segment, i) => {
+    const result = nmtFunnelStats(funnelStages, [segment], funnelMode);
+    return `<tr><th scope="row">${esc(nmtFunnelSegmentName(segment, i))}</th><td>${countText(result.counts[0])}</td>
+      <td>${countText(result.counts.at(-1))}</td><td>${result.conversion === null ? '—' : num(result.conversion, 2) + '%'}</td></tr>`;
+  }).join('');
 }
+$('nmtFunnelCompare').addEventListener('toggle', () => {
+  if ($('nmtFunnelCompare').open) nmtUpdateFunnel();
+});
 function nmtFunnelExportRows(n) {
-  const rows = [[], ['Воронка клиента', n.funnelPeriod],
-    ['Сегмент', ...nmtFunnelStages.map((_, i) => nmtFunnelStageName(n, i)), 'Общая конверсия, %']];
-  const append = (name, segments) => {
-    const { counts, conversion } = nmtFunnelStats(segments);
-    rows.push([name, ...counts.map(count => count ?? ''), conversion ?? '']);
+  const rows = [];
+  const append = (heading, mode) => {
+    rows.push([], [heading, n.funnelPeriod],
+      ['Сегмент', ...n.funnelStages.map(nmtFunnelStageName), 'Общая конверсия, %']);
+    const add = (name, segments) => {
+      const {counts, conversion} = nmtFunnelStats(n.funnelStages, segments, mode);
+      rows.push([name, ...counts.map(count => count ?? ''), conversion ?? '']);
+    };
+    n.segments.forEach((segment, i) => add(nmtFunnelSegmentName(segment, i), [segment]));
+    if (n.segments.length > 1) add('Все сегменты', n.segments);
   };
-  n.segments.forEach((segment, i) => append(nmtFunnelSegmentName(segment, i), [segment]));
-  if (n.segments.length > 1) append('Все сегменты', n.segments);
+  append('Воронка клиента', 'actual');
+  if (n.segments.some(segment => segment.funnelForecast?.entry != null ||
+      Object.values(segment.funnelForecast?.rates || {}).some(rate => rate !== null))) {
+    append('Воронка клиента · прогноз', 'forecast');
+  }
   return rows;
 }
 $('nmtFunnelSegment').addEventListener('change', () => {
   nmtRenderFunnelFields();
   nmtUpdateFunnel();
 });
+$('nmtFunnel').addEventListener('input', e => {
+  const input = e.target;
+  const row = input.closest('[data-stage-id]');
+  const {funnelValue} = input.dataset;
+  const n = state.nmt;
+  const stage = n.funnelStages.find(stage => stage.id === row?.dataset.stageId);
+  const segment = n.segments[nmtFunnelIndex()];
+  if (input.hasAttribute('data-funnel-name') && stage) {
+    historyBegin('Название этапа');
+    stage.label = input.value.slice(0, 48);
+  } else if (funnelValue && segment) {
+    historyBegin('Данные воронки');
+    const plan = segment.funnelForecast ??= {rates: {}};
+    if (funnelValue === 'count') segment[stage.id] = nmtFunnelCount(input.value);
+    else if (funnelValue === 'rate') plan.rates[stage.id] = nmtFunnelRate(input.value);
+    else plan[funnelValue] = nmtFunnelCount(input.value);
+    if (!input.validity.valid) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  } else return;
+  nmtUpdateFunnel();
+  saveNmt();
+  historyTimer=setTimeout(historyCommit,750);
+});
+$('nmtFunnel').addEventListener('change', e => {
+  if (e.target.matches('[data-funnel-name], [data-funnel-value]')) historyCommit();
+});
+$('nmtFunnel').addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (!button) return;
+  const n = state.nmt;
+  const {funnelMode, funnelAction} = button.dataset;
+  const stages = n.funnelStages;
+  if (funnelMode && n.funnelMode !== funnelMode) {
+    nmtChange('Режим воронки', () => { n.funnelMode = funnelMode; });
+  } else if (button.id === 'nmtFunnelAddSegment' && n.segments.length < 100) {
+    const segment = {...clone(nmtInitial.segments[0]), name:'Сегмент ' + (n.segments.length + 1)};
+    nmtChange('Добавлен сегмент', () => n.segments.push(segment));
+    $('nmtFunnelSegment').value = nmtFunnelSegmentKey(segment);
+    nmtRenderFunnelFields();
+    nmtUpdateFunnel();
+    $('nmtFunnelEditor').querySelector('[data-funnel-value]').focus();
+  } else if (button.id === 'nmtFunnelAddStage' && stages.length < nmtFunnelMaxStages) {
+    const id = 'funnel-' + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
+    nmtChange('Добавлен этап', () => stages.push({id, label:''}));
+    $('nmtFunnelEditor').lastElementChild.querySelector('[data-funnel-name]').focus();
+  } else if (funnelAction) {
+    const id = button.closest('[data-stage-id]').dataset.stageId;
+    const index = stages.findIndex(stage => stage.id === id);
+    let focus = index;
+    if (funnelAction === 'remove' && stages.length > 2) {
+      nmtChange('Удалён этап', () => {
+        stages.splice(index, 1);
+        n.segments.forEach(segment => {
+          delete segment[id];
+          if (segment.funnelForecast) delete segment.funnelForecast.rates[id];
+        });
+      });
+      focus = Math.min(index, stages.length - 1);
+    } else if (funnelAction !== 'remove') {
+      focus = index + (funnelAction === 'up' ? -1 : 1);
+      if (!stages[focus]) return;
+      nmtChange('Перемещён этап', () => stages.splice(focus, 0, stages.splice(index, 1)[0]));
+    }
+    const row = $('nmtFunnelEditor').children[focus];
+    const action = row.querySelector(`[data-funnel-action="${funnelAction}"]:not(:disabled)`);
+    (action || row.querySelector('[data-funnel-name]')).focus();
+  }
+});
 function riskLevel(score){return score>=16?'high':score>=8?'medium':'low'}
 function riskLabel(score){return score>=16?'Высокий приоритет':score>=8?'Средний приоритет':'Низкий приоритет'}
 function riskPriority(r,i){const score=r.impact*r.uncertainty;const control=(key,label)=>`<div class="risk-control"><label for="nmt-risks-${i}-${key}">${label}</label><output id="risk-${key}-${i}" for="nmt-risks-${i}-${key}">${r[key]}/5</output><input id="nmt-risks-${i}-${key}" type="range" min="1" max="5" step="1" value="${r[key]}" data-nmt-key="${key}" data-nmt-collection="risks" data-nmt-index="${i}"></div>`;return `<div class="risk-priority" id="riskPriority${i}" data-level="${riskLevel(score)}"><div class="risk-caption">Приоритет проверки гипотезы</div><div class="risk-readout"><strong class="risk-score" id="nmtScore${i}">${score}/25</strong><span class="risk-level" id="riskLevel${i}">${riskLabel(score)}</span></div><div class="risk-meter" role="progressbar" aria-label="Приоритет гипотезы" aria-valuemin="0" aria-valuemax="25" aria-valuenow="${score}"><div style="width:${score/25*100}%"></div></div><div class="risk-rule"></div>${control('impact','Влияние')}${control('uncertainty','Неопределённость')}</div>`}
-function renderNmt(){const n=state.nmt;watchRowIds(n.segments,'segment');watchRowIds(n.risks,'risk');let f=nmtField;$('nmtGoalFields').innerHTML=f('goal','Бизнес-цель',n.goal,{placeholder:'Что хотим изменить?'})+f('metric','Ключевая метрика',n.metric,{placeholder:'Например, маржинальный доход'})+f('target','Целевое значение / срок',n.target,{placeholder:'Результат и дата'})+f('constraint','Главное ограничение',n.constraint,{placeholder:'Что мешает росту?',area:true});$('nmtSegmentRows').innerHTML=n.segments.map((r,i)=>{let o={collection:'segments',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Сегмент ${i+1}</strong><button data-nmt-remove="segments" data-nmt-index="${i}" title="Удалить сегмент">×</button></div><div class="nmt-fields">${f('name','Название',r.name,o)}${f('group','ABCDX · оценка вручную',r.group,{...o,options:['—','A','B','C','D','X']})}${f('job','Core Job · работа клиента',r.job,{...o,area:true,placeholder:'Какого результата хочет достичь клиент?'})}${f('context','Контекст / текущая альтернатива',r.context,{...o,area:true})}${f('value','Ценностное предложение',r.value,{...o,area:true})}${f('satisfaction','Удовлетворённость',r.satisfaction,{...o,options:['Не измерено','Высокая','Средняя','Низкая']})}</div><div class="nmt-seg-numbers">${f('clients','Платящих / мес.',r.clients,{...o,number:true,step:1})}${f('price','Доход / клиента, $',r.price,{...o,number:true})}${f('cost','Перем. затраты / клиента, $',r.cost,{...o,number:true})}${f('cac','CAC, $',r.cac,{...o,number:true})}${f('churn','Churn / мес., %',r.churn,{...o,number:true,max:100})}</div></article>`}).join('')||'<div class="hint">Добавь первый сегмент.</div>';$('nmtFixed').value=n.fixed;$('nmtRiskRows').innerHTML=n.risks.map((r,i)=>{let o={collection:'risks',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Гипотеза ${i+1}</strong><button data-nmt-remove="risks" data-nmt-index="${i}" title="Удалить гипотезу">×</button></div><div class="nmt-fields">${f('name','Рискованное предположение',r.name,{...o,wide:true,placeholder:'Что должно быть правдой для успеха?'})}${riskPriority(r,i)}${f('status','Статус',r.status,{...o,options:['Не проверена','В работе','Подтверждена','Опровергнута']})}${f('threshold','Критерий успеха',r.threshold,o)}${f('test','Эксперимент / способ проверки',r.test,{...o,area:true,wide:true})}</div></article>`}).join('')||'<div class="hint">Добавь гипотезу для проверки.</div>';$('nmtMoveFields').innerHTML=f('decision','Решение',n.decision,{options:['Не принято','GO','NARROW','PIVOT','STOP']})+f('owner','Ответственный / срок',n.owner)+f('move','Следующий ход',n.move,{area:true})+f('criterion','Критерий результата',n.criterion,{area:true});nmtRenderFunnelSettings(n);nmtUpdate();nmtRenderFunnelFields()}
+function renderNmt(){const n=state.nmt;watchRowIds(n.segments,'segment');watchRowIds(n.risks,'risk');let f=nmtField;$('nmtGoalFields').innerHTML=f('goal','Бизнес-цель',n.goal,{placeholder:'Что хотим изменить?'})+f('metric','Ключевая метрика',n.metric,{placeholder:'Например, маржинальный доход'})+f('target','Целевое значение / срок',n.target,{placeholder:'Результат и дата'})+f('constraint','Главное ограничение',n.constraint,{placeholder:'Что мешает росту?',area:true});$('nmtSegmentRows').innerHTML=n.segments.map((r,i)=>{let o={collection:'segments',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Сегмент ${i+1}</strong><button data-nmt-remove="segments" data-nmt-index="${i}" title="Удалить сегмент">×</button></div><div class="nmt-fields">${f('name','Название',r.name,o)}${f('group','ABCDX · оценка вручную',r.group,{...o,options:['—','A','B','C','D','X']})}${f('job','Core Job · работа клиента',r.job,{...o,area:true,placeholder:'Какого результата хочет достичь клиент?'})}${f('context','Контекст / текущая альтернатива',r.context,{...o,area:true})}${f('value','Ценностное предложение',r.value,{...o,area:true})}${f('satisfaction','Удовлетворённость',r.satisfaction,{...o,options:['Не измерено','Высокая','Средняя','Низкая']})}</div><div class="nmt-seg-numbers">${f('clients','Платящих / мес.',r.clients,{...o,number:true,step:1})}${f('price','Доход / клиента, $',r.price,{...o,number:true})}${f('cost','Перем. затраты / клиента, $',r.cost,{...o,number:true})}${f('cac','CAC, $',r.cac,{...o,number:true})}${f('churn','Churn / мес., %',r.churn,{...o,number:true,max:100})}</div></article>`}).join('')||'<div class="hint">Добавь первый сегмент.</div>';$('nmtFixed').value=n.fixed;$('nmtRiskRows').innerHTML=n.risks.map((r,i)=>{let o={collection:'risks',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Гипотеза ${i+1}</strong><button data-nmt-remove="risks" data-nmt-index="${i}" title="Удалить гипотезу">×</button></div><div class="nmt-fields">${f('name','Рискованное предположение',r.name,{...o,wide:true,placeholder:'Что должно быть правдой для успеха?'})}${riskPriority(r,i)}${f('status','Статус',r.status,{...o,options:['Не проверена','В работе','Подтверждена','Опровергнута']})}${f('threshold','Критерий успеха',r.threshold,o)}${f('test','Эксперимент / способ проверки',r.test,{...o,area:true,wide:true})}</div></article>`}).join('')||'<div class="hint">Добавь гипотезу для проверки.</div>';$('nmtMoveFields').innerHTML=f('decision','Решение',n.decision,{options:['Не принято','GO','NARROW','PIVOT','STOP']})+f('owner','Ответственный / срок',n.owner)+f('move','Следующий ход',n.move,{area:true})+f('criterion','Критерий результата',n.criterion,{area:true});nmtRenderFunnelSettings(n);nmtSyncFunnelOptions(n.segments);nmtRenderFunnelFields();nmtUpdate()}
 function nmtCalculate(n){const rows=n.segments.map(r=>{const contribution=r.price-r.cost,rev=r.clients*r.price,gross=r.clients*contribution,ltv=r.churn>0?contribution/(r.churn/100):NaN;return {...r,contribution,rev,gross,ltv,ratio:r.cac>0&&Number.isFinite(ltv)?ltv/r.cac:NaN,payback:contribution>0?r.cac/contribution:NaN}});const revenue=rows.reduce((a,r)=>a+r.rev,0),gross=rows.reduce((a,r)=>a+r.gross,0),risks=n.risks.filter(r=>r.name.trim()&&['Не проверена','В работе'].includes(r.status)).sort((a,b)=>b.impact*b.uncertainty-a.impact*a.uncertainty);return {rows,revenue,gross,profit:gross-n.fixed,risk:risks[0]}}
-function nmtUpdate(){const n=state.nmt,r=nmtCalculate(n);nmtUpdateFunnel();set('nRevenue',usd(r.revenue,2));set('nGross',usd(r.gross,2));colored('nGross',r.gross);set('nProfit',usd(r.profit,2));colored('nProfit',r.profit);set('nMargin',r.revenue>0?num(r.gross/r.revenue*100,1)+'% маржа':'—');set('nRisk',r.risk?`${r.risk.impact*r.risk.uncertainty}/25`:'—');set('nRiskLabel',r.risk?r.risk.name:'Нет открытых гипотез');$('nmtEcoRows').innerHTML=r.rows.map(a=>`<tr><td>${esc(a.name||'Без названия')}</td><td>${usd(a.rev,2)}</td><td class="${a.gross<0?'bad':'good'}">${usd(a.gross,2)}</td><td>${Number.isFinite(a.ratio)?num(a.ratio,2)+'×':'—'}</td><td>${Number.isFinite(a.payback)?num(a.payback,1)+' мес.':'—'}</td></tr>`).join('');n.risks.forEach((a,i)=>{const score=a.impact*a.uncertainty,card=$('riskPriority'+i);if(!card)return;set('nmtScore'+i,num(score,1)+'/25');set('riskLevel'+i,riskLabel(score));set('risk-impact-'+i,a.impact+'/5');set('risk-uncertainty-'+i,a.uncertainty+'/5');card.dataset.level=riskLevel(score);const meter=card.querySelector('.risk-meter');meter.setAttribute('aria-valuenow',score);meter.firstElementChild.style.width=(score/25*100)+'%'}) ;set('nmtSuggested',r.risk?'Кандидат на следующую проверку: '+r.risk.name+' · '+r.risk.impact*r.risk.uncertainty+'/25'+(r.risk.test?' · '+r.risk.test:''):'Добавь рискованное предположение, чтобы определить приоритет проверки.');try{localStorage.setItem(projectKey(key),JSON.stringify(state));localStorage.setItem(projectKey('uniter-profiles-v1'),JSON.stringify(profiles))}catch{}scheduleNumberFit()}
+function saveNmt(){try{localStorage.setItem(projectKey(key),JSON.stringify(state));localStorage.setItem(projectKey('uniter-profiles-v1'),JSON.stringify(profiles))}catch{}}
+function nmtUpdate(){const n=state.nmt,r=nmtCalculate(n);nmtUpdateFunnel();set('nRevenue',usd(r.revenue,2));set('nGross',usd(r.gross,2));colored('nGross',r.gross);set('nProfit',usd(r.profit,2));colored('nProfit',r.profit);set('nMargin',r.revenue>0?num(r.gross/r.revenue*100,1)+'% маржа':'—');set('nRisk',r.risk?`${r.risk.impact*r.risk.uncertainty}/25`:'—');set('nRiskLabel',r.risk?r.risk.name:'Нет открытых гипотез');$('nmtEcoRows').innerHTML=r.rows.map(a=>`<tr><td>${esc(a.name||'Без названия')}</td><td>${usd(a.rev,2)}</td><td class="${a.gross<0?'bad':'good'}">${usd(a.gross,2)}</td><td>${Number.isFinite(a.ratio)?num(a.ratio,2)+'×':'—'}</td><td>${Number.isFinite(a.payback)?num(a.payback,1)+' мес.':'—'}</td></tr>`).join('');n.risks.forEach((a,i)=>{const score=a.impact*a.uncertainty,card=$('riskPriority'+i);if(!card)return;set('nmtScore'+i,num(score,1)+'/25');set('riskLevel'+i,riskLabel(score));set('risk-impact-'+i,a.impact+'/5');set('risk-uncertainty-'+i,a.uncertainty+'/5');card.dataset.level=riskLevel(score);const meter=card.querySelector('.risk-meter');meter.setAttribute('aria-valuenow',score);meter.firstElementChild.style.width=(score/25*100)+'%'}) ;set('nmtSuggested',r.risk?'Кандидат на следующую проверку: '+r.risk.name+' · '+r.risk.impact*r.risk.uncertainty+'/25'+(r.risk.test?' · '+r.risk.test:''):'Добавь рискованное предположение, чтобы определить приоритет проверки.');saveNmt();scheduleNumberFit()}
 function nmtEdit(e){const t=e.target;if(state.model!=='nmt'||!t.dataset.nmtKey)return;const k=t.dataset.nmtKey, n=state.nmt, o=t.dataset.nmtCollection?n[t.dataset.nmtCollection][+t.dataset.nmtIndex]:n;
  if(!o)return;
  historyBegin('Next Move · '+(t.labels?.[0]?.textContent||k));
- if (k === 'funnelStageLabels') n.funnelStageLabels[Number(t.dataset.nmtIndex)] = t.value.slice(0, 48);
- else if (nmtFunnelStages.some(([key]) => key === k)) o[k]=nmtFunnelCount(t.value);
- else o[k]=['number','range'].includes(t.type)?Math.max(Number(t.min)||0,val(t.value,Number(t.max)||1e9)):t.value;
+ o[k]=['number','range'].includes(t.type)?Math.max(Number(t.min)||0,val(t.value,Number(t.max)||1e9)):t.value;
  nmtUpdate();historyTimer=setTimeout(historyCommit,750)}
 $('nmtWorkspace').addEventListener('input',nmtEdit);$('nmtWorkspace').addEventListener('change',e=>{if(e.target.dataset.nmtKey)historyCommit()});
 function nmtChange(label,fn){historyCommit();historyBegin(label);fn();renderNmt();historyCommit()}
