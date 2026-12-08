@@ -161,6 +161,64 @@ test("the Typewriter lamp plays the legacy switch click on and off", async ({ pa
   for (const duration of clicks) expect(duration).toBeCloseTo(0.035, 4);
 });
 
+test("large shot and canvas images are resized with alpha and persist after reload", async ({ page }) => {
+  await importScript(page);
+  const png = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 4200;
+    canvas.height = 2800;
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#e84155";
+    context.fillRect(400, 400, 3400, 2000);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+  const image = { name: "large-frame.png", mimeType: "image/png", buffer: Buffer.from(png) };
+  const originalShot = page.getByRole("button", { name: /Редактировать кадр.*Общий кадр/ });
+  await originalShot.click();
+  const modal = page.locator(".shot-modal");
+  const processor = page.waitForEvent("worker", (worker) => worker.url().includes("image-import-worker"));
+  await modal.locator('input[type="file"]').setInputFiles(image);
+  await processor;
+  const preview = modal.locator(".shot-modal__preview > img");
+  const dimensions = (locator) => locator.evaluate((img) => [img.naturalWidth, img.naturalHeight]);
+  await expect(preview).toBeVisible();
+  await expect.poll(() => dimensions(preview)).toEqual([2048, 1365]);
+  expect(await preview.evaluate((img) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext("2d");
+    context.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
+    return context.getImageData(0, 0, 1, 1).data[3];
+  })).toBe(0);
+  await modal.getByLabel("Название", { exact: true }).fill("Готовый кадр");
+  await modal.getByRole("button", { name: "Закрыть кадр" }).click();
+  await page.getByLabel("Выберите файлы для проекта").setInputFiles(image);
+  const card = page.locator(".canvas-object__media");
+  await expect(card).toBeVisible();
+  await expect.poll(() => dimensions(card)).toEqual([2048, 1365]);
+  await page.reload();
+  await expect(card).toBeVisible();
+  await page.getByRole("button", { name: /Редактировать кадр.*Готовый кадр/ }).click();
+  await expect.poll(() => dimensions(preview)).toEqual([2048, 1365]);
+});
+
+test("canvas panning moves cards before committing their positions in React", async ({ page }) => {
+  await importScript(page);
+  const deck = page.locator(".canvas__document");
+  const initialBox = await deck.boundingBox();
+  const initialStyle = await deck.getAttribute("style");
+  await page.getByRole("button", { name: "Рука (H)", exact: true }).click();
+  await page.mouse.move(520, 470);
+  await page.mouse.down();
+  await page.mouse.move(600, 508, { steps: 12 });
+  await expect.poll(async () => Math.round((await deck.boundingBox()).x - initialBox.x)).toBe(80);
+  expect(await deck.getAttribute("style")).toBe(initialStyle);
+  await page.mouse.up();
+  await expect(deck).not.toHaveAttribute("style", initialStyle);
+  await expect.poll(async () => Math.round((await deck.boundingBox()).x - initialBox.x)).toBe(80);
+});
+
 test("multiplayer Pro shows the scene label and Free has no storyboard", async ({ page }) => {
   await importScript(page, "/ds/multiplayer/pro/", "pro");
   const board = page.getByRole("region", { name: "Раскадровка" });
