@@ -9,41 +9,41 @@
 }
 
 .blog-cover {
-  --cover-accent: #b1a0ff;
-  --cover-glow: #7356d447;
-  --cover-shadow: #171729;
-  --cover-shade: #353456;
-  --cover-metal: #595b89;
-  --cover-top: #7676a3;
-  --cover-edge: #adaad0;
+  --cover-accent: oklch(0.758 0.135 291.041);
+  --cover-glow: oklch(0.55 0.185 289.475 / 0.278);
+  --cover-shadow: oklch(0.214 0.035 283.03);
+  --cover-shade: oklch(0.342 0.059 284.176);
+  --cover-metal: oklch(0.489 0.073 281.405);
+  --cover-top: oklch(0.583 0.069 284.072);
+  --cover-edge: oklch(0.753 0.054 288.642);
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: calc(var(--site-panel-radius) - 6px);
   background:
     radial-gradient(ellipse at 48% 46%, var(--cover-glow), transparent 72%),
-    radial-gradient(circle, #b8b7ff1a 1px, transparent 1.5px) 0 0 / 13px 13px,
+    radial-gradient(circle, oklch(0.806 0.101 284.532 / 0.102) 1px, transparent 1.5px) 0 0 / 13px 13px,
     var(--cover-shadow);
 }
 
 .blog-cover--storyboard {
-  --cover-accent: #b3edff;
-  --cover-glow: #399ba444;
-  --cover-shadow: #111f27;
-  --cover-shade: #284852;
-  --cover-metal: #46707a;
-  --cover-top: #68929b;
-  --cover-edge: #a9cfd6;
+  --cover-accent: oklch(0.912 0.064 218.892);
+  --cover-glow: oklch(0.637 0.09 203.748 / 0.267);
+  --cover-shadow: oklch(0.23 0.025 234.411);
+  --cover-shade: oklch(0.381 0.041 220.024);
+  --cover-metal: oklch(0.518 0.049 214.459);
+  --cover-top: oklch(0.633 0.048 212.4);
+  --cover-edge: oklch(0.829 0.041 210.025);
 }
 
 .blog-cover--drive {
-  --cover-accent: #a9f1cc;
-  --cover-glow: #4caa8147;
-  --cover-shadow: #14241f;
-  --cover-shade: #2e4e44;
-  --cover-metal: #456f5f;
-  --cover-top: #739685;
-  --cover-edge: #b3d0bd;
+  --cover-accent: oklch(0.901 0.088 161.57);
+  --cover-glow: oklch(0.67 0.109 162.474 / 0.278);
+  --cover-shadow: oklch(0.244 0.024 172.584);
+  --cover-shade: oklch(0.396 0.042 172.243);
+  --cover-metal: oklch(0.506 0.054 168.128);
+  --cover-top: oklch(0.642 0.047 163.785);
+  --cover-edge: oklch(0.831 0.041 156.698);
 }
 
 .blog-cover__figure {
@@ -62,20 +62,20 @@
 .blog-cover .iso-line { fill: none; stroke: var(--cover-edge); stroke-width: .65; }
 .blog-cover .iso-line[data-tone="faint"] { stroke-opacity: .35; }
 .blog-cover .iso-line[data-tone="lo"] { stroke-opacity: .58; }
-.blog-cover .iso-halo { fill: #000a; filter: blur(6px); transform: translateY(3px); }
+.blog-cover .iso-halo { fill: oklch(0 0 0 / 0.667); filter: blur(6px); transform: translateY(3px); }
 .blog-cover .iso-dots { fill: var(--cover-accent); }
 .blog-cover__metal { fill: var(--cover-metal); stroke: var(--cover-edge); stroke-width: 1; }
 .blog-cover__reel-hole { fill: var(--cover-shadow); stroke: var(--cover-edge); stroke-width: .55; }
-.blog-cover__lens { fill: #a996ff; stroke: #eee4ff; stroke-width: 1.05; }
+.blog-cover__lens { fill: oklch(0.733 0.149 290.535); stroke: oklch(0.935 0.038 302.478); stroke-width: 1.05; }
 .blog-cover__beam { fill: var(--cover-accent); opacity: .21; }
 .blog-cover__accent, .blog-cover__indicator > .iso-top { fill: var(--cover-accent); }
-.blog-cover__paper > .iso-top { fill: #b9d8db; }
-.blog-cover__ink { fill: none; stroke: #25556a; stroke-width: 1.7; stroke-linejoin: round; }
-.blog-cover__ruler { fill: none; stroke: #c1dade; stroke-width: .65; }
-.blog-cover__board > .iso-top { fill: #386b58; }
-.blog-cover__contact > .iso-top { fill: #dfb987; }
+.blog-cover__paper > .iso-top { fill: oklch(0.861 0.033 203.706); }
+.blog-cover__ink { fill: none; stroke: oklch(0.426 0.062 229.39); stroke-width: 1.7; stroke-linejoin: round; }
+.blog-cover__ruler { fill: none; stroke: oklch(0.871 0.027 208.275); stroke-width: .65; }
+.blog-cover__board > .iso-top { fill: oklch(0.486 0.064 167.486); }
+.blog-cover__contact > .iso-top { fill: oklch(0.807 0.079 73.944); }
 .blog-cover__status { fill: var(--cover-accent); }
-.blog-cover__engraving { fill: #edfff4; font: 5px ui-monospace, monospace; letter-spacing: .5px; }
+.blog-cover__engraving { fill: oklch(0.984 0.024 159.169); font: 5px ui-monospace, monospace; letter-spacing: .5px; }
 
 .blog-cover__toggle {
   position: absolute;
@@ -86,16 +86,16 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid #d9d7ff54;
+  border: 1px solid oklch(0.893 0.055 287.53 / 0.329);
   border-radius: 12px;
-  background: #161622e8;
-  color: #fff;
+  background: oklch(0.206 0.024 284.127 / 0.91);
+  color: oklch(1 0 0);
   cursor: pointer;
 }
 
 .blog-cover__toggle:is(:hover, [aria-pressed="true"]) {
   background: var(--cover-accent);
-  color: #14141e;
+  color: oklch(0.196 0.02 284.405);
 }
 
 .blog-cover__rotor { animation: blog-cover-spin 5s linear infinite paused; }

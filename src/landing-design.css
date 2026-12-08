@@ -19,26 +19,28 @@
 }
 
 :root.site-mode:has(.site-design, .not-found) {
-  --site-brand-indigo: #434fff;
-  --site-bg: #f6f5f1;
-  --site-ink: #171719;
-  --site-muted: #5b5b60;
-  --site-soft: #eae8ef;
-  --site-card: #fff;
-  --site-border: #17171923;
+  --site-brand-indigo: oklch(0.541 0.255 271.318);
+  --site-brand-indigo-hover: oklch(0.48 0.236 270.174);
+  --site-white: oklch(1 0 0);
+  --site-bg: oklch(0.97 0.005 95.1);
+  --site-ink: oklch(0.205 0.004 286.049);
+  --site-muted: oklch(0.473 0.008 286.091);
+  --site-soft: oklch(0.935 0.01 299.234);
+  --site-card: var(--site-white);
+  --site-border: oklch(0.205 0.004 286.049 / 0.137);
   --site-accent: var(--site-brand-indigo);
-  --site-accent-soft: #e6e7ff;
+  --site-accent-soft: oklch(0.934 0.032 283.852);
 }
 
 :root.site-mode[data-theme="dark"]:has(.site-design, .not-found) {
-  --site-bg: #111;
-  --site-ink: #fff;
-  --site-muted: #c4c5c8;
-  --site-soft: #333;
-  --site-card: #222;
-  --site-border: #ffffff26;
-  --site-accent: #a6adff;
-  --site-accent-soft: #24264c;
+  --site-bg: oklch(0.178 0 0);
+  --site-ink: var(--site-white);
+  --site-muted: oklch(0.824 0.004 271.36);
+  --site-soft: oklch(0.321 0 0);
+  --site-card: oklch(0.252 0 0);
+  --site-border: oklch(1 0 0 / 0.149);
+  --site-accent: oklch(0.774 0.117 279.535);
+  --site-accent-soft: oklch(0.288 0.069 278.889);
 }
 
 :is(.site-design, .not-found) {
@@ -71,13 +73,13 @@
   padding-inline: 16px;
   border-radius: var(--site-control-radius);
   background: var(--site-brand-indigo);
-  box-shadow: inset 0 -2px 4px #0005;
-  color: #fff;
+  box-shadow: inset 0 -2px 4px oklch(0 0 0 / 0.333);
+  color: var(--site-white);
   font-size: 16px;
 }
 
 .site-design .site-button.purple:is(:hover, :focus-visible) {
-  background: #3340df;
+  background: var(--site-brand-indigo-hover);
 }
 
 .site-design .site-nav {
@@ -124,8 +126,8 @@
   min-height: var(--site-master-button-height, 60px);
   padding: 10px 20px;
   border-radius: var(--site-control-radius, 12px);
-  background-color: #fff;
-  color: #333;
+  background-color: var(--site-white);
+  color: oklch(0.321 0 0);
   box-shadow: inset 0 0 0 1px var(--site-border);
   font:
     600 16px/22px "Tyter Manrope",
@@ -141,14 +143,14 @@
 }
 
 .site-shell .site-button--accent-4:focus-visible {
-  background-color: var(--site-brand-indigo, #434fff);
-  color: #fff;
+  background-color: var(--site-brand-indigo);
+  color: var(--site-white);
 }
 
 @media (hover: hover) {
   .site-shell .site-button--accent-4:hover {
-    background-color: var(--site-brand-indigo, #434fff);
-    color: #fff;
+    background-color: var(--site-brand-indigo);
+    color: var(--site-white);
   }
 }
 
@@ -181,6 +183,10 @@
 }
 
 .site-landing .site-accent-button {
+  --site-pro-blue: oklch(0.49 0.136 250);
+  --site-pro-indigo: oklch(0.515 0.237 275);
+  --site-pro-violet: oklch(0.49 0.238 304);
+  --site-pro-sheen: oklch(0.55 0.118 242 / 0.65);
   display: inline-flex;
   max-width: 100%;
   border-radius: var(--site-control-radius);
@@ -204,27 +210,27 @@
   min-height: var(--site-master-button-height);
   max-width: 100%;
   padding: 7px 7px 7px 14px;
-  border: 1px solid #a49aff4d;
+  border: 1px solid oklch(0.736 0.144 286.839 / 0.302);
   border-radius: var(--site-control-radius);
-  background: #353285;
-  background:
+  background-color: var(--site-pro-indigo);
+  background-image:
     radial-gradient(
       ellipse at 9% -75% in oklch,
-      oklch(58% 0.18 220 / 0.65),
+      var(--site-pro-sheen),
       transparent 60%
     ),
     linear-gradient(
       112deg in oklch,
-      oklch(39% 0.155 253),
-      oklch(43% 0.2 277) 48%,
-      oklch(39% 0.19 306)
+      var(--site-pro-blue),
+      var(--site-pro-indigo) 48%,
+      var(--site-pro-violet)
     );
   box-shadow:
-    inset 0 -2px 4px #0005,
-    0 9px 23px -13px #000b,
+    inset 0 -2px 4px oklch(0 0 0 / 0.333),
+    0 9px 23px -13px oklch(0 0 0 / 0.733),
     0 17px 34px -21px
       oklch(57% 0.22 280 / calc(0.18 + var(--site-accent-glow) * 0.42));
-  color: white;
+  color: var(--site-white);
   font:
     600 16px/22px "Tyter Manrope",
     system-ui,
@@ -265,7 +271,7 @@
   flex: 0 0 var(--site-master-icon-slot);
   height: var(--site-master-icon-slot);
   place-items: center;
-  border: 1px solid #ffffff38;
+  border: 1px solid oklch(1 0 0 / 0.22);
   background: transparent;
   border-radius: 8px;
   transition:
@@ -274,13 +280,13 @@
 }
 
 .site-accent-button:focus-visible .site-accent-button__icon {
-  background: #fff;
+  background: var(--site-white);
   color: var(--site-brand-indigo);
 }
 
 @media (hover: hover) {
   .site-accent-button:hover .site-accent-button__icon {
-    background: #fff;
+    background: var(--site-white);
     color: var(--site-brand-indigo);
   }
 }
@@ -319,11 +325,11 @@
 }
 
 .site-button-particles {
-  --site-particle-indigo: var(--site-brand-indigo, #434fff);
-  --site-particle-blue: #285bd6;
-  --site-particle-violet: #7651d6;
-  --site-particle-cyan: #087ca5;
-  --site-particle-lilac: #a468d3;
+  --site-particle-indigo: var(--site-brand-indigo);
+  --site-particle-blue: oklch(0.514 0.197 263.76);
+  --site-particle-violet: oklch(0.546 0.194 291.434);
+  --site-particle-cyan: oklch(0.55 0.109 230.768);
+  --site-particle-lilac: oklch(0.626 0.165 308.254);
   position: fixed;
   inset: 0;
   width: 100%;
@@ -438,7 +444,7 @@
   border-radius: 17px;
   background: var(--site-card);
   color: var(--site-ink);
-  box-shadow: 0 8px 28px #0003;
+  box-shadow: 0 8px 28px oklch(0 0 0 / 0.2);
   font-family: "Tyter Manrope", system-ui, sans-serif;
 }
 
@@ -608,7 +614,7 @@
   gap: clamp(20px, 4vw, 52px);
   padding: clamp(16px, 2vw, 32px);
   min-block-size: 100dvh;
-  background: var(--site-bg, #f6f5f1);
+  background: var(--site-bg, oklch(0.97 0.005 95.1));
 }
 .site-skeleton {
   display: grid;
@@ -623,7 +629,7 @@
   gap: 10px;
   padding: 16px;
   border-radius: var(--site-panel-radius, 20px);
-  background: var(--site-card, #fff);
+  background: var(--site-card, oklch(1 0 0));
 }
 .site-initial-loading .site-skeleton__card {
   align-self: start;
@@ -631,7 +637,7 @@
 .site-skeleton__card span {
   display: block;
   border-radius: 10px;
-  background: var(--site-soft, #eae8ef);
+  background: var(--site-soft, oklch(0.935 0.01 299.234));
 }
 .site-skeleton__media {
   aspect-ratio: 2.15;
@@ -655,8 +661,8 @@
 }
 @media (prefers-color-scheme: dark) {
   .site-public-loading .site-initial-loading {
-    --site-bg: #111;
-    --site-card: #222;
-    --site-soft: #333;
+    --site-bg: oklch(0.178 0 0);
+    --site-card: oklch(0.252 0 0);
+    --site-soft: oklch(0.321 0 0);
   }
 }
