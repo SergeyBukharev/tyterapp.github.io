@@ -64,6 +64,30 @@ test("Products and PRO use Master sizing and emit particles beyond the button", 
     expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(60);
   }
 
+  for (const button of [products, pro]) {
+    const label = button.locator(".site-accent-button__label");
+    const icon = button.locator(".site-accent-button__icon");
+    expect((await label.boundingBox()).x).toBeLessThan(
+      (await icon.boundingBox()).x,
+    );
+    await button.hover();
+    await expect(icon).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(icon).toHaveCSS("color", "rgb(67, 79, 255)");
+    await page.mouse.move(2, 2);
+  }
+
+  await page.setViewportSize({ width: 1920, height: 1000 });
+  const controls = page.locator(".site-footer .site-controls");
+  const credits = page.locator(".site-footer .site-credits");
+  const centerY = async (locator) => {
+    const { y, height } = await locator.boundingBox();
+    return y + height / 2;
+  };
+  const footerCenter = await centerY(products);
+  expect(Math.abs((await centerY(controls)) - footerCenter)).toBeLessThan(2);
+  expect(Math.abs((await centerY(credits)) - footerCenter)).toBeLessThan(2);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+
   const sky = page.locator(".site-button-particles");
   await expect(sky).toBeHidden();
   for (const button of [products, pro]) {
@@ -92,6 +116,108 @@ test("Products and PRO use Master sizing and emit particles beyond the button", 
   await pro.hover();
   await expect(sky).toBeHidden();
   await expect(pro).toHaveCSS("transform", "none");
+});
+
+test("public pages share Tyter UI and preserve reading and navigation on mobile", async ({
+  page,
+}) => {
+  await page.goto("/blog/");
+  await expect(page.locator(".site-shell")).toHaveCSS(
+    "font-family",
+    /Tyter Manrope/,
+  );
+  await page.getByRole("button", { name: "Кино", exact: true }).click();
+  const cinemaCard = page.getByRole("link", { name: /История кино/ });
+  await expect(cinemaCard).toBeVisible();
+  await expect(page.locator(".blog-card")).toHaveCount(1);
+  await page.getByRole("button", { name: "Все статьи", exact: true }).click();
+  const article = page
+    .locator(".blog-card")
+    .filter({ hasNotText: "История кино" })
+    .first();
+  const title = await article.getByRole("heading").textContent();
+  await article.click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: title }),
+  ).toBeVisible();
+  await expect(page.locator(".blog-article__markdown")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Все статьи", exact: true }),
+  ).toHaveAttribute("href", "/blog");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/help/");
+  const question = page.locator(".help-answer summary").nth(1);
+  await question.press("Enter");
+  await expect(page.locator(".help-answer").nth(1)).toHaveJSProperty(
+    "open",
+    true,
+  );
+  const lightTheme = page.getByRole("button", {
+    name: "Включить светлую тему",
+  });
+  if (await lightTheme.count()) await lightTheme.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+
+  await page.goto("/license/#agreement");
+  await expect(
+    page.getByRole("heading", {
+      name: "Пользовательское соглашение",
+      level: 1,
+    }),
+  ).toBeVisible();
+  const license = page.getByRole("link", { name: "Лицензия", exact: true });
+  await license.click();
+  await expect(
+    page.getByRole("heading", { name: "Лицензия приложения", level: 1 }),
+  ).toBeVisible();
+  await expect(license).toHaveAttribute("aria-current", "page");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
+});
+
+test("mobile public pages place auxiliary controls and legal links after content", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  for (const [route, content] of [
+    ["/", ".site-feature"],
+    ["/blog/", ".blog-card"],
+    ["/blog/standarty-v-kino/", ".blog-article__markdown"],
+    ["/blog/istoriya-kino/", ".cinema-timeline"],
+    ["/help/", ".help-answer"],
+  ]) {
+    await page.goto(route);
+    const main = page.locator("main.site-feed");
+    const footer = page.locator("footer.site-footer");
+    await expect(main.locator(content).first()).toBeVisible();
+    await expect(main.getByRole("navigation", { name: "Правовые документы" })).toHaveCount(0);
+    const legal = footer.getByRole("navigation", { name: "Правовые документы" });
+    await expect(legal.getByRole("link", { name: "Лицензия", exact: true })).toHaveAttribute("href", "/license#license");
+    await expect(legal.getByRole("link", { name: "Пользовательское соглашение" })).toHaveAttribute("href", "/license#agreement");
+    await expect(page.locator("main.site-feed + footer.site-footer")).toHaveCount(1);
+    const gap = await footer.evaluate((element) =>
+      element.getBoundingClientRect().top -
+      element.previousElementSibling.getBoundingClientRect().bottom,
+    );
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  }
+
+  await page.goto("/blog/");
+  const categories = page.getByRole("navigation", { name: "Категории блога" });
+  const releaseNotes = categories.getByRole("button", { name: "Заметки о релизах" });
+  await releaseNotes.focus();
+  await releaseNotes.press("Enter");
+  await expect(releaseNotes).toHaveAttribute("aria-pressed", "true");
+  expect(await categories.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await expect(page.locator("main.site-feed").getByRole("navigation", { name: "Правовые документы" })).toBeVisible();
+  await expect(page.locator("footer.site-footer").getByRole("navigation", { name: "Правовые документы" })).toHaveCount(0);
 });
 
 test("social previews and route-specific SEO exist in the static HTML without JavaScript", async ({
@@ -262,6 +388,7 @@ test("film history is discoverable and reads as one chronological article", asyn
   page,
   request,
 }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const route = "/blog/istoriya-kino";
   const response = await request.get(route);
   expect(response.status()).toBe(200);
@@ -313,15 +440,13 @@ test("film history is discoverable and reads as one chronological article", asyn
   const thumbnails = entries.locator(".cinema-timeline__thumbnail");
   await expect(thumbnails).toHaveCount(years.length - editorialEntries.length);
   const stills = entries.locator("img.cinema-timeline__thumbnail");
-  const videos = entries.locator("video.cinema-timeline__thumbnail");
   const urls = await stills.evaluateAll((images) =>
     images.flatMap((image) =>
       image.srcset.split(",").map((source) => source.trim().split(" ")[0]),
     ),
   );
-  const posters = await videos.evaluateAll((clips) => clips.map((clip) => clip.poster));
   expect(new Set(urls).size).toBe((await stills.count()) * 2);
-  for (const url of [...urls, ...posters]) {
+  for (const url of urls) {
     const file = await request.head(url);
     expect(file.status(), url).toBe(200);
     expect(file.headers()["content-type"], url).toBe("image/webp");
@@ -342,7 +467,7 @@ test("film history is discoverable and reads as one chronological article", asyn
     (await title.boundingBox()).x,
   );
 
-  expect((await thumbnails.first().boundingBox()).width).toBe(112);
+  expect((await thumbnails.first().boundingBox()).width).toBeGreaterThan(190);
   for (const width of [320, 360, 430, 600]) {
     await page.setViewportSize({ width, height: 800 });
     const dateBox = await date.boundingBox();
@@ -371,42 +496,50 @@ test("film history is discoverable and reads as one chronological article", asyn
   }
 });
 
-test("film history plays archive covers in view and honors reduced motion", async ({
-  page,
-  request,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/blog/istoriya-kino/");
-  const gif = page.getByAltText(/Галоп Салли Гарднер/);
-  const clip = page.locator("video.cinema-timeline__thumbnail");
-  await gif.scrollIntoViewIfNeeded();
-  await expect.poll(() => gif.evaluate((image) => image.currentSrc)).toMatch(
-    /\/muybridge(?:-528)?\.webp$/,
-  );
-  await clip.scrollIntoViewIfNeeded();
-  await expect(clip).toHaveJSProperty("paused", true);
-  await expect(clip).toHaveJSProperty("currentTime", 0);
+test("archive covers prefer GIF, fall back to looping video and open a keyboard gallery", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, serviceWorkers: "block", reducedMotion: "reduce" });
+  try {
+    const page = await context.newPage();
+    await page.route("**/brand/cinema-history/melies-moon.gif", (route) => route.abort());
+    await page.goto("/blog/istoriya-kino/");
+    const motion = page.getByRole("button", { name: "Анимация", exact: true });
+    await expect(motion).toHaveAttribute("aria-pressed", "false");
+    const horse = page.getByAltText(/Галоп Салли Гарднер/);
+    await horse.scrollIntoViewIfNeeded();
+    await expect(horse).toHaveAttribute("src", /muybridge\.webp$/);
 
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(clip).toHaveJSProperty("muted", true);
-  await expect.poll(() => clip.evaluate((video) => video.currentTime)).toBeGreaterThan(0);
-  await page.locator(".cinema-timeline__entry").first().scrollIntoViewIfNeeded();
-  await expect(clip).toHaveJSProperty("paused", true);
-  await gif.scrollIntoViewIfNeeded();
-  await expect.poll(() => gif.evaluate((image) => image.currentSrc)).toMatch(
-    /\/muybridge\.gif$/,
-  );
+    await motion.click();
+    await horse.scrollIntoViewIfNeeded();
+    await expect(horse).toHaveAttribute("src", /muybridge\.gif$/);
+    const moon = page.getByRole("button", { name: /Открыть обложку.*трюков Мельеса/ });
+    await moon.scrollIntoViewIfNeeded();
+    const clip = moon.locator("video");
+    await expect(clip).toHaveJSProperty("loop", true);
+    await expect(clip).toHaveJSProperty("muted", true);
+    await expect.poll(() => clip.evaluate((video) => video.currentTime)).toBeGreaterThan(0);
+    await page.locator(".cinema-timeline__entry").first().scrollIntoViewIfNeeded();
+    await expect(clip).toHaveCount(0);
 
-  await expect(page.getByText(/Prince of Persia \(1989\)/)).toBeVisible();
-  await expect(page.getByRole("heading", { name: /профессии художника по VFX/ })).toBeVisible();
-  for (const [file, type] of [["muybridge.gif", "image/gif"], ["melies-moon.mp4", "video/mp4"]]) {
-    const response = await request.head(`/brand/cinema-history/${file}`);
-    expect(response.status()).toBe(200);
-    expect(response.headers()["content-type"]).toBe(type);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await moon.click();
+    const gallery = page.getByRole("dialog");
+    await expect(gallery).toBeVisible();
+    await expect(gallery.locator("video")).toHaveJSProperty("controls", true);
+    await gallery.getByRole("button", { name: /С начала|Воспроизвести/ }).click();
+    await page.keyboard.press("ArrowLeft");
+    await expect(gallery.getByRole("heading")).not.toContainText("Мельеса");
+    await page.keyboard.press("ArrowRight");
+    await expect(gallery.getByRole("heading")).toContainText("Мельеса");
+    await page.keyboard.press("Escape");
+    await expect(gallery).toHaveCount(0);
+    await expect(moon).toBeFocused();
+    await expect(page.getByText(/Prince of Persia \(1989\)/)).toBeVisible();
+  } finally {
+    await context.close();
   }
 });
 
-test("the English Paleolithic label clears the timeline marker on desktop", async ({ page }) => {
+test("cinema periods fit on desktop and the cached article reopens offline", async ({ page, context }) => {
   await page.goto("/blog/istoriya-kino/");
   await page.getByRole("button", { name: "ENG" }).click();
   const date = page.getByText("Paleolithic", { exact: true });
@@ -414,14 +547,46 @@ test("the English Paleolithic label clears the timeline marker on desktop", asyn
   await page.evaluate(() => document.fonts.ready);
   for (const width of [768, 1024, 1440, 2048]) {
     await page.setViewportSize({ width, height: 900 });
-    const clearance = await date.evaluate((element) => {
-      const entry = element.closest("li");
-      const marker = getComputedStyle(entry, "::after");
-      const markerCenter = entry.getBoundingClientRect().left + parseFloat(marker.left);
+    expect(await date.evaluate((element) => {
       const range = document.createRange();
       range.selectNodeContents(element);
-      return markerCenter - range.getBoundingClientRect().right;
-    });
-    expect(clearance, `Clearance at ${width}px`).toBeGreaterThanOrEqual(12);
+      const cover = element.closest("li").querySelector(".cinema-timeline__cover");
+      return cover.getBoundingClientRect().left - range.getBoundingClientRect().right;
+    })).toBeGreaterThan(0);
   }
+
+  await page.getByRole("combobox", { name: "Period" }).selectOption({ label: "1980s" });
+  await expect(page.getByRole("heading", { name: /F\/X puts/ })).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL), { timeout: 15000 }).toContain("cinema-sw.js");
+  await context.setOffline(true);
+  try {
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "A History of Cinema", level: 1 })).toBeVisible();
+    const cover = page.getByRole("button", { name: /Open cover: Movement on cave walls/ });
+    await cover.click();
+    const image = page.getByRole("dialog").locator("img");
+    await expect.poll(() => image.evaluate((element) => element.naturalWidth)).toBeGreaterThan(0);
+    const range = await page.evaluate(async () => {
+      const response = await fetch("/brand/cinema-history/melies-moon.mp4", { headers: { Range: "bytes=0-127" } });
+      return [response.status, (await response.arrayBuffer()).byteLength];
+    });
+    expect(range).toEqual([206, 128]);
+  } finally {
+    await context.setOffline(false);
+  }
+});
+
+test("public blog uses a skeleton while the catalogue is loading and prefetches article links", async ({ page }) => {
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  await page.route("**/blog-index.json*", async (route) => {
+    await pending;
+    await route.continue();
+  });
+  await page.goto("/blog/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".site-skeleton")).toBeVisible();
+  release();
+  const article = page.getByRole("link", { name: /История кино/ });
+  await article.focus();
+  await expect(page.locator('link[rel="prefetch"][href="/blog/istoriya-kino/"]')).toHaveCount(1);
 });

@@ -21,6 +21,7 @@ export function offlineEditorPlugin() {
           withFileTypes: true,
         })) {
           const relative = `${directory}/${entry.name}`;
+          if (relative === "brand/cinema-history") continue;
           if (entry.isDirectory()) await collect(relative);
           else if (entry.isFile()) resources.push(`/${relative}`);
         }
@@ -53,11 +54,13 @@ export function offlineEditorPlugin() {
         fileURLToPath(new URL("./offline-editor-worker.js", import.meta.url)),
         "utf8",
       );
+      const range = await readFile(new URL("./worker-video-range.js", import.meta.url), "utf8");
+      hash.update(range);
       hash.update(template);
       await writeFile(
         path.join(output, "editor-sw.js"),
         `const CACHE = "tyter-editor-${hash.digest("hex").slice(0, 20)}";\n` +
-          `const RESOURCES = ${JSON.stringify(resources)};\n${template}`,
+          `const RESOURCES = ${JSON.stringify(resources)};\n${range}\n${template}`,
       );
     },
   };

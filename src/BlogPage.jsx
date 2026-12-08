@@ -2,12 +2,14 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight, FileText } from "lucide-react";
 import { t, useLanguage } from "./i18n.js";
 import SiteLayout from "./SiteLayout.jsx";
+import SiteSkeleton from "./SiteSkeleton.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 import {
   BLOG_CATEGORIES,
   BLOG_ROUTE,
   articleVersion,
   fetchBlogCatalog,
+  prefetchBlogPage,
 } from "./blog-content.js";
 import { renderBlogMarkdown } from "./blog-markdown.js";
 
@@ -25,6 +27,9 @@ export default function BlogPage() {
   );
   const article = articles?.find((item) => item.slug === slug);
   const version = article && articleVersion(article, language);
+  const cards = articles
+    ?.map((item) => ({ ...articleVersion(item, language), slug: item.slug }))
+    .filter((item) => category === "all" || category === item.category);
   useEffect(() => {
     let active = true;
     fetchBlogCatalog().then(
@@ -41,27 +46,27 @@ export default function BlogPage() {
   }, []);
   useEffect(() => {
     if (!version) return;
-    document.title = version.title + " — Tyter";
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, [version]);
   if (slug && articles && !article) return <NotFoundPage />;
   return (
     <SiteLayout
       page="blog"
+      layout={slug === "istoriya-kino" ? "cinema" : undefined}
       title={
-        version?.timeline
-          ? version.title
-          : en
-            ? "The story starts here"
-            : "История начинается здесь"
+        version?.title ??
+        (en ? "The story starts here" : "История начинается здесь")
       }
-      showActions={!version?.timeline}
+      titleContent={version && <h1 id="article-title">{version.title}</h1>}
+      showActions={!slug}
       description={
-        version?.timeline
-          ? version.summary
-          : en
-            ? "Notes on screenplays, cinema and working in Tyter."
-            : "Заметки о сценариях, кино и работе в Tyter."
+        version ? (
+          <span id="article-summary">{version.summary}</span>
+        ) : en ? (
+          "Notes on screenplays, cinema and working in Tyter."
+        ) : (
+          "Заметки о сценариях, кино и работе в Tyter."
+        )
       }
       feedLabel={t("Блог Tyter")}
     >
@@ -85,57 +90,54 @@ export default function BlogPage() {
         </p>
       )}
       {!articles && !failed && (
-        <p role="status">{en ? "Loading…" : "Загрузка…"}</p>
+        <SiteSkeleton variant={slug ? "article" : "cards"} />
       )}
       {version ? (
-        <article className="blog-article">
-          <a className="site-text-link" href="/blog">
+        <article
+          className={`blog-article${version.timeline ? " blog-article--timeline" : ""}`}
+          aria-labelledby="article-title"
+        >
+          <a className="site-text-link blog-article__back" href="/blog">
             <ArrowLeft size={18} aria-hidden="true" />
             {t("Все статьи")}
           </a>
           {version.timeline ? (
-            <Suspense fallback={null}>
+            <Suspense fallback={<SiteSkeleton />}>
               <CinemaTimeline copy={(values) => values[en ? 1 : 0]} />
             </Suspense>
           ) : (
-            <>
-              <h2 id="article-title">{version.title}</h2>
-              {version.summary && (
-                <p id="article-summary" className="blog-article-lead">
-                  {version.summary}
-                </p>
-              )}
-              <div
-                className="blog-article__markdown"
-                dangerouslySetInnerHTML={{
-                  __html: renderBlogMarkdown(version.body),
-                }}
-              />
-            </>
+            <div
+              className="blog-article__markdown"
+              dangerouslySetInnerHTML={{
+                __html: renderBlogMarkdown(version.body),
+              }}
+            />
           )}
         </article>
       ) : (
-        articles &&
-        !slug && (
+        cards &&
+        !slug &&
+        (cards.length ? (
           <div className="blog-list">
-            {articles.map((item) => {
-              const translated = articleVersion(item, language);
-              if (category !== "all" && category !== translated.category)
-                return null;
+            {cards.map((translated) => {
               const label = BLOG_CATEGORIES.find(
                 ({ id }) => id === translated.category,
               );
               return (
                 <a
                   className="blog-card"
-                  href={"/blog/" + item.slug}
-                  key={item.slug}
+                  href={"/blog/" + translated.slug}
+                  key={translated.slug}
+                  onPointerEnter={() => prefetchBlogPage(translated.slug)}
+                  onFocus={() => prefetchBlogPage(translated.slug)}
                 >
                   {translated.cover ? (
                     <img
                       className="blog-card-cover"
                       src={translated.cover}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     <div
@@ -146,7 +148,7 @@ export default function BlogPage() {
                       <span>
                         {translated.category === "format"
                           ? "INT. / EXT."
-                          : item.slug === "sohranenie-i-oflayn"
+                          : translated.slug === "sohranenie-i-oflayn"
                             ? ".TYT"
                             : "A → B → C"}
                       </span>
@@ -159,8 +161,8 @@ export default function BlogPage() {
                     </span>
                     <h2>{translated.title}</h2>
                     <p>{translated.summary}</p>
-                    <span className="site-text-link">
-                      {t("Читать статью")}{" "}
+                    <span className="blog-card__action">
+                      {t("Читать статью")}
                       <ArrowUpRight size={18} aria-hidden="true" />
                     </span>
                   </div>
@@ -168,7 +170,13 @@ export default function BlogPage() {
               );
             })}
           </div>
-        )
+        ) : (
+          <p className="blog-message" role="status">
+            {en
+              ? "There are no articles in this category yet."
+              : "В этой категории пока нет статей."}
+          </p>
+        ))
       )}
     </SiteLayout>
   );

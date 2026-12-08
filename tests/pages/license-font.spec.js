@@ -199,7 +199,7 @@ for (const [theme, width] of [
   ["light", 1440],
   ["dark", 320],
 ])
-  test(`${theme} ${width}px: landing copyright and top-right legal switch open both documents and support Back`, async ({
+  test(`${theme} ${width}px: landing copyright and legal switch open both documents and support Back`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: width < 832 ? 844 : 1000 });
@@ -218,8 +218,13 @@ for (const [theme, width] of [
     });
     await expect(control).toBeVisible();
     const bounds = await control.boundingBox();
-    expect(bounds.y).toBeLessThan(60);
-    expect(bounds.x + bounds.width).toBeGreaterThan(width - 60);
+    if (width < 901) {
+      await expect(page.locator("main.site-feed + .site-footer .site-legal-switch")).toBeVisible();
+      expect(bounds.y).toBeGreaterThan(844);
+    } else {
+      expect(bounds.y).toBeLessThan(60);
+      expect(bounds.x + bounds.width).toBeGreaterThan(width - 60);
+    }
     const copyright = page.locator(".site-copyright");
     await expect(copyright).toHaveText("©");
     await copyright.click();

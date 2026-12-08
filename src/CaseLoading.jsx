@@ -1,5 +1,6 @@
 import SiteLayout from "./SiteLayout.jsx";
 import { useLanguage } from "./i18n.js";
+import SiteSkeleton from "./SiteSkeleton.jsx";
 import "./case-page.css";
 
 export default function CaseLoading() {
@@ -14,18 +15,7 @@ export default function CaseLoading() {
           : "Как создавался Tyter. Продуктовый кейс."
       }
     >
-      <div
-        className="case-loading"
-        aria-busy="true"
-        role="status"
-        aria-label={english ? "Loading case study" : "Загрузка кейса"}
-      >
-        <span className="case-skeleton case-skeleton-tag" />
-        <span className="case-skeleton case-skeleton-title" />
-        <span className="case-skeleton case-skeleton-line" />
-        <span className="case-skeleton case-skeleton-line" />
-        <span className="case-skeleton case-skeleton-media" />
-      </div>
+      <SiteSkeleton />
     </SiteLayout>
   );
 }

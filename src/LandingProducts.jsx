@@ -76,15 +76,17 @@ export default function LandingProducts({ language }) {
       >
         <ButtonFluid />
         <span className="site-accent-button__content">
-          <span className="site-accent-button__icon">
-            <LayoutGrid size={19} aria-hidden="true" />
+          <span className="site-accent-button__label">
+            {language === "en" ? "Products" : "Продукты"}
           </span>
-          <span>{language === "en" ? "Products" : "Продукты"}</span>
           <ChevronUp
             className="site-products__chevron"
-            size={17}
+            size={16}
             aria-hidden="true"
           />
+          <span className="site-accent-button__icon" aria-hidden="true">
+            <LayoutGrid size={19} />
+          </span>
         </span>
       </button>
       <div className="site-products__panel" id={panelId} hidden={!open}>

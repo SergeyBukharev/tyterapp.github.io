@@ -61,3 +61,13 @@ export async function fetchBlogCatalog({ fresh = false, signal } = {}) {
   if (!response.ok) throw new Error("Blog catalog unavailable");
   return response.json();
 }
+
+export function prefetchBlogPage(slug) {
+  if (navigator.connection?.saveData) return;
+  const path = slug ? `/blog/${slug}/` : "/blog/";
+  if (document.head.querySelector(`link[rel="prefetch"][href="${path}"]`)) return;
+  const hint = document.createElement("link");
+  hint.rel = "prefetch";
+  hint.href = path;
+  document.head.append(hint);
+}

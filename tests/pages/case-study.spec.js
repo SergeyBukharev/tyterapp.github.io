@@ -201,14 +201,14 @@ test("slow case route shows a skeleton before content", async ({ page }) => {
   try {
     await page.goto("/case", { waitUntil: "domcontentloaded" });
     await expect(
-      page.getByRole("status", { name: "Загрузка кейса" }),
+      page.getByRole("status", { name: "Загрузка материалов" }),
     ).toBeVisible();
-    await expect(page.locator(".case-loading .case-skeleton")).toHaveCount(5);
+    await expect(page.locator(".site-skeleton__card span")).toHaveCount(4);
   } finally {
     release();
   }
   await expect(page.locator(".case-study")).toBeVisible();
-  await expect(page.locator(".case-loading")).toHaveCount(0);
+  await expect(page.locator(".site-skeleton")).toHaveCount(0);
 });
 
 test("case illustrations prefetch near the viewport and replace their skeletons", async ({

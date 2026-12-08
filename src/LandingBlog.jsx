@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { t, useLanguage } from "./i18n.js";
-import { articleVersion, fetchBlogCatalog } from "./blog-content.js";
+import { articleVersion, fetchBlogCatalog, prefetchBlogPage } from "./blog-content.js";
+import SiteSkeleton from "./SiteSkeleton.jsx";
 import "./landing-blog.css";
 
 export default function LandingBlog() {
@@ -25,7 +26,7 @@ export default function LandingBlog() {
     <section className="landing-blog" aria-labelledby="landing-blog-title">
       <div className="landing-blog__header">
         <h2 id="landing-blog-title">{t("Блог Tyter")}</h2>
-        <a className="site-text-link" href="/blog/">
+        <a className="site-text-link" href="/blog/" onPointerEnter={() => prefetchBlogPage()} onFocus={() => prefetchBlogPage()}>
           {t("Все статьи")} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
@@ -38,6 +39,8 @@ export default function LandingBlog() {
                 <a
                   className="landing-blog__card"
                   href={"/blog/" + article.slug + "/"}
+                  onPointerEnter={() => prefetchBlogPage(article.slug)}
+                  onFocus={() => prefetchBlogPage(article.slug)}
                 >
                   <h3>{title}</h3>
                   {summary && <p>{summary}</p>}
@@ -53,7 +56,7 @@ export default function LandingBlog() {
             : "Не удалось загрузить статьи."}
         </p>
       ) : articles === null ? (
-        <p role="status">{language === "en" ? "Loading…" : "Загрузка…"}</p>
+        <SiteSkeleton variant="cards" />
       ) : null}
     </section>
   );
