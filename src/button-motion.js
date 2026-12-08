@@ -18,17 +18,24 @@ const smooth = (value) => {
   const t = clamp(value);
   return t * t * (3 - 2 * t);
 };
-const neutral = { tiltX: 0, tiltY: 0, lift: 0, glow: 0, x: 50, y: 50 };
+const neutral = {
+  tiltX: 0, tiltY: 0, lift: 0, glow: 0, x: 50, y: 50,
+  pullX: 0, pullY: 0, stretchX: 0, stretchY: 0,
+};
 
 function applyMotion(model) {
-  const { tiltX, tiltY, lift, glow, x, y } = model.current;
-  const style = model.button.style;
+  const { tiltX, tiltY, lift, glow, x, y, pullX, pullY, stretchX, stretchY } = model.current;
+  const style = model.surface.style;
   style.setProperty("--site-accent-tilt-x", `${tiltX.toFixed(3)}deg`);
   style.setProperty("--site-accent-tilt-y", `${tiltY.toFixed(3)}deg`);
   style.setProperty("--site-accent-lift", `${lift.toFixed(3)}px`);
   style.setProperty("--site-accent-glow", glow.toFixed(4));
   style.setProperty("--site-accent-shine-x", `${x.toFixed(2)}%`);
   style.setProperty("--site-accent-shine-y", `${y.toFixed(2)}%`);
+  style.setProperty("--site-accent-pull-x", `${pullX.toFixed(3)}px`);
+  style.setProperty("--site-accent-pull-y", `${pullY.toFixed(3)}px`);
+  style.setProperty("--site-accent-scale-x", (1 + stretchX / 100).toFixed(4));
+  style.setProperty("--site-accent-scale-y", (1 + stretchY / 100).toFixed(4));
 }
 
 function drawParticle(ctx, particle, bounds, elapsed, viewport, lightColors) {
@@ -94,6 +101,7 @@ export function attachButtonMotion(buttons) {
   const options = { signal: listeners.signal };
   const models = Array.from(buttons, (button) => ({
     button,
+    surface: button.querySelector(".site-accent-button__surface"),
     inside: false,
     visible: true,
     current: { ...neutral },
@@ -216,7 +224,7 @@ export function attachButtonMotion(buttons) {
     lastFrame = now;
     let moving = false;
     for (const model of models) {
-      const ease = 1 - Math.exp(-dt / (model.inside ? 0.16 : 0.28));
+      const ease = 1 - Math.exp(-dt / (model.inside ? 0.1 : 0.18));
       let changed = false;
       for (const key of Object.keys(neutral)) {
         const delta = model.target[key] - model.current[key];
@@ -232,7 +240,7 @@ export function attachButtonMotion(buttons) {
       const bounds = new Map(
         models
           .filter((model) => model.visible)
-          .map((model) => [model, model.button.getBoundingClientRect()]),
+          .map((model) => [model, model.surface.getBoundingClientRect()]),
       );
       for (const [model, rect] of bounds) {
         if (model.inside && now - model.lastSpawn > 65) {
@@ -252,7 +260,7 @@ export function attachButtonMotion(buttons) {
 
   function rest(model) {
     model.inside = false;
-    Object.assign(model.target, { tiltX: 0, tiltY: 0, lift: 0, glow: 0 });
+    Object.assign(model.target, neutral);
   }
 
   function move(model, event) {
@@ -261,6 +269,8 @@ export function attachButtonMotion(buttons) {
     if (!bounds.width || !bounds.height) return;
     const x = clamp((event.clientX - bounds.left) / bounds.width);
     const y = clamp((event.clientY - bounds.top) / bounds.height);
+    const directionX = x * 2 - 1;
+    const directionY = y * 2 - 1;
     model.pointerX = x;
     Object.assign(model.target, {
       tiltX: (0.5 - y) * 9,
@@ -269,6 +279,10 @@ export function attachButtonMotion(buttons) {
       glow: 1,
       x: x * 100,
       y: y * 100,
+      pullX: directionX * 7,
+      pullY: directionY * 6,
+      stretchX: Math.abs(directionX) * 6.5,
+      stretchY: Math.abs(directionY) * 9,
     });
     if (!canvas) {
       canvas = document.createElement("canvas");
