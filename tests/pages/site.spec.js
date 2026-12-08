@@ -62,6 +62,26 @@ test("Uniter opens on the Tyter origin and preserves calculator settings", async
   await titleInput.press("Enter");
   await page.reload();
   await expect(page.locator("#docTitle")).toHaveText("Тестовый расчёт");
+
+  await page.locator("#modelToggle").click();
+  await page.locator('[data-model-choice="nmt"]').click();
+  await expect(page.getByRole("heading", { name: "Воронка клиента" })).toBeVisible();
+  const funnelSegment = page.locator("#nmtFunnelSegment");
+  await funnelSegment.selectOption({ index: 1 });
+  for (const [stage, count] of [
+    ["funnelVisitors", "120"],
+    ["funnelLeads", "60"],
+    ["funnelActivations", "30"],
+    ["funnelNewCustomers", "12"],
+  ]) {
+    await page.locator(`#nmt-segments-0-${stage}`).fill(count);
+  }
+  const counts = page.locator("#nmtFunnelStages .nmt-funnel__count");
+  await expect(counts).toHaveText(["120", "60", "30", "12"]);
+  await expect(page.locator("#nmtFunnelSummary")).toContainText(/10\s*%/);
+  await page.reload();
+  await funnelSegment.selectOption({ index: 1 });
+  await expect(counts).toHaveText(["120", "60", "30", "12"]);
 });
 
 test("Products uses a neutral control and PRO emits particles beyond the button", async ({ page }) => {
@@ -87,10 +107,17 @@ test("Products uses a neutral control and PRO emits particles beyond the button"
   const icon = pro.locator(".site-accent-button__icon");
   const surface = pro.locator(".site-accent-button__surface");
   await expect(surface).toHaveCount(1);
+  await expect(surface).toHaveCSS("background-color", /^oklch\(/);
+  await expect(surface).toHaveCSS("background-image", /linear-gradient\([^;]*in oklch/);
   expect((await label.boundingBox()).x).toBeLessThan((await icon.boundingBox()).x);
   await pro.hover();
-  await expect(icon).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(icon).toHaveCSS("color", "rgb(67, 79, 255)");
+  await expect(icon).toHaveCSS("background-color", "oklch(1 0 0)");
+  const brandIndigo = await surface.evaluate((node) => {
+    const sample = document.createElement("span");
+    sample.style.color = getComputedStyle(node).getPropertyValue("--site-brand-indigo");
+    return sample.style.color;
+  });
+  await expect(icon).toHaveCSS("color", brandIndigo);
   await expect(surface).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
   await page.mouse.move(2, 2);
 
@@ -174,12 +201,25 @@ test("landing particles use a crisp palette in light theme and keep the dark glo
   const pro = page.getByRole("link", { name: "Купить PRO", exact: true }).first();
   await pro.hover();
   await expect.poll(() => page.evaluate(() => window.particlePaint.colors.size)).toBeGreaterThan(1);
-  const palette = await page.evaluate(() => ({
-    colors: [...window.particlePaint.colors],
-    halos: window.particlePaint.halos,
-  }));
+  const palette = await page.evaluate(() => {
+    const style = getComputedStyle(document.querySelector(".site-button-particles"));
+    const context = document.createElement("canvas").getContext("2d");
+    const tokens = ["indigo", "blue", "violet", "cyan", "lilac"].map((name) =>
+      style.getPropertyValue(`--site-particle-${name}`).trim(),
+    );
+    const expected = tokens.map((color) => {
+      context.fillStyle = color;
+      return context.fillStyle;
+    });
+    return {
+      halos: window.particlePaint.halos,
+      allOKLCH: tokens.every((color) => color.startsWith("oklch(")),
+      matches: [...window.particlePaint.colors].every((color) => expected.includes(color)),
+    };
+  });
   expect(palette.halos).toBe(0);
-  expect(palette.colors.every((color) => /^#[0-9a-f]{6}$/.test(color))).toBe(true);
+  expect(palette.allOKLCH).toBe(true);
+  expect(palette.matches).toBe(true);
 
   await page.getByRole("button", { name: "Включить тёмную тему" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -238,6 +278,10 @@ test("public pages share Tyter UI and preserve reading and navigation on mobile"
       level: 1,
     }),
   ).toBeVisible();
+  await expect(page.locator(".legal-document")).toHaveCSS("background-color", /^oklch\(/);
+  await page.getByRole("button", { name: "Включить тёмную тему" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator(".legal-document")).toHaveCSS("background-color", /^oklch\(/);
   const license = page.getByRole("link", { name: "Лицензия", exact: true });
   await license.click();
   await expect(
@@ -287,6 +331,7 @@ test("mobile public pages place auxiliary controls and legal links after content
     const main = page.locator("main.site-feed");
     const footer = page.locator("footer.site-footer");
     await expect(main.locator(content).first()).toBeVisible();
+    await expect(page.locator("body")).toHaveCSS("background-color", /^oklch\(/);
     await expect(main.getByRole("navigation", { name: "Правовые документы" })).toHaveCount(0);
     const legal = footer.getByRole("navigation", { name: "Правовые документы" });
     await expect(legal.getByRole("link", { name: "Лицензия", exact: true })).toHaveAttribute("href", "/license#license");
@@ -570,6 +615,7 @@ test("film history is discoverable and reads as one chronological article", asyn
     ["1986", /Иллюзия убийства/, /F\/X/],
     ["2014", /Киноакадемия выпускает ACES 1\.0/, /The Academy releases ACES 1\.0/],
     ["2023", /Нифариус/, /Nefarious/],
+    ["2024", /Тонстудия «Мосфильма» оцифровывает фонотеку/, /Mosfilm digitizes its sound archive/],
   ];
   for (const [year, title] of editorialEntries) {
     const entry = entries.filter({ has: page.getByRole("heading", { name: title }) });

@@ -174,12 +174,12 @@
   block-size: 32px;
   place-items: center;
   border-radius: 8px;
-  background: #111d;
-  color: white;
+  background: oklch(0.178 0 0 / 0.867);
+  color: var(--site-white);
 }
 
 .cinema-timeline__cover:is(:hover, :focus-visible) .cinema-timeline__zoom {
-  background: white;
+  background: var(--site-white);
   color: var(--site-brand-indigo);
 }
 
@@ -262,7 +262,7 @@ html.site-mode:has(.cinema-gallery[open]) {
 }
 
 .cinema-gallery::backdrop {
-  background: #000b;
+  background: oklch(0 0 0 / 0.733);
 }
 
 .cinema-gallery__panel {

@@ -344,7 +344,7 @@ html.site-mode body {
 .site-legal-switch a[aria-current="page"] {
   background: var(--site-bg);
   color: var(--site-ink);
-  box-shadow: 0 1px 4px #0000000d;
+  box-shadow: 0 1px 4px oklch(0 0 0 / 0.051);
 }
 @media (max-width: 480px) {
   .site-legal-switch a {
