@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 async function seedCanvas(page, objects) {
+  await page.route("**/beta/", route => route.fulfill({ contentType: "text/html", body: "<title>Seed workspace</title>" }), { times: 1 });
   await page.goto("/beta/");
-  await expect(page.locator(".project-switcher__trigger")).toBeEnabled();
   await page.evaluate(async (items) => {
     const db = await new Promise((resolve, reject) => {
       const request = indexedDB.open("tyter-editor-example", 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("workspace");
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
@@ -87,4 +88,54 @@ test("a pending text import shows a skeleton inside a card and releases it when 
   await page.evaluate(() => window.releaseNote());
   await expect(loading).toHaveCount(0);
   await expect(page.getByRole("textbox", { name: "Текст заметки" })).toHaveValue("Пометки к сцене");
+});
+
+test("a portrait image reserves the size of its final canvas card while importing", async ({ page }) => {
+  await page.addInitScript(() => {
+    const OriginalWorker = window.Worker;
+    window.Worker = class extends OriginalWorker {
+      constructor(url, options) {
+        super(url, options);
+        if (!String(url).includes("image-import-worker")) return;
+        let release = false;
+        this.addEventListener("message", event => {
+          if (!event.data.image || release) return;
+          event.stopImmediatePropagation();
+          window.releasePortrait = () => {
+            release = true;
+            this.dispatchEvent(new MessageEvent("message", { data: event.data }));
+          };
+        });
+      }
+    };
+  });
+  await page.goto("/beta/");
+  await expect(page.locator(".project-switcher__trigger")).toBeEnabled();
+  const png = await page.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 600;
+    canvas.height = 960;
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#3238c6";
+    context.fillRect(0, 0, 600, 960);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+  await page.getByLabel("Выберите файлы для проекта").setInputFiles({
+    name: "portrait.png", mimeType: "image/png", buffer: Buffer.from(png),
+  });
+  await page.waitForFunction(() => typeof window.releasePortrait === "function");
+  const placeholder = page.locator(".canvas-object--pending .canvas-object__placeholder");
+  await expect.poll(async () => {
+    const { width, height } = await placeholder.boundingBox();
+    return Math.abs(height - width * 960 / 600);
+  }, { timeout: 3500 }).toBeLessThan(2);
+
+  const pending = await placeholder.boundingBox();
+  await page.evaluate(() => window.releasePortrait());
+  const image = page.getByRole("img", { name: "portrait.png" });
+  await expect(image).toBeVisible();
+  const ready = await image.boundingBox();
+  expect(Math.abs(ready.height - pending.height)).toBeLessThan(2);
+  expect(Math.abs(ready.width - pending.width)).toBeLessThan(2);
 });
