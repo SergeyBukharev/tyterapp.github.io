@@ -484,6 +484,11 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1927",
+    image: "academy-1927",
+    alt: [
+      "Участники собрания в костюмах 1920-х сидят за столом с бумагами.",
+      "People in 1920s attire sit around a meeting table covered in papers.",
+    ],
     title: [
       "В Голливуде создают Киноакадемию США",
       "Hollywood founds the Academy of Motion Picture Arts and Sciences",
@@ -552,6 +557,11 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1929",
+    image: "first-oscars",
+    alt: [
+      "Золотая статуэтка стоит на столе перед гостями вечернего банкета.",
+      "A gold statuette stands on a table in front of guests at an evening banquet.",
+    ],
     title: ["Вручают первые «Оскары»", "The Academy presents the first Oscars"],
     body: [
       "16 мая Киноакадемия вручает первые награды на банкете в отеле Hollywood Roosevelt. Победителей объявили за три месяца до церемонии. Награду в категории Outstanding Picture получает немой фильм «Крылья». Статуэтку рыцаря на бобине придумал художник Седрик Гиббонс, а её объёмную форму создал скульптор Джордж Стэнли.",
@@ -700,6 +710,11 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1944",
+    image: "golden-globes",
+    alt: [
+      "Бумажный свиток перевязан синей лентой и лежит на столе.",
+      "A paper scroll tied with a blue ribbon lies on a table.",
+    ],
     title: ["Появляется «Золотой глобус»", "The Golden Globes begin"],
     body: [
       "Голливудская ассоциация иностранных корреспондентов впервые награждает фильмы и актёров на неформальной встрече в студии 20th Century Fox. Лучшим фильмом становится «Песнь Бернадетт». В 1944 году победителям вручают свитки. Статуэтку с золотым глобусом впервые вручают в 1946-м.",
@@ -711,6 +726,11 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1946",
+    image: "cannes-1946",
+    alt: [
+      "Вечерние гости собираются у освещённого входа в кинотеатр среди пальм.",
+      "Evening guests gather outside a lit cinema entrance framed by palm trees.",
+    ],
     title: ["Открывается первый Каннский кинофестиваль", "The first Cannes Film Festival opens"],
     body: [
       "Франция планирует провести фестиваль в Каннах в сентябре 1939 года, но начало Второй мировой войны срывает программу. Первый фестиваль открывается 20 сентября 1946-го. «Золотая пальмовая ветвь» появляется в 1955 году. Первым её получает фильм «Марти» Делберта Манна.",
@@ -766,6 +786,11 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1957",
+    image: "twelve-angry-men",
+    alt: [
+      "На чёрно-белой иллюстрации один из присяжных стоит у стола в тесной комнате.",
+      "In a black-and-white illustration, a juror stands beside a table in a cramped room.",
+    ],
     title: [
       "«12 разгневанных мужчин» запирает зрителя в комнате присяжных",
       "12 Angry Men confines the audience to the jury room",
@@ -845,6 +870,11 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1964",
+    image: "bill-peet-storyboards",
+    alt: [
+      "Рука с карандашом над листами раскадровки с зарисовками джунглей.",
+      "A hand holds a pencil over storyboard sheets with jungle sketches.",
+    ],
     title: [
       "Билл Пит и Уолт Дисней расходятся во взглядах на «Книгу джунглей»",
       "Bill Peet and Walt Disney clash over The Jungle Book",
@@ -1066,6 +1096,11 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1981",
+    image: "first-razzies",
+    alt: [
+      "Маленькая золотая малина стоит на крышке коробки для киноплёнки.",
+      "A small gold raspberry sits on the lid of a film can.",
+    ],
     title: ["Вручают первую «Золотую малину»", "The first Golden Raspberry Awards are handed out"],
     body: [
       "В ночь вручения «Оскара» Джон Уилсон собирает друзей у себя дома. Вместе с Мо Мёрфи он устраивает шуточную церемонию, на которой награждают худшие фильмы года. Первую «Золотую малину» за худший фильм получает мюзикл «Музыку не остановить».",
@@ -1100,6 +1135,11 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "1986",
+    image: "fx-1986",
+    alt: [
+      "На верстаке лежит слепок лица, рядом стоят кисти и баночки с гримом.",
+      "A face cast rests on a workbench beside brushes and jars of makeup.",
+    ],
     title: [
       "«Иллюзия убийства» делает мастера спецэффектов главным героем",
       "F/X puts a special effects artist at the center of a thriller",
@@ -1288,6 +1328,11 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2014",
+    image: "aces-1-0",
+    alt: [
+      "На мониторах цветокоррекции виден один кадр в нескольких вариантах цвета.",
+      "Color grading monitors display several color treatments of the same shot.",
+    ],
     title: ["Киноакадемия выпускает ACES 1.0", "The Academy releases ACES 1.0"],
     body: [
       "В декабре Киноакадемия США выпускает ACES 1.0 для киноиндустрии. Система переводит материал с разных камер в общее цветовое пространство, чтобы передавать кадры между монтажом, визуальными эффектами и цветокоррекцией. Для обмена и архива используют ACES2065-1 с основными цветами AP0. Для компьютерной графики и композитинга есть ACEScg с AP1. На выходе цвет преобразуют под конкретный экран или проектор.",
@@ -1369,6 +1414,11 @@ export const CINEMA_TIMELINE = [
   },
   {
     year: "2023",
+    image: "nefarious-2023",
+    alt: [
+      "Закрытая книга лежит на металлическом столе между пустыми стульями.",
+      "A closed book lies on a metal table between two empty chairs.",
+    ],
     title: [
       "«Нифариус» выходит в прокат и продвигает книгу",
       "Nefarious opens in theaters and promotes the novel",

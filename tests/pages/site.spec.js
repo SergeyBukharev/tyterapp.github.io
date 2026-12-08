@@ -7,11 +7,21 @@ test("landing products disclosure and PRO remain usable on narrow screens and ke
   await page.goto("/");
   const products = page.getByRole("button", { name: "Продукты", exact: true });
   const uniter = page.getByRole("link", { name: "Uniter", exact: true });
+  const menu = page.locator(".site-products__panel");
+  const expectMenuAbove = async () => {
+    await expect.poll(() => menu.evaluate((panel) => {
+      const { left, top, right, bottom } = panel.getBoundingClientRect();
+      const trigger = panel.previousElementSibling.getBoundingClientRect();
+      return left >= 0 && right <= innerWidth && top >= 0 && bottom < trigger.top
+        && panel.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2));
+    })).toBe(true);
+  };
   await expect(products).toHaveAttribute("aria-expanded", "false");
   await expect(uniter).toBeHidden();
   await products.focus();
   await page.keyboard.press("Enter");
   await expect(products).toHaveAttribute("aria-expanded", "true");
+  await expectMenuAbove();
   await page.keyboard.press("Tab");
   await expect(uniter).toBeFocused();
   await expect(uniter).toHaveAttribute("href", "/uniter/");
@@ -19,9 +29,16 @@ test("landing products disclosure and PRO remain usable on narrow screens and ke
   await expect(uniter).toBeHidden();
   await expect(products).toBeFocused();
 
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 901, height: 145 });
+  await products.press("Enter");
+  await expectMenuAbove();
+  await page.keyboard.press("Escape");
+
+  await page.setViewportSize({ width: 320, height: 580 });
   await products.click();
   await expect(uniter).toBeVisible();
+  await expectMenuAbove();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await expect(products.locator("canvas")).toHaveCount(0);
   const pro = page.getByRole("link", { name: "Купить PRO", exact: true }).first();
   await expect(pro).toHaveAttribute("href", "/pro");
@@ -47,7 +64,7 @@ test("Uniter opens on the Tyter origin and preserves calculator settings", async
   await expect(page.locator("#docTitle")).toHaveText("Тестовый расчёт");
 });
 
-test("Products and PRO use Master sizing and emit particles beyond the button", async ({ page }) => {
+test("Products uses a neutral control and PRO emits particles beyond the button", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
@@ -60,23 +77,18 @@ test("Products and PRO use Master sizing and emit particles beyond the button", 
   const products = page.getByRole("button", { name: "Продукты", exact: true });
   const pro = page.getByRole("link", { name: "Купить PRO", exact: true }).first();
   const free = page.getByRole("link", { name: "Попробовать бесплатно", exact: true }).first();
-  for (const button of [products, pro, free]) {
+  expect((await products.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(products).toHaveCSS("background-image", "none");
+  for (const button of [pro, free]) {
     expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(60);
   }
 
-  for (const button of [products, pro]) {
-    const label = button.locator(".site-accent-button__label");
-    const icon = button.locator(".site-accent-button__icon");
-    expect((await label.boundingBox()).x).toBeLessThan(
-      (await icon.boundingBox()).x,
-    );
-    await button.hover();
-    await expect(icon).toHaveCSS("background-color", "rgb(255, 255, 255)");
-    await expect(icon).toHaveCSS("color", "rgb(67, 79, 255)");
-    await page.mouse.move(2, 2);
-  }
-
+  const label = pro.locator(".site-accent-button__label");
+  const icon = pro.locator(".site-accent-button__icon");
+  expect((await label.boundingBox()).x).toBeLessThan((await icon.boundingBox()).x);
   await pro.hover();
+  await expect(icon).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(icon).toHaveCSS("color", "rgb(67, 79, 255)");
   await expect(pro).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
   await page.mouse.move(2, 2);
 
@@ -93,33 +105,69 @@ test("Products and PRO use Master sizing and emit particles beyond the button", 
   await page.setViewportSize({ width: 1440, height: 1000 });
 
   const sky = page.locator(".site-button-particles");
+  await expect(sky).toBeHidden({ timeout: 5000 });
+  await products.hover();
   await expect(sky).toBeHidden();
-  for (const button of [products, pro]) {
-    await button.hover({ position: { x: 28, y: 17 } });
-    const box = await button.boundingBox();
-    await expect(sky).toBeVisible();
-    await expect(button.locator(".site-accent-button__ripple").first()).toBeAttached();
-    await expect.poll(() => button.evaluate((node) => (
-      Number.parseFloat(node.style.getPropertyValue("--site-accent-lift"))
-    ))).toBeLessThan(-1);
-    await expect.poll(() => sky.evaluate((canvas, { x, y, width }) => {
-      const dpr = canvas.width / innerWidth;
-      const pixels = canvas.getContext("2d").getImageData(
-        Math.max(0, (x - 40) * dpr),
-        Math.max(0, (y - 70) * dpr),
-        (width + 80) * dpr,
-        67 * dpr,
-      ).data;
-      return pixels.some((value, index) => index % 4 === 3 && value > 20);
-    }, box)).toBe(true);
-    await page.mouse.move(2, 2);
-    await expect(sky).toBeHidden({ timeout: 5000 });
-  }
+  await expect(products.locator(".site-accent-button__effect")).toHaveCount(0);
+  await pro.hover({ position: { x: 28, y: 17 } });
+  const box = await pro.boundingBox();
+  await expect(sky).toBeVisible();
+  await expect(pro.locator(".site-accent-button__ripple").first()).toBeAttached();
+  await expect.poll(() => pro.evaluate((node) => (
+    Number.parseFloat(node.style.getPropertyValue("--site-accent-lift"))
+  ))).toBeLessThan(-1);
+  await expect.poll(() => sky.evaluate((canvas, { x, y, width }) => {
+    const dpr = canvas.width / innerWidth;
+    const pixels = canvas.getContext("2d").getImageData(
+      Math.max(0, (x - 40) * dpr),
+      Math.max(0, (y - 70) * dpr),
+      (width + 80) * dpr,
+      67 * dpr,
+    ).data;
+    return pixels.some((value, index) => index % 4 === 3 && value > 20);
+  }, box)).toBe(true);
+  await page.mouse.move(2, 2);
+  await expect(sky).toBeHidden({ timeout: 5000 });
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await pro.hover();
   await expect(sky).toBeHidden();
   await expect(pro).toHaveCSS("transform", "none");
+});
+
+test("landing particles use a crisp palette in light theme and keep the dark glow", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    window.particlePaint = { halos: 0, colors: new Set() };
+    const radial = CanvasRenderingContext2D.prototype.createRadialGradient;
+    const fill = CanvasRenderingContext2D.prototype.fill;
+    CanvasRenderingContext2D.prototype.createRadialGradient = function (...args) {
+      if (this.canvas.classList.contains("site-button-particles")) window.particlePaint.halos++;
+      return radial.apply(this, args);
+    };
+    CanvasRenderingContext2D.prototype.fill = function (...args) {
+      if (this.canvas.classList.contains("site-button-particles") && this.globalCompositeOperation === "source-over") {
+        window.particlePaint.colors.add(this.fillStyle);
+      }
+      return fill.apply(this, args);
+    };
+  });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const pro = page.getByRole("link", { name: "Купить PRO", exact: true }).first();
+  await pro.hover();
+  await expect.poll(() => page.evaluate(() => window.particlePaint.colors.size)).toBeGreaterThan(1);
+  const palette = await page.evaluate(() => ({
+    colors: [...window.particlePaint.colors],
+    halos: window.particlePaint.halos,
+  }));
+  expect(palette.halos).toBe(0);
+  expect(palette.colors.every((color) => /^#[0-9a-f]{6}$/.test(color))).toBe(true);
+
+  await page.getByRole("button", { name: "Включить тёмную тему" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await pro.hover();
+  await expect.poll(() => page.evaluate(() => window.particlePaint.halos)).toBeGreaterThan(0);
 });
 
 test("public pages share Tyter UI and preserve reading and navigation on mobile", async ({
@@ -509,10 +557,10 @@ test("film history is discoverable and reads as one chronological article", asyn
   for (const [year, title] of editorialEntries) {
     const entry = entries.filter({ has: page.getByRole("heading", { name: title }) });
     await expect(entry.locator(".cinema-timeline__date")).toHaveText(year);
-    await expect(entry.locator(".cinema-timeline__thumbnail")).toHaveCount(0);
+    await expect(entry.locator("img.cinema-timeline__thumbnail")).toHaveCount(1);
   }
   const thumbnails = entries.locator(".cinema-timeline__thumbnail");
-  await expect(thumbnails).toHaveCount(years.length - editorialEntries.length);
+  await expect(thumbnails).toHaveCount(years.length);
   const stills = entries.locator("img.cinema-timeline__thumbnail");
   const descriptions = await stills.evaluateAll((images) => images.map((image) => image.alt));
   expect(descriptions.every((alt) => /[А-Яа-я]/.test(alt))).toBe(true);

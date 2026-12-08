@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronUp, LayoutGrid } from "lucide-react";
 import { attachButtonFluid } from "./button-fluid.js";
 
@@ -41,7 +41,44 @@ export default function LandingProducts({ language }) {
   const [open, setOpen] = useState(false);
   const disclosure = useRef(null);
   const trigger = useRef(null);
+  const panel = useRef(null);
   const panelId = useId();
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const button = trigger.current;
+    const menu = panel.current;
+    const gap = 8;
+
+    function positionMenu() {
+      const anchor = button.getBoundingClientRect();
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = document.documentElement.clientHeight;
+      const availableHeight = anchor.top - gap * 2;
+      const left = Math.min(anchor.left, viewportWidth - menu.offsetWidth - gap);
+      menu.style.left = `${Math.max(gap, left)}px`;
+      menu.style.bottom = `${viewportHeight - anchor.top + gap}px`;
+      menu.style.maxHeight = `${Math.max(0, availableHeight)}px`;
+      menu.style.visibility = availableHeight > 0 ? "" : "hidden";
+    }
+
+    const anchor = button.getBoundingClientRect();
+    if (
+      anchor.top < menu.offsetHeight + gap * 2 ||
+      anchor.bottom > document.documentElement.clientHeight
+    ) {
+      button.scrollIntoView({ block: "end", inline: "nearest", behavior: "instant" });
+    }
+
+    positionMenu();
+    window.addEventListener("resize", positionMenu);
+    window.addEventListener("scroll", positionMenu, true);
+    return () => {
+      window.removeEventListener("resize", positionMenu);
+      window.removeEventListener("scroll", positionMenu, true);
+      menu.removeAttribute("style");
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -69,27 +106,19 @@ export default function LandingProducts({ language }) {
       <button
         ref={trigger}
         type="button"
-        className="site-accent-button site-products__trigger"
+        className="site-products__trigger"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((shown) => !shown)}
       >
-        <ButtonFluid />
-        <span className="site-accent-button__content">
-          <span className="site-accent-button__label">
-            {language === "en" ? "Products" : "Продукты"}
-          </span>
-          <ChevronUp
-            className="site-products__chevron"
-            size={16}
-            aria-hidden="true"
-          />
-          <span className="site-accent-button__icon" aria-hidden="true">
-            <LayoutGrid size={19} />
-          </span>
+        <span>{language === "en" ? "Products" : "Продукты"}</span>
+        <span className="site-products__icons" aria-hidden="true">
+          <ChevronUp className="site-products__chevron" size={16} />
+          <LayoutGrid size={18} />
         </span>
       </button>
       <div
+        ref={panel}
         className="site-products__panel site-dropdown__panel"
         id={panelId}
         hidden={!open}
