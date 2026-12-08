@@ -229,6 +229,10 @@
   border-color: oklch(75% 0.18 280 / 0.9);
 }
 
+.site-landing .site-accent-button--pro {
+  border-color: transparent;
+}
+
 .site-accent-button__content {
   position: relative;
   display: flex;
@@ -381,33 +385,45 @@
   transform: rotate(180deg);
 }
 
+.site-dropdown__panel,
+:root.site-mode .app-select-menu.site-dropdown__panel--listbox {
+  padding: 5px;
+  border: 1px solid var(--site-border);
+  border-radius: 17px;
+  background: var(--site-card);
+  color: var(--site-ink);
+  box-shadow: 0 8px 28px #0003;
+  font-family: "Tyter Manrope", system-ui, sans-serif;
+}
+
 .site-products__panel {
   position: absolute;
   inset-inline-start: 0;
   bottom: calc(100% + 8px);
-  padding: 4px;
-  border: 1px solid var(--site-border);
-  border-radius: 16px;
-  background: var(--site-card);
-  box-shadow: 0 6px 18px #0003;
 }
 
 .site-products__panel[hidden] {
   display: none;
 }
 
-.site-products__link {
+.site-dropdown__option,
+:root.site-mode .site-dropdown__panel--listbox .app-select-option {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
+  min-height: 44px;
   gap: 8px;
   padding: 8px 12px;
-  border-radius: var(--site-control-radius);
+  border-radius: 12px;
+  color: var(--site-ink);
 }
 
-.site-products__link:is(:hover, :focus-visible) {
-  background: var(--site-soft);
+.site-dropdown__option:is(:hover, :focus-visible),
+:root.site-mode
+  .site-dropdown__panel--listbox
+  .app-select-option:is(:hover, :focus-visible, [aria-selected="true"]) {
+  background: var(--site-accent-soft);
+  color: var(--site-accent);
 }
 
 .site-products__link strong,

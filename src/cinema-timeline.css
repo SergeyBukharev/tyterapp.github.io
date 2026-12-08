@@ -1,3 +1,10 @@
+.cinema-toolbar__sentinel {
+  display: block;
+  block-size: 1px;
+  margin-block-end: -1px;
+  pointer-events: none;
+}
+
 .cinema-toolbar {
   position: sticky;
   top: 0;
@@ -18,7 +25,7 @@
   font-weight: 650;
 }
 
-.cinema-toolbar :is(select, button),
+.cinema-toolbar button,
 .cinema-gallery button {
   min-block-size: 44px;
   padding-inline: 12px;
@@ -31,13 +38,25 @@
   cursor: pointer;
 }
 
-.cinema-toolbar select {
+.cinema-toolbar__selector {
   min-inline-size: 0;
+  justify-content: space-between;
 }
 
+.cinema-toolbar__selector:is(:hover, [aria-expanded="true"]),
 .cinema-toolbar button[aria-pressed="true"] {
   background: var(--site-accent-soft);
   color: var(--site-accent);
+}
+
+@supports (
+  (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))
+) {
+  .cinema-toolbar[data-stuck] {
+    background: color-mix(in srgb, var(--site-card) 82%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
 }
 
 .cinema-timeline {
@@ -221,7 +240,7 @@
     gap: 6px;
   }
 
-  .cinema-toolbar :is(select, button) {
+  .cinema-toolbar button {
     font-size: 12px;
     padding-inline: 8px;
   }
@@ -234,6 +253,7 @@ html.site-mode:has(.cinema-gallery[open]) {
 .cinema-gallery {
   inline-size: min(760px, calc(100% - 24px));
   max-block-size: calc(100dvh - 24px);
+  overscroll-behavior: contain;
   padding: 0;
   border: 1px solid var(--site-border);
   border-radius: var(--site-panel-radius);
@@ -251,12 +271,25 @@ html.site-mode:has(.cinema-gallery[open]) {
   padding: clamp(12px, 2.5vw, 26px);
 }
 
-.cinema-gallery__header,
-.cinema-gallery__navigation {
+.cinema-gallery__header {
   display: flex;
   justify-content: space-between;
   align-items: start;
   gap: 8px;
+}
+
+.cinema-gallery__navigation {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.cinema-gallery__year {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .cinema-gallery__header :is(p, h2) {
@@ -272,6 +305,10 @@ html.site-mode:has(.cinema-gallery[open]) {
 .cinema-gallery__header h2 {
   font-size: clamp(18px, 3vw, 24px);
   line-height: 1.25;
+}
+
+.cinema-gallery__header h2:focus {
+  outline: none;
 }
 
 .cinema-gallery button {

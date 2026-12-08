@@ -4,6 +4,7 @@ Vite copies public/ds into the Pages artifact. The catalogue and the V2 editor a
 
 | Path | Capability |
 | --- | --- |
+| /ds/viewer/ | Redirects to the read-only preview. |
 | /ds/multiplayer/view/ | Read-only screenplay and storyboard. Load a local TYT file or view the bundled example. Imported files are kept in the tab. |
 | /ds/multiplayer/free/ | Scenario editing and canvas. Projects use the multiplayer-free IndexedDB key. |
 | /ds/multiplayer/pro/ | Scenario, canvas and storyboard editing. Projects use the multiplayer-pro IndexedDB key. |

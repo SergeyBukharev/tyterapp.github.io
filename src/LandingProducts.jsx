@@ -89,9 +89,13 @@ export default function LandingProducts({ language }) {
           </span>
         </span>
       </button>
-      <div className="site-products__panel" id={panelId} hidden={!open}>
+      <div
+        className="site-products__panel site-dropdown__panel"
+        id={panelId}
+        hidden={!open}
+      >
         <a
-          className="site-products__link"
+          className="site-products__link site-dropdown__option"
           href="/uniter/"
           aria-labelledby={`${panelId}-uniter`}
           aria-describedby={`${panelId}-description`}

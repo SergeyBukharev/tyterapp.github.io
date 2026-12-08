@@ -76,6 +76,10 @@ test("Products and PRO use Master sizing and emit particles beyond the button", 
     await page.mouse.move(2, 2);
   }
 
+  await pro.hover();
+  await expect(pro).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+  await page.mouse.move(2, 2);
+
   await page.setViewportSize({ width: 1920, height: 1000 });
   const controls = page.locator(".site-footer .site-controls");
   const credits = page.locator(".site-footer .site-credits");
@@ -178,6 +182,31 @@ test("public pages share Tyter UI and preserve reading and navigation on mobile"
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     390,
   );
+});
+
+test("the sticky landing column leaves room for the free button to scale", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  for (const route of ["/", "/b/"]) {
+    await page.goto(route);
+    const button = page.locator(".site-fixed .site-button--accent-4");
+    await button.hover();
+    await expect(button).toHaveCSS("scale", "1.025");
+    expect(await button.evaluate((element) => {
+      const { left, top, height } = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(left + 0.75, top + height / 2));
+    })).toBe(true);
+  }
+});
+
+test("brand design resources fit a 320px viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/design/");
+  const resources = page.locator(".design-resources");
+  await expect(resources).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  expect(await resources.evaluate((element) => element.getBoundingClientRect().right))
+    .toBeLessThanOrEqual(320);
 });
 
 test("mobile public pages place auxiliary controls and legal links after content", async ({ page }) => {
@@ -440,6 +469,12 @@ test("film history is discoverable and reads as one chronological article", asyn
   const thumbnails = entries.locator(".cinema-timeline__thumbnail");
   await expect(thumbnails).toHaveCount(years.length - editorialEntries.length);
   const stills = entries.locator("img.cinema-timeline__thumbnail");
+  const descriptions = await stills.evaluateAll((images) => images.map((image) => image.alt));
+  expect(descriptions.every((alt) => /[А-Яа-я]/.test(alt))).toBe(true);
+  expect(new Set(descriptions).size).toBe(descriptions.length);
+  await expect(entries.first().locator(".cinema-timeline__cover")).toHaveAccessibleDescription(
+    "Свет факела освещает рисунок животных на стене пещеры.",
+  );
   const urls = await stills.evaluateAll((images) =>
     images.flatMap((image) =>
       image.srcset.split(",").map((source) => source.trim().split(" ")[0]),
@@ -486,6 +521,10 @@ test("film history is discoverable and reads as one chronological article", asyn
   await expect(
     page.getByRole("heading", { name: "A History of Cinema", level: 1 }),
   ).toBeVisible();
+  const translatedDescriptions = await stills.evaluateAll((images) => images.map((image) => image.alt));
+  expect(translatedDescriptions).toHaveLength(descriptions.length);
+  expect(new Set(translatedDescriptions).size).toBe(translatedDescriptions.length);
+  expect(translatedDescriptions.every((alt, index) => alt.trim() && alt !== descriptions[index])).toBe(true);
   await expect(entries.last().getByRole("heading")).toContainText("Academy");
   await expect(entries.nth(1)).toContainText("Theater at Epidaurus");
   await expect(entries.nth(2)).toContainText("York Mystery Plays");
@@ -524,12 +563,27 @@ test("archive covers prefer GIF, fall back to looping video and open a keyboard 
     await moon.click();
     const gallery = page.getByRole("dialog");
     await expect(gallery).toBeVisible();
+    const year = gallery.locator(".cinema-gallery__year");
+    await expect(year).toHaveText("1902");
+    await expect(gallery.locator("video")).toHaveAccessibleName(/капсула попадает ей в глаз/);
     await expect(gallery.locator("video")).toHaveJSProperty("controls", true);
     await gallery.getByRole("button", { name: /С начала|Воспроизвести/ }).click();
     await page.keyboard.press("ArrowLeft");
     await expect(gallery.getByRole("heading")).not.toContainText("Мельеса");
+    await expect(gallery.getByRole("heading")).toBeFocused();
+    await expect(gallery.getByRole("heading")).toHaveCSS("outline-style", "none");
+    await expect(year).toHaveText("1901–1902");
     await page.keyboard.press("ArrowRight");
     await expect(gallery.getByRole("heading")).toContainText("Мельеса");
+
+    await gallery.hover();
+    await page.mouse.wheel(0, 120);
+    await expect(year).toHaveText("1906");
+    await page.mouse.wheel(0, -120);
+    await expect(year).toHaveText("1902");
+
+    await page.keyboard.press("Tab");
+    await expect(gallery.getByRole("button", { name: "Закрыть галерею" })).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(gallery).toHaveCount(0);
     await expect(moon).toBeFocused();
@@ -540,6 +594,16 @@ test("archive covers prefer GIF, fall back to looping video and open a keyboard 
 });
 
 test("cinema periods fit on desktop and the cached article reopens offline", async ({ page, context }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    const scroll = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (options) {
+      if (this.classList.contains("cinema-timeline__entry")) {
+        document.documentElement.dataset.periodScroll = options?.behavior;
+      }
+      return scroll.call(this, options);
+    };
+  });
   await page.goto("/blog/istoriya-kino/");
   await page.getByRole("button", { name: "ENG" }).click();
   const date = page.getByText("Paleolithic", { exact: true });
@@ -555,8 +619,22 @@ test("cinema periods fit on desktop and the cached article reopens offline", asy
     })).toBeGreaterThan(0);
   }
 
-  await page.getByRole("combobox", { name: "Period" }).selectOption({ label: "1980s" });
+  const period = page.getByRole("combobox", { name: "Period" });
+  await period.press("ArrowDown");
+  const list = page.getByRole("listbox", { name: "Period" });
+  await expect(list).toHaveClass(/site-dropdown__panel/);
+  await page.keyboard.press("Escape");
+  await expect(period).toBeFocused();
+  await period.click();
+  await list.getByRole("option", { name: "1980s", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-period-scroll", "smooth");
   await expect(page.getByRole("heading", { name: /F\/X puts/ })).toBeInViewport();
+  await expect(page.locator(".cinema-toolbar")).toHaveCSS("backdrop-filter", "blur(12px)");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await period.click();
+  await list.getByRole("option", { name: "1950s", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-period-scroll", "instant");
   await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL), { timeout: 15000 }).toContain("cinema-sw.js");
   await context.setOffline(true);
   try {
