@@ -1,10 +1,17 @@
 // Tilt, specular light and particles from Uniter's experiment card.
-const particleColors = [
+const darkParticleColors = [
   "oklch(80% .15 225)",
   "oklch(78% .18 280)",
   "oklch(83% .15 310)",
   "oklch(88% .11 190)",
   "oklch(92% .07 275)",
+];
+const lightParticleTokens = [
+  "--site-particle-indigo",
+  "--site-particle-blue",
+  "--site-particle-violet",
+  "--site-particle-cyan",
+  "--site-particle-lilac",
 ];
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const smooth = (value) => {
@@ -24,7 +31,7 @@ function applyMotion(model) {
   style.setProperty("--site-accent-shine-y", `${y.toFixed(2)}%`);
 }
 
-function drawParticle(ctx, particle, bounds, elapsed, viewport) {
+function drawParticle(ctx, particle, bounds, elapsed, viewport, lightColors) {
   const age = clamp(elapsed / particle.life);
   const seconds = elapsed / 1000;
   const x =
@@ -46,25 +53,30 @@ function drawParticle(ctx, particle, bounds, elapsed, viewport) {
     (0.76 + 0.2 * Math.sin(seconds * 4 + particle.phase));
   if (alpha < 0.005) return;
 
-  const radius = particle.radius * (1 - 0.36 * age);
-  const halo = radius * 5.5;
-  const gradient = ctx.createRadialGradient(x, y, 0, x, y, halo);
-  gradient.addColorStop(0, particle.color);
-  gradient.addColorStop(0.22, particle.color);
-  gradient.addColorStop(1, "transparent");
-  ctx.globalAlpha = alpha * 0.35;
-  ctx.fillStyle = gradient;
-  ctx.fillRect(x - halo, y - halo, halo * 2, halo * 2);
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = particle.color;
-  ctx.beginPath();
-  ctx.arc(x, y, radius, 0, Math.PI * 2);
-  ctx.fill();
+  const color = (lightColors || darkParticleColors)[particle.tint];
+  const radius = particle.radius * (1 - 0.36 * age) * (lightColors ? 0.76 : 1);
+  if (!lightColors) {
+    const halo = radius * 5.5;
+    const gradient = ctx.createRadialGradient(x, y, 0, x, y, halo);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(0.22, color);
+    gradient.addColorStop(1, "transparent");
+    ctx.globalAlpha = alpha * 0.35;
+    ctx.fillStyle = gradient;
+    ctx.fillRect(x - halo, y - halo, halo * 2, halo * 2);
+  }
+  if (!particle.star || !lightColors) {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
   if (!particle.star) return;
 
   ctx.globalAlpha = alpha * 0.85;
-  ctx.fillStyle = "oklch(97% .035 260)";
-  const tip = radius * 3.6;
+  ctx.fillStyle = lightColors ? color : "oklch(97% .035 260)";
+  const tip = radius * (lightColors ? 3.1 : 3.6);
   const curve = radius * 0.48;
   ctx.beginPath();
   ctx.moveTo(x, y - tip);
@@ -97,6 +109,7 @@ export function attachButtonMotion(buttons) {
   let lastFrame = 0;
   let viewport;
   let particles = [];
+  let lightParticleColors;
 
   const allowed = () =>
     finePointer.matches && !reduced.matches && !document.hidden;
@@ -129,8 +142,7 @@ export function attachButtonMotion(buttons) {
         radius: 0.65 + Math.random() * 1.4,
         life: 1500 + Math.random() * 1200,
         born: now,
-        color:
-          particleColors[Math.floor(Math.random() * particleColors.length)],
+        tint: Math.floor(Math.random() * darkParticleColors.length),
         phase: Math.random() * Math.PI * 2,
         star: Math.random() < 0.23,
       });
@@ -139,6 +151,11 @@ export function attachButtonMotion(buttons) {
 
   function paint(now, bounds) {
     if (!ctx) return;
+    const isLight = document.documentElement.dataset.theme === "light";
+    if (isLight && !lightParticleColors) {
+      const style = getComputedStyle(canvas);
+      lightParticleColors = lightParticleTokens.map((token) => style.getPropertyValue(token).trim());
+    }
     ctx.clearRect(0, 0, viewport.width, viewport.height);
     particles = particles.filter(
       ({ born, life, model }) => now - born < life && model.visible,
@@ -150,6 +167,7 @@ export function attachButtonMotion(buttons) {
         bounds.get(particle.model),
         now - particle.born,
         viewport,
+        isLight ? lightParticleColors : null,
       );
     }
     // The particles rise behind the controls, even though the canvas sits above the page.

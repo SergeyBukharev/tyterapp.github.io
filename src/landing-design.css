@@ -309,6 +309,11 @@
 }
 
 .site-button-particles {
+  --site-particle-indigo: var(--site-brand-indigo, #434fff);
+  --site-particle-blue: #285bd6;
+  --site-particle-violet: #7651d6;
+  --site-particle-cyan: #087ca5;
+  --site-particle-lilac: #a468d3;
   position: fixed;
   inset: 0;
   width: 100%;
@@ -367,18 +372,37 @@
 .site-products {
   position: relative;
   z-index: 2;
-  flex: 0 1 232px;
   min-width: 0;
+  max-width: 100%;
 }
 
-.site-products__trigger,
-.site-products__panel {
-  width: 100%;
+.site-products__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-control-radius);
+  background: var(--site-card);
+  color: var(--site-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.site-products__chevron {
-  flex-shrink: 0;
-  margin-inline-start: auto;
+.site-products__trigger:is(:hover, [aria-expanded="true"]) {
+  background: var(--site-soft);
+}
+
+.site-products__icons {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--site-muted);
 }
 
 .site-products__trigger[aria-expanded="true"] .site-products__chevron {
@@ -397,9 +421,11 @@
 }
 
 .site-products__panel {
-  position: absolute;
-  inset-inline-start: 0;
-  bottom: calc(100% + 8px);
+  position: fixed;
+  box-sizing: border-box;
+  width: min(256px, calc(100% - 16px));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 
 .site-products__panel[hidden] {
@@ -429,6 +455,20 @@
 .site-products__link strong,
 .site-products__link small {
   display: block;
+  overflow-wrap: anywhere;
+}
+
+.site-products__link > svg {
+  flex: none;
+}
+
+.site-products__link:is(:hover, :focus-visible) {
+  background: var(--site-soft);
+  color: var(--site-ink);
+}
+
+.site-shell .site-products__link:focus-visible {
+  outline-offset: -2px;
 }
 
 .site-products__link strong {
@@ -508,19 +548,6 @@
 
   .site-design .blog-categories button:focus-visible {
     outline-offset: -2px;
-  }
-
-  .site-products__panel {
-    position: static;
-    margin-top: 8px;
-  }
-
-  .site-products__chevron {
-    transform: rotate(180deg);
-  }
-
-  .site-products__trigger[aria-expanded="true"] .site-products__chevron {
-    transform: none;
   }
 }
 
