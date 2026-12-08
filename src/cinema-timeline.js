@@ -517,6 +517,35 @@ export const CINEMA_TIMELINE = [
     ],
   },
   {
+    year: "1957",
+    image: "the-cranes-are-flying",
+    title: [
+      "«Летят журавли» — война глазами Вероники",
+      "The Cranes Are Flying shows the war through Veronika’s eyes",
+    ],
+    body: [
+      "Михаил Калатозов строит фильм вокруг Вероники в исполнении Татьяны Самойловой. Пока она пытается догнать уходящего на фронт Бориса, оператор Сергей Урусевский ведёт ручную камеру сквозь толпу, а затем поднимается вместе с ней на кране. Смена высоты внутри одного кадра передаёт спешку Вероники. В 1958 году фильм получает «Золотую пальмовую ветвь» в Каннах.",
+      "Mikhail Kalatozov builds the film around Veronika, played by Tatyana Samoylova. As she tries to say goodbye to Boris before he leaves for the front, cinematographer Sergei Urusevsky follows her through a crowd with a handheld camera, then takes it up on a crane. The change in height within one shot conveys her urgency. The film wins the Palme d’Or at Cannes in 1958.",
+    ],
+    sources: [
+      [
+        "«Мосфильм» · «Летят журавли»",
+        "Mosfilm · The Cranes Are Flying",
+        "https://www.mosfilm.ru/cinema/films/letyat-zhuravli/",
+      ],
+      [
+        "Criterion · операторская работа Урусевского",
+        "Criterion · Urusevsky’s camerawork",
+        "https://www.criterion.com/current/posts/200-the-cranes-are-flying",
+      ],
+      [
+        "Каннский кинофестиваль · награды 1958 года",
+        "Cannes Film Festival · 1958 awards",
+        "https://www.festival-cannes.com/en/retrospective/1958/awards/",
+      ],
+    ],
+  },
+  {
     year: "1958",
     image: "hitchcock",
     title: [
@@ -532,6 +561,35 @@ export const CINEMA_TIMELINE = [
         "AFI · «Головокружение»",
         "AFI · Vertigo",
         "https://catalog.afi.com/Film/52788-VERTIGO",
+      ],
+    ],
+  },
+  {
+    year: "1965",
+    image: "shadows-of-forgotten-ancestors",
+    title: [
+      "В Киеве проходит премьера «Теней забытых предков»",
+      "Shadows of Forgotten Ancestors premieres in Kyiv",
+    ],
+    body: [
+      "Сергей Параджанов снимает фильм на киностудии имени Довженко по повести Михаила Коцюбинского. История Ивана и Марички разворачивается среди гуцульских обрядов, песен и поверий. Подвижная камера Юрия Ильенко, насыщенный цвет и многослойный звук передают восприятие героев. Премьера проходит 4 сентября в Киеве. Картина становится одной из ключевых работ украинского поэтического кино.",
+      "Sergei Parajanov adapts Mykhailo Kotsiubynsky’s novella at Kyiv’s Dovzhenko Film Studio. Ivan and Marichka’s story unfolds amid Hutsul rituals, songs and beliefs. Yuri Illienko’s restless camera, saturated color and layered soundtrack convey the characters’ experience. The film premieres in Kyiv on September 4 and becomes a landmark of Ukrainian poetic cinema.",
+    ],
+    sources: [
+      [
+        "Суспільне · премьера в Киеве",
+        "Suspilne · The Kyiv premiere",
+        "https://mediateka.suspilne.media/en/media/2973",
+      ],
+      [
+        "Criterion · «Тени забытых предков»",
+        "Criterion · Shadows of Forgotten Ancestors",
+        "https://www.criterion.com/films/28167-shadows-of-forgotten-ancestors",
+      ],
+      [
+        "Film at Lincoln Center · украинское поэтическое кино",
+        "Film at Lincoln Center · Ukrainian poetic cinema",
+        "https://www.filmlinc.org/series/ukrainian-poetic-cinema/",
       ],
     ],
   },
@@ -574,6 +632,40 @@ export const CINEMA_TIMELINE = [
     ],
   },
   {
+    year: "1974",
+    image: "red-snowball-tree",
+    title: [
+      "В прокат выходит «Калина красная» Шукшина",
+      "Shukshin’s The Red Snowball Tree opens in Soviet cinemas",
+    ],
+    body: [
+      "25 марта в советский прокат выходит последняя режиссёрская работа Василия Шукшина. Он экранизирует собственную повесть и сам играет Егора Прокудина, который выходит из тюрьмы и пытается начать новую жизнь в деревне. В роли матери Егора снимается жительница деревни Мериново Офимия Быстрова. В этот эпизод Шукшин включает историю из её жизни. Картина становится лидером советского проката 1974 года и получает главный приз Всесоюзного кинофестиваля в Баку.",
+      "On March 25, Vasily Shukshin’s final film as a director opens in Soviet cinemas. He adapts his own novella and plays Yegor Prokudin, a man who leaves prison and tries to start over in a village. Ofimiya Bystrova, a resident of the village of Merinovo, plays Yegor’s mother. Shukshin draws on her own life for the scene. The film leads the Soviet box office in 1974 and wins the top prize at the All-Union Film Festival in Baku.",
+    ],
+    sources: [
+      [
+        "«Мосфильм» · «Калина красная»",
+        "Mosfilm · The Red Snowball Tree",
+        "https://www.mosfilm.ru/cinema/films/kalina-krasnaya/",
+      ],
+      [
+        "Кирилло-Белозерский музей-заповедник · съёмки и прокат",
+        "Kirillo-Belozersky Museum · Production and release",
+        "https://kirmuseum.org/sites/default/files/ebook/2025/katalog_uslyshat_muzyku_v_dushe_copy1_compressed.pdf#page=11",
+      ],
+      [
+        "«Родина» · рассказ оператора Анатолия Заболоцкого",
+        "Rodina · Cinematographer Anatoly Zabolotsky’s account",
+        "https://rodina-history.ru/2019/03/25/operator-rasskazal-kak-rabotal-s-shukshinym-nad-kalinoj-krasnoj.html",
+      ],
+      [
+        "Архив Вологодской областной библиотеки · награды фильма",
+        "Vologda Regional Library archive · Film awards",
+        "https://www.booksite.ru/fulltext/kalinakrasnaja/text.pdf#page=2",
+      ],
+    ],
+  },
+  {
     year: "1976",
     image: "steadicam",
     title: [
@@ -594,6 +686,50 @@ export const CINEMA_TIMELINE = [
         "JVC HR-3300 · Музей науки",
         "JVC HR-3300 · Science Museum Group",
         "https://collection.sciencemuseumgroup.org.uk/objects/co8457690/jvc-hr-3300-vhs-video-recorder",
+      ],
+    ],
+  },
+  {
+    year: "1977",
+    image: "spielberg-blue-book",
+    title: [
+      "Спилберг снимает «Близкие контакты третьей степени»",
+      "Spielberg makes Close Encounters of the Third Kind",
+    ],
+    body: [
+      "Готовя фильм, Стивен Спилберг изучает отчёты «Синей книги», программы ВВС США по расследованию сообщений об НЛО. Астроном Джозеф Аллен Хайнек, консультант проекта, помогает съёмочной группе. Название фильма отсылает к его классификации, где третья степень означает встречу с существами на борту НЛО. В «Людях в чёрном» (1997), где Спилберг выступает исполнительным продюсером, агент Кей объясняет вспышку болотным газом, метеозондом и светом Венеры. Шутка перекликается с наблюдениями у Декстера и Хиллсдейла в марте 1966 года. Хайнек тогда назвал болотный газ возможной причиной огней.",
+      "While preparing the film, Steven Spielberg reads reports from Project Blue Book, the U.S. Air Force program that investigated UFO sightings. Astronomer J. Allen Hynek, an adviser to the project, consults on the film. The title comes from his classification, in which the third kind means encountering a UFO’s occupants. In Men in Black (1997), with Spielberg as an executive producer, Agent K explains a flash with swamp gas, a weather balloon and light from Venus. The joke echoes the March 1966 sightings near Dexter and Hillsdale, Michigan. Hynek suggested swamp gas as a possible cause of the lights.",
+    ],
+    sources: [
+      [
+        "Le Monde · интервью со Спилбергом",
+        "Le Monde · Spielberg interview",
+        "https://www.lemonde.fr/culture/article/2026/06/07/steven-spielberg-realisateur-de-disclosure-day-sur-la-question-des-objets-volants-non-identifies-rien-ne-m-echappe_6698991_3246.html",
+      ],
+      [
+        "AFI · «Близкие контакты третьей степени»",
+        "AFI · Close Encounters of the Third Kind",
+        "https://catalog.afi.com/Catalog/moviedetails/67160",
+      ],
+      [
+        "NASA · наблюдения в Мичигане в 1966 году",
+        "NASA · The 1966 Michigan sightings",
+        "https://www.nasa.gov/wp-content/uploads/2023/04/1966.pdf#page=125",
+      ],
+      [
+        "Sony Pictures Museum · «Люди в чёрном»",
+        "Sony Pictures Museum · Men in Black",
+        "https://www.sonypicturesmuseum.com/collection/film/692/men-in-black.html",
+      ],
+      [
+        "Сценарий «Людей в чёрном» · реплика агента Кея",
+        "Men in Black screenplay · Agent K’s line",
+        "https://assets.scriptslug.com/live/pdf/scripts/men-in-black-1997.pdf#page=46",
+      ],
+      [
+        "Национальный архив США · график из отчёта «Синей книги»",
+        "U.S. National Archives · Chart from a Blue Book report",
+        "https://www.archives.gov/news/articles/project-blue-book-50th-anniversary",
       ],
     ],
   },
