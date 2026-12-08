@@ -85,11 +85,13 @@ test("Products uses a neutral control and PRO emits particles beyond the button"
 
   const label = pro.locator(".site-accent-button__label");
   const icon = pro.locator(".site-accent-button__icon");
+  const surface = pro.locator(".site-accent-button__surface");
+  await expect(surface).toHaveCount(1);
   expect((await label.boundingBox()).x).toBeLessThan((await icon.boundingBox()).x);
   await pro.hover();
   await expect(icon).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expect(icon).toHaveCSS("color", "rgb(67, 79, 255)");
-  await expect(pro).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+  await expect(surface).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
   await page.mouse.move(2, 2);
 
   await page.setViewportSize({ width: 1920, height: 1000 });
@@ -109,11 +111,25 @@ test("Products uses a neutral control and PRO emits particles beyond the button"
   await products.hover();
   await expect(sky).toBeHidden();
   await expect(products.locator(".site-accent-button__effect")).toHaveCount(0);
+  const bounds = await pro.boundingBox();
+  await page.mouse.move(bounds.x + bounds.width - 12, bounds.y + bounds.height / 2);
+  await expect.poll(async () => {
+    const { x, width } = await surface.boundingBox();
+    return {
+      right: x + width > bounds.x + bounds.width + 5,
+      stretched: width > bounds.width + 4,
+    };
+  }).toEqual({ right: true, stretched: true });
   await pro.hover({ position: { x: 28, y: 17 } });
-  const box = await pro.boundingBox();
+  await expect.poll(async () => {
+    const { x, y } = await surface.boundingBox();
+    return x < bounds.x - 3 && y < bounds.y - 3;
+  }).toBe(true);
+  expect(await pro.boundingBox()).toEqual(bounds);
+  const box = await surface.boundingBox();
   await expect(sky).toBeVisible();
   await expect(pro.locator(".site-accent-button__ripple").first()).toBeAttached();
-  await expect.poll(() => pro.evaluate((node) => (
+  await expect.poll(() => surface.evaluate((node) => (
     Number.parseFloat(node.style.getPropertyValue("--site-accent-lift"))
   ))).toBeLessThan(-1);
   await expect.poll(() => sky.evaluate((canvas, { x, y, width }) => {
@@ -128,11 +144,12 @@ test("Products uses a neutral control and PRO emits particles beyond the button"
   }, box)).toBe(true);
   await page.mouse.move(2, 2);
   await expect(sky).toBeHidden({ timeout: 5000 });
+  await expect.poll(() => surface.boundingBox()).toEqual(bounds);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await pro.hover();
   await expect(sky).toBeHidden();
-  await expect(pro).toHaveCSS("transform", "none");
+  await expect(surface).toHaveCSS("transform", "none");
 });
 
 test("landing particles use a crisp palette in light theme and keep the dark glow", async ({ page }) => {

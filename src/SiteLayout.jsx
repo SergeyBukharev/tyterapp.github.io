@@ -52,7 +52,7 @@ export function ProLink({
       {...props}
     >
       {fluid ? (
-        <>
+        <span className="site-accent-button__surface">
           <ButtonFluid />
           <span className="site-accent-button__content">
             <span className="site-accent-button__label">
@@ -62,7 +62,7 @@ export function ProLink({
               <ArrowUpRight size={19} />
             </span>
           </span>
-        </>
+        </span>
       ) : (
         children || (
           <>

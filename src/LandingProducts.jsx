@@ -7,7 +7,7 @@ export function ButtonFluid() {
 
   useEffect(() => {
     const surface = layer.current;
-    const button = surface.parentElement;
+    const button = surface.closest(".site-accent-button");
     const motion = window.matchMedia(
       "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
