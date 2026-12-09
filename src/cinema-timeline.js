@@ -709,6 +709,25 @@ export const CINEMA_TIMELINE = [
     ],
   },
   {
+    year: "1942",
+    image: "hedy-lamarr",
+    alt: [
+      "Чёрно-белый портрет Хеди Ламарр на фоне жалюзи, снятый для фильма «Товарищ Икс».",
+      "Black-and-white portrait of Hedy Lamarr in front of window blinds, taken to promote Comrade X.",
+    ],
+    title: ["Хеди Ламарр между кино и радиосвязью", "Hedy Lamarr on screen and on the airwaves"],
+    body: [
+      "Хедвиг Кислер выросла в Вене и сыграла Еву в чехословацком «Экстазе» Густава Махаты. Фильм 1933 года вызвал споры из-за откровенных сцен. В 1937-м она рассталась с австрийским промышленником Фрицем Мандлем и уехала в Лондон. Там Луис Б. Майер предложил ей контракт с MGM. Под именем Хеди Ламарр она снялась в «Алжире» (1938), а позже сыграла Далилу в фильме Сесила Б. Демилля «Самсон и Далила» (1949). Во время войны Ламарр вместе с кинокомпозитором Джорджем Антейлом разработала систему радиосвязи со сменой частот для защиты от помех. В 1942 году они получили патент США. Позднее скачкообразная смена частоты нашла применение в беспроводной связи, в том числе в Bluetooth. В 1997 году Electronic Frontier Foundation присудила Ламарр и Антейлу премию за эту работу.",
+      "Hedwig Kiesler grew up in Vienna and played Eva in Gustav Machatý’s Czechoslovak film Ecstasy. Its frank scenes stirred controversy when it came out in 1933. In 1937, she left Austrian industrialist Fritz Mandl and went to London, where Louis B. Mayer offered her an MGM contract. Under the name Hedy Lamarr, she starred in Algiers (1938) and later played Delilah in Cecil B. DeMille’s Samson and Delilah (1949). During the war, Lamarr and film composer George Antheil devised a radio system that changed frequencies to resist interference. They received a U.S. patent in 1942. Frequency hopping later found applications in wireless communications, including Bluetooth. In 1997, the Electronic Frontier Foundation honored Lamarr and Antheil for their invention.",
+    ],
+    sources: [
+      ["MoMA · «Экстаз» (1933)", "MoMA · Ecstasy (1933)", "https://www.moma.org/calendar/events/6231"],
+      ["Смитсоновский институт · архив Ламарр и Антейла", "Smithsonian · Lamarr and Antheil’s papers", "https://sova.si.edu/record/nmah.ac.1590"],
+      ["Национальный музей Второй мировой войны · биография Ламарр", "The National WWII Museum · Lamarr’s life and invention", "https://www.nationalww2museum.org/war/articles/hedy-lamarrs-wwii-invention-helped-shape-modern-tech"],
+      ["Фото · Кларенс Синклер Булл, MGM, 1940", "Photo · Clarence Sinclair Bull, MGM, 1940", "https://commons.wikimedia.org/wiki/File:Hedy_lamarr_-_1940.jpg"],
+    ],
+  },
+  {
     year: "1944",
     image: "golden-globes",
     alt: [

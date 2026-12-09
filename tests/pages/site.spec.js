@@ -706,6 +706,7 @@ test("film history is discoverable and reads as one chronological article", asyn
   const editorialEntries = [
     ["1927", /создают Киноакадемию/, /founds the Academy of Motion Picture Arts and Sciences/],
     ["1929", /первые «Оскары»/, /presents the first Oscars/],
+    ["1942", /Хеди Ламарр между кино и радиосвязью/, /Hedy Lamarr on screen and on the airwaves/],
     ["1944", /Появляется «Золотой глобус»/, /The Golden Globes begin/],
     ["1946", /первый Каннский кинофестиваль/, /first Cannes Film Festival opens/],
     ["1957", /12 разгневанных мужчин/, /12 Angry Men/],
