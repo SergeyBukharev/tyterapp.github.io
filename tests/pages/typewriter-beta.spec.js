@@ -436,11 +436,14 @@ test("Beta releases middle-button panning when the window loses focus", async ({
 });
 
 test("Beta selects multiple canvas objects with a left-button marquee", async ({ page }) => {
+  await page.route("**/beta/", (route) => route.fulfill({
+    contentType: "text/html", body: "<title>Seed workspace</title>",
+  }), { times: 1 });
   await page.goto("/beta/");
-  await expect(page.locator(".project-switcher__trigger")).toBeEnabled();
   await page.evaluate(async () => {
     const db = await new Promise((resolve, reject) => {
       const request = indexedDB.open("tyter-editor-example", 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("workspace");
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });

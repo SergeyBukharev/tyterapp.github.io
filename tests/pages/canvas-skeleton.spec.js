@@ -135,6 +135,55 @@ test("Ctrl+D duplicates canvas selection in place and preserves the native clipb
   await expect(text).toHaveValue("ПаузаПауза");
 });
 
+test("Shift+wheel pans without extending text selection or starting a marquee", async ({ page }) => {
+  const objects = [-250, 230].map((x, index) => ({
+    id: "image-" + index, type: "image", title: "Кадр " + index, source: "./sample/platform-wide.jpg",
+    mediaSize: { width: 960, height: 540 }, x, y: -65,
+  }));
+  await seedCanvas(page, objects);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const stage = page.getByRole("main", { name: "Рабочий холст" });
+  const title = (index) => stage.getByText("Кадр " + index, { exact: true });
+  const first = stage.getByRole("region", { name: "Кадр 0" });
+  const textSelected = () => page.evaluate(() => window.getSelection().toString().trim());
+  await title(0).click();
+  await page.keyboard.down("Shift");
+  await title(1).click();
+  await expect.poll(textSelected).not.toBe("");
+  await page.mouse.wheel(0, 80);
+  await expect(first).toHaveCSS("--object-x", "-330px");
+  await expect.poll(textSelected).toBe("");
+  await title(0).click();
+  await title(1).click();
+  await expect.poll(textSelected).toBe("");
+  await page.mouse.move(250, 305);
+  await page.mouse.down();
+  await page.mouse.move(480, 575, { steps: 5 });
+  await page.mouse.up();
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(0);
+  await page.keyboard.up("Shift");
+
+  await title(0).click();
+  await title(1).click({ modifiers: ["Shift"] });
+  await expect.poll(textSelected).not.toBe("");
+  await page.mouse.move(250, 305);
+  await page.mouse.down();
+  await page.mouse.move(480, 575, { steps: 5 });
+  await expect(stage.locator(".canvas__marquee")).toBeVisible();
+  await page.keyboard.down("Shift");
+  await page.mouse.wheel(0, 20);
+  await expect(first).toHaveCSS("--object-x", "-350px");
+  await page.mouse.up();
+  await page.keyboard.up("Shift");
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(0);
+
+  await page.mouse.move(250, 305);
+  await page.mouse.down();
+  await page.mouse.move(480, 575, { steps: 5 });
+  await page.mouse.up();
+  await expect(first).toHaveAttribute("data-canvas-selected", "true");
+});
+
 test("dragging a playing video previews the move and commits coordinates on release", async ({ page }) => {
   await seedCanvas(page, [{
     id: "video", type: "video", title: "Клип", source: "./sample/platform-sequence.mp4",
