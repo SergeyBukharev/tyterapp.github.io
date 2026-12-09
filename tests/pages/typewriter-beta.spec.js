@@ -343,6 +343,56 @@ test("Beta pans by wheel and temporarily activates the hand with Space", async (
   await expect(stage).not.toHaveAttribute("data-hand");
 });
 
+test("Beta pans while the middle button is held and restores the previous tool", async ({ page }) => {
+  await importScript(page);
+  const stage = page.getByRole("main", { name: "Рабочий холст" });
+  const deck = stage.locator(".canvas__document");
+  const start = await deck.boundingBox();
+  const position = async () => {
+    const box = await deck.boundingBox();
+    return [Math.round(box.x - start.x), Math.round(box.y - start.y)];
+  };
+  const paper = stage.locator('[data-block-id="start"] .script-line__content');
+  await paper.hover();
+  const box = await paper.boundingBox();
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await page.mouse.down({ button: "middle" });
+  await expect(stage).toHaveAttribute("data-hand", "true", { timeout: 2000 });
+  await expect(stage).toHaveCSS("cursor", "grabbing");
+  await page.mouse.move(x + 64, y + 36, { steps: 4 });
+  await expect.poll(position).toEqual([64, 36]);
+  await page.mouse.up({ button: "middle" });
+  await expect(stage).not.toHaveAttribute("data-hand");
+  await page.mouse.move(x + 110, y + 70);
+  await expect.poll(position).toEqual([64, 36]);
+  await expect(stage.locator(".canvas__marquee")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Выбор (V)" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.keyboard.down("Space");
+  await page.mouse.down({ button: "middle" });
+  await page.mouse.up({ button: "middle" });
+  await expect(stage).toHaveAttribute("data-hand", "true");
+  await page.keyboard.up("Space");
+  await expect(stage).not.toHaveAttribute("data-hand");
+
+  await page.getByRole("button", { name: "Рука (H)" }).click();
+  await page.mouse.move(x, y);
+  await page.mouse.down({ button: "middle" });
+  await page.mouse.up({ button: "middle" });
+  await expect(stage).toHaveAttribute("data-hand", "true");
+});
+
+test("Beta releases middle-button panning when the window loses focus", async ({ page }) => {
+  await importScript(page);
+  const stage = page.getByRole("main", { name: "Рабочий холст" });
+  await page.mouse.move(1410, 470);
+  await page.mouse.down({ button: "middle" });
+  await expect(stage).toHaveAttribute("data-hand", "true", { timeout: 2000 });
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await expect(stage).not.toHaveAttribute("data-hand");
+  await page.mouse.up({ button: "middle" });
+});
+
 test("Beta selects multiple canvas objects with a left-button marquee", async ({ page }) => {
   await page.goto("/beta/");
   await expect(page.locator(".project-switcher__trigger")).toBeEnabled();
