@@ -184,7 +184,7 @@ test("Shift+wheel pans without extending text selection or starting a marquee", 
   await expect(first).toHaveAttribute("data-canvas-selected", "true");
 });
 
-test("dragging a playing video previews the move and commits coordinates on release", async ({ page }) => {
+test("dragging the picture of a playing video previews and commits the move without reloading", async ({ page }) => {
   await seedCanvas(page, [{
     id: "video", type: "video", title: "Клип", source: "./sample/platform-sequence.mp4",
     mediaSize: { width: 960, height: 540 }, x: 0, y: 0,
@@ -201,8 +201,8 @@ test("dragging a playing video previews the move and commits coordinates on rele
     element.addEventListener("loadstart", () => window.videoReloads++);
   });
   const before = await clip.boundingBox();
-  const header = await clip.locator(".canvas-object__header").boundingBox();
-  const start = { x: header.x + 44, y: header.y + header.height / 2 };
+  const picture = await video.boundingBox();
+  const start = { x: picture.x + picture.width / 2, y: picture.y + picture.height / 3 };
   const offset = async () => {
     const box = await clip.boundingBox();
     return [Math.round(box.x - before.x), Math.round(box.y - before.y)];
@@ -221,6 +221,94 @@ test("dragging a playing video previews the move and commits coordinates on rele
   await expect.poll(offset).toEqual([74, 46]);
   expect(await video.evaluate((element) =>
     element === window.draggedVideo && !element.paused && window.videoReloads === 0)).toBe(true);
+  const controls = await video.boundingBox();
+  await page.mouse.move(controls.x + 16, controls.y + controls.height - 18);
+  await page.mouse.down();
+  await page.mouse.move(controls.x + 45, controls.y + controls.height - 18, { steps: 3 });
+  await page.mouse.up();
+  await expect.poll(offset).toEqual([74, 46]);
+  const chooser = page.waitForEvent("filechooser");
+  await clip.getByRole("button", { name: "Добавить субтитры" }).click();
+  await (await chooser).setFiles({
+    name: "clip.vtt", mimeType: "text/vtt",
+    buffer: Buffer.from("WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nТест\n"),
+  });
+  await expect(clip.getByRole("status")).toHaveText("Субтитры добавлены.");
+});
+
+test("dragging a selected video moves its group and a single image can move by its surface", async ({ page }) => {
+  await seedCanvas(page, [
+    { id: "image", type: "image", title: "Раскадровка", source: "./sample/platform-wide.jpg",
+      mediaSize: { width: 960, height: 540 }, x: -240, y: 0 },
+    { id: "video", type: "video", title: "Клип", source: "./sample/platform-sequence.mp4",
+      mediaSize: { width: 960, height: 540 }, x: 240, y: 0 },
+  ]);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const stage = page.getByRole("main", { name: "Рабочий холст" });
+  const image = stage.getByRole("img", { name: "Раскадровка" });
+  const imageCard = stage.locator('[data-canvas-item="object:image"]');
+  const videoCard = stage.locator('[data-canvas-item="object:video"]');
+  await expect(image).toBeVisible();
+  await stage.focus();
+  await page.keyboard.press("Control+a");
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(2);
+  const video = videoCard.locator("video");
+  await expect(video).toBeVisible();
+  const picture = await video.boundingBox();
+  await page.mouse.move(picture.x + picture.width / 2, picture.y + picture.height / 3);
+  await page.mouse.down();
+  await page.mouse.move(picture.x + picture.width / 2 + 64, picture.y + picture.height / 3 + 35, { steps: 5 });
+  await page.mouse.up();
+  await expect(imageCard).toHaveCSS("--object-x", "-176px");
+  await expect(videoCard).toHaveCSS("--object-x", "304px");
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(2);
+
+  await page.keyboard.press("Escape");
+  const still = await image.boundingBox();
+  await page.mouse.move(still.x + still.width / 2, still.y + still.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(still.x + still.width / 2 + 48, still.y + still.height / 2 + 23, { steps: 5 });
+  await page.mouse.up();
+  await expect(imageCard).toHaveCSS("--object-x", "-128px");
+  await expect(videoCard).toHaveCSS("--object-x", "304px");
+});
+
+test("audio artwork and YouTube cover drag while their play controls still respond", async ({ page }) => {
+  const asset = (path) => new URL("../../public/ds/multiplayer/" + path, import.meta.url);
+  const audio = await readFile(asset("audio/typewriter/001.mp3"));
+  const poster = await readFile(asset("sample/platform-wide.jpg"));
+  await page.route("https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg",
+    (route) => route.fulfill({ contentType: "image/jpeg", body: poster }));
+  await page.route("https://www.youtube-nocookie.com/embed/abcdefghijk?**",
+    (route) => route.fulfill({ contentType: "text/html", body: "<title>Тестовый плеер</title>" }));
+  await seedCanvas(page, [
+    { id: "audio", type: "audio", title: "Звук", source: "data:audio/mpeg;base64," + audio.toString("base64"), x: -240, y: 0 },
+    { id: "youtube", type: "video", title: "YouTube", source: "https://youtu.be/abcdefghijk", x: 240, y: 0 },
+  ]);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const sound = page.getByRole("region", { name: "Звук" });
+  const clip = page.getByRole("region", { name: "YouTube" });
+  const play = clip.getByRole("button", { name: "Воспроизвести видео YouTube" });
+
+  for (const surface of [sound.locator(".canvas-audio__record"), play]) {
+    await expect(surface).toBeVisible();
+    const bounds = await surface.boundingBox();
+    const x = bounds.x + bounds.width / 2, y = bounds.y + bounds.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 40, y + 20, { steps: 5 });
+    await page.mouse.up();
+  }
+  await expect(sound).toHaveCSS("--object-x", "-200px");
+  await expect(clip).toHaveCSS("--object-x", "280px");
+  await expect(play).toBeVisible();
+  await play.click();
+  await expect(clip.locator("iframe")).toBeVisible();
+
+  await sound.locator("audio").evaluate((element) => { element.loop = true; });
+  await sound.getByRole("button", { name: "Воспроизвести аудио" }).click();
+  await expect(sound.getByRole("button", { name: "Пауза" })).toBeVisible();
+  await expect(sound).toHaveCSS("--object-x", "-200px");
 });
 
 test("a stored video reveals ASCII from its first decoded frame without resizing", async ({ page }) => {
