@@ -712,8 +712,8 @@ export const CINEMA_TIMELINE = [
     year: "1942",
     image: "hedy-lamarr",
     alt: [
-      "Чёрно-белый портрет Хеди Ламарр на фоне жалюзи, снятый для фильма «Товарищ Икс».",
-      "Black-and-white portrait of Hedy Lamarr in front of window blinds, taken to promote Comrade X.",
+      "Чёрно-белый портрет Хеди Ламарр в коллаже с перфорацией киноплёнки и оранжевыми дугами радиоволн.",
+      "Black-and-white portrait of Hedy Lamarr in a collage with film perforations and orange radio-wave arcs.",
     ],
     title: ["Хеди Ламарр между кино и радиосвязью", "Hedy Lamarr on screen and on the airwaves"],
     body: [
@@ -724,7 +724,7 @@ export const CINEMA_TIMELINE = [
       ["MoMA · «Экстаз» (1933)", "MoMA · Ecstasy (1933)", "https://www.moma.org/calendar/events/6231"],
       ["Смитсоновский институт · архив Ламарр и Антейла", "Smithsonian · Lamarr and Antheil’s papers", "https://sova.si.edu/record/nmah.ac.1590"],
       ["Национальный музей Второй мировой войны · биография Ламарр", "The National WWII Museum · Lamarr’s life and invention", "https://www.nationalww2museum.org/war/articles/hedy-lamarrs-wwii-invention-helped-shape-modern-tech"],
-      ["Фото · Кларенс Синклер Булл, MGM, 1940", "Photo · Clarence Sinclair Bull, MGM, 1940", "https://commons.wikimedia.org/wiki/File:Hedy_lamarr_-_1940.jpg"],
+      ["Фото в коллаже · Кларенс Синклер Булл, MGM, 1940", "Photo in the collage · Clarence Sinclair Bull, MGM, 1940", "https://commons.wikimedia.org/wiki/File:Hedy_lamarr_-_1940.jpg"],
     ],
   },
   {
@@ -782,6 +782,34 @@ export const CINEMA_TIMELINE = [
         "https://www.nfaj.go.jp/FC/KUROSAWA/List.html",
       ],
     ],
+  },
+  {
+    "year": "1952",
+    "image": "oxo-1952",
+    "alt": [
+      "Крестики и нолики светятся на круглом экране, рядом лежит телефонный диск.",
+      "A noughts-and-crosses grid glows on a round screen next to a rotary telephone dial."
+    ],
+    "title": [
+      "OXO переносит крестики-нолики на экран",
+      "OXO puts noughts and crosses on a screen"
+    ],
+    "body": [
+      "В Кембридже Александр Дуглас программирует крестики-нолики для компьютера EDSAC. Игрок выбирает клетку телефонным диском, ходит против машины и видит поле на электронно-лучевом экране. К тому времени уже существовали другие игровые эксперименты. Томас Голдсмит и Эстл Мэнн получили патент на электронно-лучевой аттракцион в 1948 году, а в 1951-м Ferranti показала Nimrod, который играл в «ним» и показывал ходы на панели ламп.",
+      "At Cambridge, Alexander Douglas programs noughts and crosses for the EDSAC computer. A rotary telephone dial selects a square, the computer plays back, and a cathode-ray display shows the board. Other gaming experiments were already underway. Thomas Goldsmith and Estle Mann received a patent for a cathode-ray amusement device in 1948, and in 1951 Ferranti demonstrated Nimrod, which played Nim and displayed moves on a panel of lights."
+    ],
+    "sources": [
+      [
+        "Музей компьютерной истории · OXO",
+        "Computer History Museum · OXO",
+        "https://www.computerhistory.org/timeline/1952/"
+      ],
+      [
+        "Брукхейвенская лаборатория · ранние игры",
+        "Brookhaven National Laboratory · Early games",
+        "https://www.bnl.gov/about/history/firstvideo.php"
+      ]
+    ]
   },
   {
     year: "1953",
@@ -886,6 +914,57 @@ export const CINEMA_TIMELINE = [
         "https://catalog.afi.com/Film/52788-VERTIGO",
       ],
     ],
+  },
+  {
+    "year": "1958",
+    "image": "tennis-for-two",
+    "alt": [
+      "Два пульта с ручками рядом с осциллографом, на котором видны линия корта, сетка и светящаяся точка.",
+      "Two controllers sit beside an oscilloscope displaying a court line, a net and a glowing dot."
+    ],
+    "title": [
+      "Tennis for Two на осциллографе",
+      "Tennis for Two on an oscilloscope"
+    ],
+    "body": [
+      "Физик Уильям Хигинботэм придумывает игру для дня открытых дверей Брукхейвенской лаборатории, а техник Роберт Дворак собирает установку. Аналоговый компьютер рассчитывает полёт мяча, осциллограф показывает корт сбоку. Два игрока управляют ударами с отдельных пультов. Посетители выстраиваются в очередь, чтобы сыграть.",
+      "Physicist William Higinbotham designs a game for Brookhaven National Laboratory’s open house, and technician Robert Dvorak builds it. An analog computer calculates the ball’s flight while an oscilloscope shows the court from the side. Two players return shots using separate controllers. Visitors line up to play."
+    ],
+    "sources": [
+      [
+        "Брукхейвенская лаборатория · Tennis for Two",
+        "Brookhaven National Laboratory · Tennis for Two",
+        "https://www.bnl.gov/about/history/firstvideo.php"
+      ]
+    ]
+  },
+  {
+    "year": "1962",
+    "image": "spacewar-1962",
+    "alt": [
+      "На круглом экране компьютера светятся контуры двух кораблей и звезда.",
+      "Two spacecraft outlines and a star glow on a circular computer screen."
+    ],
+    "title": [
+      "Spacewar! превращает компьютер в космическую арену",
+      "Spacewar! turns a computer into a space arena"
+    ],
+    "body": [
+      "Стив Расселл и его коллеги в MIT создают Spacewar! для компьютера DEC PDP-1. Два игрока управляют кораблями, а притяжение звезды меняет их траектории. Игра расходится по лабораториям, у которых есть PDP-1. В 1971 году её идея становится основой для Computer Space, первого коммерчески выпущенного игрового автомата с видеоигрой. В 1973 году белый корпус Computer Space появляется в фильме «Зелёный сойлент».",
+      "Steve Russell and his colleagues at MIT create Spacewar! for the DEC PDP-1. Two players steer spacecraft whose trajectories bend under a star’s gravity. The game spreads among labs with PDP-1 computers. In 1971, it inspires Computer Space, the first commercially released video arcade game. A white Computer Space cabinet appears in the 1973 film Soylent Green."
+    ],
+    "sources": [
+      [
+        "Музей компьютерной истории · Spacewar!",
+        "Computer History Museum · Spacewar!",
+        "https://www.computerhistory.org/pdp-1/spacewar/"
+      ],
+      [
+        "The Strong · Computer Space и «Зелёный сойлент»",
+        "The Strong · Computer Space and Soylent Green",
+        "https://www.museumofplay.org/games/computer-space/"
+      ]
+    ]
   },
   {
     year: "1964",
@@ -1209,6 +1288,42 @@ export const CINEMA_TIMELINE = [
     ],
   },
   {
+    "year": [
+      "1990-е",
+      "1990s"
+    ],
+    "image": "green-screen",
+    "alt": [
+      "Актёр стоит на зелёной циклораме, а на мониторе виден добавленный пейзаж.",
+      "A performer stands on a green cyclorama while a monitor shows a composited landscape."
+    ],
+    "title": [
+      "Зелёный экран входит в цифровое кино",
+      "Green screen takes hold in digital filmmaking"
+    ],
+    "body": [
+      "В 1990-х с распространением цифрового композитинга зелёный фон всё чаще выбирают для хромакея. Из его цвета программа строит маску, чтобы отделить актёра от фона и подставить другой кадр. Зелёный хорошо отделяется от оттенков кожи, а у многих цифровых камер зелёный канал даёт более чистый сигнал. Синий фон остаётся в работе, например когда в кадре есть зелёный костюм или реквизит.",
+      "As digital compositing spreads in the 1990s, green becomes an increasingly common backing for chroma key. Software uses its color to build a matte that separates the performer from the background so another image can take its place. Green is distinct from skin tones, and many digital cameras produce a cleaner signal in the green channel. Blue remains an option when the shot includes a green costume or prop."
+    ],
+    "sources": [
+      [
+        "Университет Йорка · история виртуального производства",
+        "University of York · History of virtual production",
+        "https://eprints.whiterose.ac.uk/id/eprint/212411/"
+      ],
+      [
+        "ARRI · цвет фона и шум камеры",
+        "ARRI · Backing color and camera noise",
+        "https://www.arri.com/en/learn/image-science/vfx-faq"
+      ],
+      [
+        "Adobe · как работает хромакей",
+        "Adobe · How chroma key works",
+        "https://www.adobe.com/uk/creativecloud/video/discover/how-to-use-green-screen.html"
+      ]
+    ]
+  },
+  {
     year: "1993",
     image: "digital-dinosaurs",
     alt: [
@@ -1283,6 +1398,39 @@ export const CINEMA_TIMELINE = [
         "https://iffr.com/en/iffr/2003/films/russian-ark",
       ],
     ],
+  },
+  {
+    "year": "2005",
+    "image": "sin-city-2005",
+    "alt": [
+      "Съёмочная камера и актёр на зелёном фоне рядом с чёрно-белой улицей с красным отблеском.",
+      "A camera and performer on a green set sit beside a black-and-white street with a red reflection."
+    ],
+    "title": [
+      "«Город грехов» снимают на цифровых камерах",
+      "Sin City builds its sets digitally"
+    ],
+    "body": [
+      "Роберт Родригес и Фрэнк Миллер переносят графические романы Миллера на экран. Актёров снимают на цифровые HD-камеры Sony, в основном перед зелёным фоном. Почти все декорации и окружение добавляют на компьютере. Свет на площадке и обработка изображения помогают сохранить рисунок комикса: глубокие тени, резкий чёрно-белый контраст и редкие цветные акценты.",
+      "Robert Rodriguez and Frank Miller adapt Miller’s graphic novels. They film the actors on Sony digital HD cameras, mostly against green screens, and build nearly all the sets and environments in post-production. Lighting on set and digital finishing carry the comic’s look to the screen, with deep shadows, stark black and white and occasional touches of color."
+    ],
+    "sources": [
+      [
+        "Каннский кинофестиваль · «Город грехов»",
+        "Festival de Cannes · Sin City",
+        "https://www.festival-cannes.com/en/f/sin-city/"
+      ],
+      [
+        "Post Magazine · цифровое производство фильма",
+        "Post Magazine · The digital production",
+        "https://www.postmagazine.com/publications/2005/april-1-2005/cover-story-sin-city/"
+      ],
+      [
+        "WIRED · съёмки с Родригесом",
+        "WIRED · On set with Rodriguez",
+        "https://www.wired.com/2005/04/sincity/"
+      ]
+    ]
   },
   {
     year: "2007–2008",
