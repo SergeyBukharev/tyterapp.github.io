@@ -51,6 +51,90 @@ test("inactive screenplay stays expanded and retains its full text when switchin
   await expect(page.locator(".canvas-script__preview")).toHaveCount(0);
 });
 
+test("canvas shortcuts copy and cut a mixed group while notes keep native clipboard shortcuts", async ({ page, context }) => {
+  const script = {
+    position: { x: -450, y: -45 },
+    history: [],
+    document: {
+      id: "script", title: "План",
+      content: { type: "doc", content: [{ type: "paragraph", attrs: { blockId: "scene", format: "scene" },
+        content: [{ type: "text", text: "ИНТ. СТУДИЯ — ДЕНЬ" }] }] },
+    },
+  };
+  await seedCanvas(page, [{ id: "note", type: "note", title: "Монтаж", text: "Сохранить паузу", x: 270, y: 120 }], [script]);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const cards = page.locator("[data-canvas-item]");
+  const selection = page.locator("[data-canvas-selected]");
+  const offset = async (items) => items.evaluateAll(([first, second]) => {
+    const script = getComputedStyle(first), note = getComputedStyle(second);
+    return ["x", "y"].map((axis) =>
+      parseFloat(note.getPropertyValue("--object-" + axis)) - parseFloat(script.getPropertyValue("--document-" + axis)));
+  });
+  await expect(cards).toHaveCount(2);
+  const spacing = await offset(cards);
+  await page.getByRole("main", { name: "Рабочий холст" }).focus();
+  await page.keyboard.press("Control+a");
+  await expect(selection).toHaveCount(2);
+  await page.keyboard.press("Control+c");
+  await page.mouse.move(620, 540);
+  await page.keyboard.press("Control+v");
+  await expect(cards).toHaveCount(4);
+  await expect(selection).toHaveCount(2);
+  expect(await offset(selection)).toEqual(spacing);
+  await expect(selection.locator(".screenplay__body")).toContainText("СТУДИЯ");
+  await expect(selection.getByRole("textbox", { name: "Текст заметки" })).toHaveValue("Сохранить паузу");
+
+  await page.keyboard.press("Control+x");
+  await expect(cards).toHaveCount(2);
+  const other = await context.newPage();
+  await other.goto("/beta/");
+  await expect(other.locator("[data-canvas-item]")).toHaveCount(2);
+  await other.getByRole("main", { name: "Рабочий холст" }).focus();
+  await other.keyboard.press("Control+v");
+  await expect(other.locator("[data-canvas-item]")).toHaveCount(4);
+  await other.close();
+
+  await page.bringToFront();
+  const text = page.getByRole("textbox", { name: "Текст заметки" });
+  await text.focus();
+  await page.keyboard.press("Control+a");
+  await page.keyboard.press("Control+x");
+  await expect(text).toHaveValue("");
+  await expect(cards).toHaveCount(2);
+  await page.keyboard.press("Control+v");
+  await expect(text).toHaveValue("Сохранить паузу");
+  await expect(cards).toHaveCount(2);
+});
+
+test("Ctrl+D duplicates canvas selection in place and preserves the native clipboard", async ({ page }) => {
+  const objects = [
+    { id: "note", type: "note", title: "Монтаж", text: "Пауза", x: -180, y: 30 },
+    { id: "video", type: "video", title: "Клип", source: "./sample/platform-sequence.mp4",
+      mediaSize: { width: 960, height: 540 }, x: 180, y: 30 },
+  ];
+  await seedCanvas(page, objects);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const text = page.locator('[data-canvas-item="object:note"] textarea');
+  await text.focus();
+  await page.keyboard.press("Control+a");
+  await page.keyboard.press("Control+c");
+  const canvas = page.getByRole("main", { name: "Рабочий холст" });
+  await canvas.focus();
+  await page.keyboard.press("Control+a");
+  await page.keyboard.press("Control+d");
+  const copies = page.locator("[data-canvas-selected]");
+  await expect(page.locator("[data-canvas-item]")).toHaveCount(4);
+  await expect(copies).toHaveCount(2);
+  await expect(copies.locator("video")).toHaveAttribute("src", objects[1].source);
+  await expect(copies.getByRole("textbox", { name: "Текст заметки" })).toHaveValue("Пауза");
+  await expect(copies.filter({ has: page.locator("video") })).toHaveCSS("--object-x", "204px");
+  await expect(copies.filter({ has: page.locator("textarea") })).toHaveCSS("--object-x", "-156px");
+  await text.focus();
+  await page.keyboard.press("End");
+  await page.keyboard.press("Control+v");
+  await expect(text).toHaveValue("ПаузаПауза");
+});
+
 test("dragging a playing video previews the move and commits coordinates on release", async ({ page }) => {
   await seedCanvas(page, [{
     id: "video", type: "video", title: "Клип", source: "./sample/platform-sequence.mp4",
