@@ -61,6 +61,7 @@ test("fullscreen holds the screenplay and Typewriter settings start off", async 
   await expect(focus.locator(".typewriter-rig")).toBeVisible();
   const lamp = focus.getByRole("button", { name: "Подсветка печатной машинки" });
   const sound = focus.getByRole("button", { name: "Звук печатной машинки" });
+  await expect(focus).toHaveCSS("background-color", "oklch(0 0 0)");
   await expect(focus.getByRole("group", { name: "Режим подсветки" })).toHaveCount(0);
   await lamp.click();
   const lightModes = focus.getByRole("group", { name: "Режим подсветки" });
@@ -86,6 +87,7 @@ test("fullscreen holds the screenplay and Typewriter settings start off", async 
   const glows = focus.locator(".typewriter-rig__glyph:not([hidden])");
   await expect(glows).toHaveText(["с", "т", "в", "а"]);
   await expect(glows.first()).toHaveCSS("text-shadow", /rgb/);
+  await expect(focus).toHaveCSS("background-color", "oklch(0 0 0)");
   await lamp.click();
   await expect.poll(illuminatedText).toBe("");
   await sound.click();
@@ -651,6 +653,7 @@ test("lamp draws the beam with WebGL and recovers from context loss", async ({ p
     return gl?.getProgramParameter(gl.getParameter(gl.CURRENT_PROGRAM), gl.LINK_STATUS) === true;
   })).toBe(true);
   await expect.poll(() => page.evaluate(() => window.beamSymmetry)).toBeLessThan(8);
+  await expect(page.getByRole("main", { name: "Полноэкранный редактор" })).toHaveCSS("background-color", "oklch(0 0 0)");
   await page.getByText("Текст варианта A", { exact: true }).click();
   await page.keyboard.press("Home");
   await expect.poll(() => beam.evaluate((canvas) => {

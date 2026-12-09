@@ -174,7 +174,23 @@ test("dragging a playing video previews the move and commits coordinates on rele
     element === window.draggedVideo && !element.paused && window.videoReloads === 0)).toBe(true);
 });
 
-test("a stored video keeps the same canvas geometry when its frame appears", async ({ page }) => {
+test("a stored video reveals ASCII from its first decoded frame without resizing", async ({ page }) => {
+  await page.addInitScript(() => {
+    const drawImage = CanvasRenderingContext2D.prototype.drawImage;
+    window.videoAsciiSamples = [];
+    CanvasRenderingContext2D.prototype.drawImage = function (source, ...args) {
+      const result = drawImage.call(this, source, ...args);
+      if (source instanceof HTMLVideoElement && source.nextElementSibling?.matches("canvas.canvas-load__ascii")) {
+        window.videoAsciiSamples.push({
+          decoded: source.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA,
+          time: source.currentTime,
+          paused: source.paused,
+          overlaySize: Array.from(["width", "height"], (key) => source.nextElementSibling.getBoundingClientRect()[key]),
+        });
+      }
+      return result;
+    };
+  });
   await seedCanvas(page, [{
     id: "video", type: "video", title: "Клип", source: "./sample/platform-sequence.mp4",
     mediaSize: { width: 3, height: 2 }, x: 0, y: 0,
@@ -202,6 +218,11 @@ test("a stored video keeps the same canvas geometry when its frame appears", asy
   await expect(card.locator("video")).toBeVisible();
   const frame = await card.locator("video").boundingBox();
   expect(frame).toEqual(box);
+  await expect.poll(() => page.evaluate(() => window.videoAsciiSamples)).toEqual([
+    { decoded: true, time: 0, paused: true, overlaySize: [box.width, box.height] },
+  ]);
+  await expect(card.locator(".canvas-load__ascii, .canvas-skeleton")).toHaveCount(0);
+  await expect(card.locator("video")).toHaveCSS("opacity", "1");
 });
 
 test("batch imports reserve the complete image and video cards before reveal", async ({ page }) => {
