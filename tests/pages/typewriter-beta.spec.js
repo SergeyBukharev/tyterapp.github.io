@@ -343,6 +343,46 @@ test("Beta pans by wheel and temporarily activates the hand with Space", async (
   await expect(stage).not.toHaveAttribute("data-hand");
 });
 
+test("Beta zooms in and out around the cursor even after panning", async ({ page }) => {
+  await importScript(page);
+  const deck = page.locator(".canvas__document");
+  const scale = page.locator(".viewport-controls__scale");
+  await page.mouse.move(1420, 410);
+  await page.mouse.wheel(0, 62);
+  await page.keyboard.down("Shift");
+  await page.mouse.wheel(0, 104);
+  await page.keyboard.up("Shift");
+  await expect(deck).toHaveCSS("--document-x", "-104px");
+  await expect(deck).toHaveCSS("--document-y", "-62px");
+
+  async function zoomAt(x, y, zoom, action) {
+    await page.mouse.move(x, y);
+    const before = await deck.boundingBox();
+    const fractionX = (x - before.x) / before.width;
+    const fractionY = (y - before.y) / before.height;
+    await action();
+    await expect(scale).toHaveText(new RegExp("^" + zoom + "%"));
+    const after = await deck.boundingBox();
+    expect(Math.abs(after.x + after.width * fractionX - x)).toBeLessThan(1);
+    expect(Math.abs(after.y + after.height * fractionY - y)).toBeLessThan(1);
+  }
+
+  await page.keyboard.down("Control");
+  await zoomAt(1090, 390, 110, () => page.mouse.wheel(0, -120));
+  await zoomAt(825, 625, 100, () => page.mouse.wheel(0, 120));
+  await page.keyboard.up("Control");
+  await zoomAt(1030, 600, 110, () => page.keyboard.press("="));
+  await zoomAt(890, 410, 100, () => page.keyboard.press("-"));
+
+  await zoomAt(1060, 420, 130, () => page.locator(".canvas").evaluate((element) => {
+    for (let i = 0; i < 3; i++) {
+      element.dispatchEvent(new WheelEvent("wheel", {
+        ctrlKey: true, clientX: 1060, clientY: 420, deltaY: -120, cancelable: true,
+      }));
+    }
+  }));
+});
+
 test("Beta pans while the middle button is held and restores the previous tool", async ({ page }) => {
   await importScript(page);
   const stage = page.getByRole("main", { name: "Рабочий холст" });
