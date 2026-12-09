@@ -100,7 +100,7 @@ test("fullscreen holds the screenplay and Typewriter settings start off", async 
   await focus.getByRole("button", { name: "Выключить печатную машинку" }).click();
   await expect(focus.locator(".typewriter-rig")).toHaveCount(0);
   await expect.poll(grainOpacity).not.toBe("0.08");
-  await focus.getByRole("button", { name: "Вернуться на канвас" }).click();
+  await page.getByRole("button", { name: "Вернуться на канвас" }).click();
   await expect(page.getByRole("main", { name: "Рабочий холст" })).toBeVisible();
   await page.getByRole("button", { name: "Развернуть во весь экран" }).click();
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
@@ -129,6 +129,36 @@ test("page separators scroll and scene versions share the same shot", async ({ p
   await expect(page.getByText("Текст варианта A")).toBeVisible();
 });
 
+test("Beta restores the split card after visiting the fullscreen screenplay", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 730 });
+  await importScript(page);
+  const card = page.locator(".canvas__document .editor-deck");
+  const original = await card.boundingBox();
+  await expect(card).toHaveAttribute("data-layout", "split");
+  await page.getByRole("button", { name: "Развернуть во весь экран" }).click();
+  const focus = page.getByRole("main", { name: "Полноэкранный редактор" });
+  await expect(focus).toBeVisible();
+  await page.getByRole("button", { name: "Вернуться на канвас" }).click();
+  await expect(card).toHaveAttribute("data-layout", "split");
+  expect(await card.boundingBox()).toEqual(original);
+
+  await page.getByRole("button", { name: "Развернуть во весь экран" }).click();
+  const paper = await focus.locator(".screenplay__paper").boundingBox();
+  expect(paper.width).toBe(790);
+  expect(paper.x).toBe(325);
+  expect(paper.y).toBe(84);
+  const path = page.locator(".focus-project__path");
+  await expect(path).toContainText("Проверка Typewriter");
+  const switcher = page.locator(".top-session");
+  await expect(switcher.getByRole("button", { name: "Сценарий", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await switcher.getByRole("button", { name: "Раскадровка", exact: true }).click();
+  const board = focus.getByRole("region", { name: "Раскадровка" });
+  await expect(board.getByRole("button", { name: "Добавить кадр в сцену 1" })).toBeVisible();
+  expect((await board.locator(".storyboard__scene").first().boundingBox()).width).toBe(1232);
+  await page.getByRole("button", { name: "Вернуться на канвас" }).click();
+  await expect(card).toHaveAttribute("data-layout", "split");
+});
+
 test("Beta fullscreen keeps the paper behind the dock and Typewriter", async ({ page }) => {
   await importScript(page);
   await page.getByRole("button", { name: "Развернуть во весь экран" }).click();
@@ -141,6 +171,10 @@ test("Beta fullscreen keeps the paper behind the dock and Typewriter", async ({ 
 
   for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 740 });
+    await expect(page.locator(".workbench")).toHaveAttribute("data-expanded", "true");
+    if (width > 760) await expect(page.locator(".workbench")).toHaveAttribute("data-focus-layout", "true");
+    else await expect(page.locator(".workbench")).not.toHaveAttribute("data-focus-layout");
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await expect.poll(async () => {
       const view = await focus.boundingBox();
       const scroller = await body.boundingBox();
@@ -153,8 +187,10 @@ test("Beta fullscreen keeps the paper behind the dock and Typewriter", async ({ 
     expect(formats.y + formats.height).toBeLessThan(surface.y + surface.height);
     expect(button.y + button.height).toBeLessThanOrEqual(740);
     expect(formats.x + formats.width).toBeLessThan(button.x);
-    const lastLine = await last.boundingBox();
-    expect(lastLine.y + lastLine.height).toBeLessThan(formats.y);
+    await expect.poll(async () => {
+      const lastLine = await last.boundingBox();
+      return lastLine.y + lastLine.height - formats.y;
+    }).toBeLessThan(0);
     for (const control of [dock, machine]) {
       expect(await control.evaluate((element) => {
         const bounds = element.getBoundingClientRect();

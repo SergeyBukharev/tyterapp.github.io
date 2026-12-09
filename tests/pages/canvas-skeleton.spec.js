@@ -24,6 +24,40 @@ async function seedCanvas(page, objects, scripts = []) {
   }, { items: objects, scripts });
 }
 
+test("new screenplay and note names follow their first nonempty line", async ({ page }) => {
+  await page.goto("/beta/");
+  const stage = page.getByRole("main", { name: "Рабочий холст" });
+  const title = stage.locator(".canvas__document h1");
+  await stage.getByRole("button", { name: "Добавить сценарий" }).click();
+  await expect(title).toHaveText("Untitled Draft");
+  await page.getByRole("button", { name: "Новый сценарий" }).click();
+  await expect(title).toHaveText("Untitled Draft 2");
+  const body = stage.locator(".canvas__document .screenplay__text");
+  await body.locator(".script-line__content").first().click();
+  await page.keyboard.insertText("Первый кадр");
+  await expect(title).toHaveText("Первый кадр");
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  await page.keyboard.insertText("Вторая строка");
+  await expect(title).toHaveText("Первый кадр");
+
+  const addNote = page.getByRole("button", { name: "Добавить заметку" });
+  await addNote.click();
+  await addNote.click();
+  const noteTitles = stage.getByRole("textbox", { name: "Название заметки" });
+  await expect(noteTitles.first()).toHaveValue("Untitled Draft");
+  await expect(noteTitles.nth(1)).toHaveValue("Untitled Draft 2");
+  await stage.getByRole("textbox", { name: "Текст заметки" }).nth(1).fill("\n  Монтаж фильма  \nВторая строка");
+  await expect(noteTitles.nth(1)).toHaveValue("Монтаж фильма");
+  await stage.getByRole("textbox", { name: "Текст заметки" }).nth(1).fill("  ");
+  await expect(noteTitles.nth(1)).toHaveValue("Untitled Draft 2");
+  await page.keyboard.press("Control+s");
+  await expect(page.getByText("Изменения сохранены локально.")).toBeVisible();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(title).toHaveText("Первый кадр");
+  await expect(noteTitles.nth(1)).toHaveValue("Untitled Draft 2");
+});
+
 test("inactive screenplay stays expanded and retains its full text when switching", async ({ page }) => {
   const scripts = ["first", "second"].map((id, i) => ({
     position: { x: i * 752, y: 0 },
