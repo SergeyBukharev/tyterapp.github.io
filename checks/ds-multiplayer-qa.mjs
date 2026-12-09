@@ -70,7 +70,7 @@ await check("Loading cursor and unavailable action", async (page) => {
   await expect(page.locator(".buttons-stage :disabled")).toHaveCSS("cursor", "not-allowed", timeout);
 });
 
-await check("Sidebar keyboard rail, search scope, back and Escape restore focus", async (page) => {
+await check("Sidebar keyboard rail, suggestions, grouped filters and focus restoration", async (page) => {
   await page.goto(catalog + "#sidebar", { waitUntil: "domcontentloaded" });
   const specimen = page.locator(".specimen").first();
   const search = specimen.locator('[data-tool="search"]');
@@ -81,10 +81,15 @@ await check("Sidebar keyboard rail, search scope, back and Escape restore focus"
   await page.keyboard.press("Enter");
   const input = specimen.locator(".tyter-panel input").first();
   await expect(input).toBeFocused(timeout);
+  await expect(specimen.locator(".tyter-panel__result")).toHaveCount(3, timeout);
   await input.fill("Ann");
-  await expect(specimen.locator(".tyter-panel__result")).toHaveCount(2, timeout);
+  await expect(specimen.locator(".tyter-panel__result mark")).toHaveCount(3, timeout);
   await specimen.locator(".tyter-panel__filter").click();
-  await specimen.getByRole("button", { name: "Components", exact: true }).click();
+  await expect(specimen.locator('[data-view="search-settings"]')).toBeVisible(timeout);
+  await specimen.getByRole("checkbox", { name: "All bites", exact: true }).uncheck();
+  await specimen.getByRole("checkbox", { name: "All blog categories", exact: true }).uncheck();
+  await expect(specimen.getByRole("checkbox", { name: "All search sources", exact: true })).toHaveJSProperty("indeterminate", true);
+  await page.keyboard.press("Escape");
   const result = specimen.locator(".tyter-panel__result");
   await expect(result).toHaveCount(1, timeout);
   await result.click();
@@ -95,12 +100,44 @@ await check("Sidebar keyboard rail, search scope, back and Escape restore focus"
   await expect(search).toBeFocused(timeout);
 });
 
+await check("Sidebar displays all seven Figma variants and selects variants with Ctrl", async (page) => {
+  await page.goto(catalog + "#sidebar/states", { waitUntil: "domcontentloaded" });
+  const examples = page.locator(".sidebar-states__example");
+  await expect(examples).toHaveCount(7, timeout);
+  const edit = examples.filter({ has: page.locator('[data-view="component"]') });
+  await expect(edit.getByRole("checkbox", { name: "to Anne", exact: true })).toBeChecked(timeout);
+  const variant = edit.getByRole("checkbox", { name: "by Anne", exact: true });
+  await page.keyboard.down("Control");
+  await variant.hover();
+  await page.keyboard.up("Control");
+  await expect(variant).toBeChecked(timeout);
+  await edit.getByRole("button", { name: "Delete selected variants" }).click();
+  await expect(edit.getByRole("checkbox", { name: "by Anne", exact: true })).toHaveCount(0);
+});
+
+await check("Sidebar Replace acts on a selected screenplay match", async (page) => {
+  await page.goto(catalog + "#sidebar/states", { waitUntil: "domcontentloaded" });
+  const examples = page.locator(".sidebar-states__example");
+  const search = examples.nth(4);
+  await search.locator(".tyter-panel__filter").click();
+  await search.getByRole("radio", { name: "Replace", exact: true }).check();
+  await search.locator(".tyter-panel__header button").click();
+  await expect(search.locator(".tyter-panel__result")).toHaveCount(1, timeout);
+  await search.locator(".tyter-panel__result").click();
+  await search.getByRole("textbox", { name: "Replacement text", exact: true }).fill("Jo");
+  await search.getByRole("button", { name: "Replace match", exact: true }).click();
+  await expect(search.getByText("No results")).toBeVisible(timeout);
+  await search.getByRole("textbox", { name: "Find in project..." }).fill("Jo");
+  await expect(search.locator(".tyter-panel__result")).toContainText("Jona", timeout);
+});
+
 await check("Sidebar components, description, comments and reduced motion at 390px", async (page) => {
   await page.goto(catalog + "#sidebar", { waitUntil: "domcontentloaded" });
   const specimen = page.locator(".specimen").first();
   await specimen.locator('[data-tool="components"]').tap();
   const panel = specimen.locator(".tyter-panel");
   await panel.locator('[data-entry="component-anna"]').tap();
+  await expect(panel.getByRole("checkbox", { name: "to Anne", exact: true })).toBeChecked(timeout);
   await panel.locator('[data-entry="description"]').tap();
   await panel.locator("textarea").fill("QA description");
   await panel.locator(".tyter-panel__header button").tap();
@@ -109,10 +146,17 @@ await check("Sidebar components, description, comments and reduced motion at 390
   await panel.locator(".tyter-panel__header button").tap();
   await panel.locator(".tyter-panel__header button").tap();
   await specimen.locator('[data-tool="comments"]').tap();
+  await expect(panel.locator('[data-entry="thread-anna"]')).toContainText("Sergey Buharev", timeout);
   await panel.locator('[data-entry="thread-anna"]').tap();
   await panel.locator("textarea").fill("QA comment");
   await panel.getByRole("button", { name: "Add comment", exact: true }).tap();
   await expect(panel.getByRole("log")).toContainText("QA comment", timeout);
+  await panel.locator(".tyter-panel__header button").tap();
+  await panel.getByRole("button", { name: "Resolve thread", exact: true }).tap();
+  await expect(panel.getByText("No comments yet")).toBeVisible(timeout);
+  await panel.locator(".tyter-panel__filter").tap();
+  await panel.getByRole("checkbox", { name: "Show resolved comments" }).check();
+  await expect(panel.getByText("QA comment")).toBeVisible(timeout);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 }, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" });
 
@@ -125,7 +169,7 @@ await check("Sidebar at 320px: search and filter stay within the viewport", asyn
   await rail.tap();
   const panel = sample.locator(".tyter-panel");
   await panel.locator(".tyter-panel__filter").tap();
-  await expect(panel.getByRole("button", { name: "Screenplay", exact: true })).toBeVisible(timeout);
+  await expect(panel.getByRole("checkbox", { name: "Scenes", exact: true })).toBeVisible(timeout);
   const width = await panel.boundingBox();
   assert(width.x >= 0 && width.x + width.width <= 320.5);
   if (evidence) await panel.screenshot({ path: path.join(evidence, "sidebar-320-search-filter.png") });
