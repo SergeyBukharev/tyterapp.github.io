@@ -115,6 +115,18 @@ test("batch imports reserve the complete image and video cards before reveal", a
 });
 
 test("canvas image scans in while the resource is pending and clears on load or error", async ({ page }) => {
+  await page.addInitScript(() => {
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (...args) {
+      if (this.canvas.classList.contains("canvas-load__ascii") && !window.asciiRevealGeometry) {
+        window.asciiRevealGeometry = {
+          overlay: this.canvas.getBoundingClientRect().toJSON(),
+          image: this.canvas.previousElementSibling.getBoundingClientRect().toJSON(),
+        };
+      }
+      return fillText.apply(this, args);
+    };
+  });
   await seedCanvas(page, [
     { id: "wide", type: "image", title: "Панорама", source: "./sample/platform-wide.jpg", mediaSize: { width: 1280, height: 720 }, x: -200, y: 0 },
     { id: "detail", type: "image", title: "Деталь", source: "./sample/platform-detail.jpg", mediaSize: { width: 1280, height: 720 }, x: 200, y: 0 },
@@ -161,7 +173,14 @@ test("canvas image scans in while the resource is pending and clears on load or 
   } finally {
     releaseImages();
   }
-  await expect(good.getByRole("img", { name: "Панорама" })).toBeVisible();
+  const image = good.getByRole("img", { name: "Панорама" });
+  const overlay = good.locator("canvas.canvas-load__ascii");
+  await page.waitForFunction(() => window.asciiRevealGeometry);
+  const geometry = await page.evaluate(() => window.asciiRevealGeometry);
+  expect(geometry.overlay).toEqual(geometry.image);
+  await expect(overlay).toHaveCount(0);
+  await expect(image).toHaveCSS("opacity", "1");
+  await expect(image).toHaveCSS("animation-name", "none");
   await expect(good.locator('[aria-busy="true"], .canvas-skeleton')).toHaveCount(0);
   await expect(broken.getByText("Не удалось загрузить изображение")).toBeVisible();
   await expect(broken.locator(".canvas-skeleton")).toHaveCount(0);
