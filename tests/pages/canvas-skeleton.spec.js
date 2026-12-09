@@ -51,6 +51,45 @@ test("inactive screenplay stays expanded and retains its full text when switchin
   await expect(page.locator(".canvas-script__preview")).toHaveCount(0);
 });
 
+test("dragging a playing video previews the move and commits coordinates on release", async ({ page }) => {
+  await seedCanvas(page, [{
+    id: "video", type: "video", title: "Клип", source: "./sample/platform-sequence.mp4",
+    mediaSize: { width: 960, height: 540 }, x: 0, y: 0,
+  }]);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const clip = page.getByRole("region", { name: "Клип" });
+  const video = clip.locator("video");
+  await video.evaluate(async (element) => {
+    element.muted = true;
+    element.loop = true;
+    await element.play();
+    window.draggedVideo = element;
+    window.videoReloads = 0;
+    element.addEventListener("loadstart", () => window.videoReloads++);
+  });
+  const before = await clip.boundingBox();
+  const header = await clip.locator(".canvas-object__header").boundingBox();
+  const start = { x: header.x + 44, y: header.y + header.height / 2 };
+  const offset = async () => {
+    const box = await clip.boundingBox();
+    return [Math.round(box.x - before.x), Math.round(box.y - before.y)];
+  };
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(start.x + 74, start.y + 46, { steps: 6 });
+  await expect.poll(offset).toEqual([74, 46]);
+  await expect(clip).toHaveCSS("--object-x", "0px");
+  await expect(clip).toHaveCSS("--object-y", "0px");
+  await expect(clip).not.toHaveCSS("transform", "none");
+  await page.mouse.up();
+  await expect(clip).toHaveCSS("--object-x", "74px");
+  await expect(clip).toHaveCSS("--object-y", "46px");
+  await expect(clip).toHaveCSS("transform", "none");
+  await expect.poll(offset).toEqual([74, 46]);
+  expect(await video.evaluate((element) =>
+    element === window.draggedVideo && !element.paused && window.videoReloads === 0)).toBe(true);
+});
+
 test("a stored video keeps the same canvas geometry when its frame appears", async ({ page }) => {
   await seedCanvas(page, [{
     id: "video", type: "video", title: "Клип", source: "./sample/platform-sequence.mp4",

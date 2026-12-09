@@ -528,8 +528,13 @@ test("Beta moves a selected screenplay and note together at 50% zoom", async ({ 
   await page.mouse.down();
   await page.mouse.move(handle.x + 80, handle.y + handle.height / 2 + 44, { steps: 5 });
   await expect.poll(positions, { timeout: 2500 }).toEqual([[72, 44], [72, 44], [0, 0]]);
+  await expect(script).not.toHaveCSS("transform", "none");
+  await expect(note).not.toHaveCSS("transform", "none");
+  await expect(stationary).toHaveCSS("transform", "none");
   await page.mouse.up();
   await expect.poll(positions).toEqual([[72, 44], [72, 44], [0, 0]]);
+  await expect(script).toHaveCSS("transform", "none");
+  await expect(note).toHaveCSS("transform", "none");
   await expect(stage.locator("[data-canvas-selected]")).toHaveCount(2);
 
   const shiftedHandle = await script.locator(".editor-deck__header h1").boundingBox();
