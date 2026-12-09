@@ -709,10 +709,15 @@ test("film history is discoverable and reads as one chronological article", asyn
     ["1942", /Хеди Ламарр между кино и радиосвязью/, /Hedy Lamarr on screen and on the airwaves/],
     ["1944", /Появляется «Золотой глобус»/, /The Golden Globes begin/],
     ["1946", /первый Каннский кинофестиваль/, /first Cannes Film Festival opens/],
+    ["1952", /OXO переносит/, /OXO puts/],
     ["1957", /12 разгневанных мужчин/, /12 Angry Men/],
+    ["1958", /Tennis for Two на осциллографе/, /Tennis for Two on an oscilloscope/],
+    ["1962", /Spacewar! превращает/, /Spacewar! turns/],
     ["1964", /Билл Пит/, /Bill Peet/],
     ["1981", /первую «Золотую малину»/, /first Golden Raspberry Awards/],
     ["1986", /Иллюзия убийства/, /F\/X/],
+    ["1990-е", /Зелёный экран входит/, /Green screen takes hold/, "1990s"],
+    ["2005", /«Город грехов» снимают/, /Sin City builds/],
     ["2014", /Киноакадемия выпускает ACES 1\.0/, /The Academy releases ACES 1\.0/],
     ["2023", /Нифариус/, /Nefarious/],
     ["2024", /Тонстудия «Мосфильма» оцифровывает фонотеку/, /Mosfilm digitizes its sound archive/],
@@ -785,9 +790,9 @@ test("film history is discoverable and reads as one chronological article", asyn
   await expect(entries.nth(1)).toContainText("Theater at Epidaurus");
   await expect(entries.nth(2)).toContainText("York Mystery Plays");
   await expect(entries.nth(3)).toContainText("Shakespeare’s Globe Theatre");
-  for (const [year, , title] of editorialEntries) {
+  for (const [year, , title, enYear = year] of editorialEntries) {
     const entry = entries.filter({ has: page.getByRole("heading", { name: title }) });
-    await expect(entry.locator(".cinema-timeline__date")).toHaveText(year);
+    await expect(entry.locator(".cinema-timeline__date")).toHaveText(enYear);
   }
 });
 
