@@ -476,6 +476,107 @@ test("Beta selects multiple canvas objects with a left-button marquee", async ({
   await expect(stage.locator("[data-canvas-selected]")).toHaveCount(0);
 });
 
+test("Beta moves a selected screenplay and note together at 50% zoom", async ({ page }) => {
+  await page.route("**/beta/", (route) => route.fulfill({ contentType: "text/html", body: "<title>Seed canvas</title>" }), { times: 1 });
+  await page.goto("/beta/");
+  await page.evaluate(async (content) => {
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open("tyter-editor-example", 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("workspace");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const canvas = {
+      id: "group-drag", title: "Перемещение", activeId: "script",
+      scripts: [{ position: { x: -100, y: 0 }, document: { id: "script", title: "Сценарий для группы", content } }],
+      objects: [
+        { id: "selected", type: "note", title: "Переносимая заметка", text: "", x: 665, y: 80 },
+        { id: "stationary", type: "note", title: "Неподвижная заметка", text: "", x: 665, y: 540 },
+      ],
+    };
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("workspace", "readwrite");
+      tx.objectStore("workspace").put({ activeCanvasId: canvas.id, canvases: [canvas] }, "beta");
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  }, { type: "doc", content: [header("scene", "НАТ. ПЛОЩАДЬ — ДЕНЬ")] });
+  await page.reload();
+  const stage = page.getByRole("main", { name: "Рабочий холст" });
+  const script = stage.locator('[data-canvas-item="script:script"]');
+  const note = stage.getByRole("region", { name: "Переносимая заметка" });
+  const stationary = stage.getByRole("region", { name: "Неподвижная заметка" });
+  for (let i = 0; i < 5; i++) await page.getByRole("button", { name: "Уменьшить масштаб (−)" }).click();
+  await expect(page.locator(".viewport-controls__scale")).toHaveText(/^50%/);
+
+  const cards = [script, note, stationary];
+  const original = await Promise.all(cards.map((card) => card.boundingBox()));
+  await page.mouse.move(original[0].x - 12, original[0].y - 12);
+  await page.mouse.down();
+  await page.mouse.move(original[1].x + original[1].width + 12, original[1].y + original[1].height + 12, { steps: 6 });
+  await page.mouse.up();
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(2);
+  await expect(stationary).not.toHaveAttribute("data-canvas-selected");
+
+  const positions = async () => Promise.all(cards.map(async (card, index) => {
+    const box = await card.boundingBox();
+    return [Math.round(box.x - original[index].x), Math.round(box.y - original[index].y)];
+  }));
+  const handle = await note.locator(".canvas-object__header").boundingBox();
+  await page.mouse.move(handle.x + 8, handle.y + handle.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(handle.x + 80, handle.y + handle.height / 2 + 44, { steps: 5 });
+  await expect.poll(positions, { timeout: 2500 }).toEqual([[72, 44], [72, 44], [0, 0]]);
+  await page.mouse.up();
+  await expect.poll(positions).toEqual([[72, 44], [72, 44], [0, 0]]);
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(2);
+
+  const shiftedHandle = await script.locator(".editor-deck__header h1").boundingBox();
+  const x = shiftedHandle.x + 10, y = shiftedHandle.y + shiftedHandle.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 40, y + 36, { steps: 3 });
+  await expect.poll(positions).toEqual([[112, 80], [112, 80], [0, 0]]);
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect.poll(positions).toEqual([[72, 44], [72, 44], [0, 0]]);
+
+  await expect.poll(() => page.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open("tyter-editor-example", 1);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const workspace = await new Promise((resolve, reject) => {
+      const request = db.transaction("workspace").objectStore("workspace").get("beta");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    db.close();
+    const canvas = workspace.canvases[0];
+    return [canvas.scripts[0].position, ...canvas.objects.map(({ x, y }) => ({ x, y }))];
+  })).toEqual([{ x: 44, y: 88 }, { x: 809, y: 168 }, { x: 665, y: 540 }]);
+
+  const text = note.getByRole("textbox", { name: "Текст заметки" });
+  await text.fill("Текст заметки");
+  await text.press("Control+a");
+  await expect.poll(() => text.evaluate((node) => node.value.slice(node.selectionStart, node.selectionEnd)))
+    .toBe("Текст заметки");
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(2);
+
+  const editor = script.locator('[contenteditable="true"]');
+  await editor.press("Control+a");
+  await expect.poll(() => editor.evaluate((node) => node.contains(window.getSelection().anchorNode))).toBe(true);
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(2);
+
+  await stage.focus();
+  await page.keyboard.press("Control+a");
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(3);
+  await page.keyboard.press("Escape");
+  await expect(stage.locator("[data-canvas-selected]")).toHaveCount(0);
+});
+
 test("multiplayer Pro shows the scene label and Free has no storyboard", async ({ page }) => {
   await importScript(page, "/ds/multiplayer/pro/", "pro");
   const board = page.getByRole("region", { name: "Раскадровка" });
