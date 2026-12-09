@@ -322,7 +322,7 @@ test("audio artwork and YouTube cover drag while their play controls still respo
   await page.reload({ waitUntil: "domcontentloaded" });
   const sound = page.getByRole("region", { name: "Звук" });
   const clip = page.getByRole("region", { name: "YouTube" });
-  const play = clip.getByRole("button", { name: "Воспроизвести видео YouTube" });
+  const play = clip.getByRole("link", { name: "Смотреть на YouTube в новой вкладке" });
 
   for (const surface of [sound.locator(".canvas-audio__record"), play]) {
     await expect(surface).toBeVisible();
@@ -336,13 +336,70 @@ test("audio artwork and YouTube cover drag while their play controls still respo
   await expect(sound).toHaveCSS("--object-x", "-200px");
   await expect(clip).toHaveCSS("--object-x", "280px");
   await expect(play).toBeVisible();
-  await play.click();
+  expect(page.context().pages()).toHaveLength(1);
+  await clip.getByRole("button", { name: "Смотреть на холсте" }).click();
   await expect(clip.locator("iframe")).toBeVisible();
 
   await sound.locator("audio").evaluate((element) => { element.loop = true; });
   await sound.getByRole("button", { name: "Воспроизвести аудио" }).click();
   await expect(sound.getByRole("button", { name: "Пауза" })).toBeVisible();
   await expect(sound).toHaveCSS("--object-x", "-200px");
+});
+
+test("YouTube cards save the official title and Play opens the signed-in site", async ({ page, context }) => {
+  const id = "abcdefghijk";
+  const title = "Название из YouTube";
+  const watchUrl = "https://www.youtube.com/watch?v=" + id + "&t=90";
+  let requests = 0;
+  await context.route("https://www.youtube.com/oembed?**", async (route) => {
+    const endpoint = new URL(route.request().url());
+    expect(endpoint.searchParams.get("url")).toBe("https://www.youtube.com/watch?v=" + id);
+    requests++;
+    await route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { title, html: "<iframe>unused</iframe>" } });
+  });
+  await context.route("https://www.youtube.com/watch?**", route => route.fulfill({ body: "YouTube watch page" }));
+  await context.route("https://i.ytimg.com/**", route => route.abort());
+  await seedCanvas(page, [{ id: "clip", type: "video", title: "Видео YouTube", source: "https://youtu.be/" + id + "?t=90", x: 0, y: 0 }]);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const card = page.getByRole("region", { name: title });
+  await expect(card.getByText(title)).toBeVisible();
+  const [watch] = await Promise.all([
+    context.waitForEvent("page"),
+    card.getByRole("link", { name: "Смотреть на YouTube в новой вкладке" }).click(),
+  ]);
+  await expect(watch).toHaveURL(watchUrl);
+  await watch.close();
+  await expect(card.locator("iframe")).toHaveCount(0);
+  await page.keyboard.press("Control+s");
+  await expect(page.getByText("Изменения сохранены локально.")).toBeVisible();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(card.getByText(title)).toBeVisible();
+  expect(requests).toBe(1);
+});
+
+test("Beta zooms down to 5% from the keyboard and toolbar", async ({ page }) => {
+  await page.goto("/beta/");
+  const stage = page.getByRole("main", { name: "Рабочий холст" });
+  await stage.getByRole("button", { name: "Добавить сценарий" }).waitFor();
+  const scale = page.locator(".viewport-controls__scale");
+  const zoomOut = page.getByRole("button", { name: "Уменьшить масштаб (−)" });
+  await stage.focus();
+  for (let i = 0; i < 12; i++) await page.keyboard.press("-");
+  await expect(scale).toHaveText(/^5%/);
+  await expect(zoomOut).toBeDisabled();
+  await page.getByRole("button", { name: "Увеличить масштаб (+)" }).click();
+  await expect(scale).toHaveText(/^10%/);
+  await zoomOut.click();
+  await expect(scale).toHaveText(/^5%/);
+  await page.mouse.move(1200, 610);
+  await page.keyboard.down("Control");
+  await page.mouse.wheel(0, -120);
+  await expect(scale).toHaveText(/^10%/);
+  await page.mouse.wheel(0, 120);
+  await page.keyboard.up("Control");
+  await expect(scale).toHaveText(/^5%/);
+  await scale.click();
+  await expect(scale).toHaveText(/^100%/);
 });
 
 test("a stored video reveals ASCII from its first decoded frame without resizing", async ({ page }) => {
