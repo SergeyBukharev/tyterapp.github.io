@@ -140,14 +140,23 @@ test("canvas image scans in while the resource is pending and clears on load or 
     await expect(loader).toHaveAttribute("aria-hidden", "true");
     await expect(good.locator('[aria-busy="true"]')).toBeVisible();
     await expect(broken.locator(".canvas-skeleton")).toBeVisible();
-    await expect.poll(() => loader.evaluate((element) =>
-      getComputedStyle(element, "::after").animationName,
-    )).toBe("canvas-skeleton-scan");
+    const glyphs = loader.locator(".canvas-skeleton__glyphs");
+    await expect(glyphs).toHaveCSS("background-clip", "text");
+    await expect(glyphs).toHaveCSS("background-image", /linear-gradient/);
+    await expect(glyphs).toHaveCSS("animation-name", "canvas-skeleton-scan");
+    expect(await loader.evaluate((element) => getComputedStyle(element, "::after").content)).toBe("none");
+    expect(await glyphs.evaluate((element) => {
+      const scan = element.getAnimations().find((animation) => animation.animationName === "canvas-skeleton-scan");
+      scan.pause();
+      scan.currentTime = 300;
+      const first = getComputedStyle(element).backgroundPosition;
+      scan.currentTime = 1000;
+      return getComputedStyle(element).backgroundPosition !== first;
+    })).toBe(true);
 
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect.poll(() => loader.evaluate((element) =>
-      getComputedStyle(element, "::after").animationName,
-    )).toBe("none");
+    await expect(glyphs).toHaveCSS("animation-name", "none");
+    await expect(glyphs).toHaveCSS("background-image", "none");
     await page.emulateMedia({ reducedMotion: "no-preference" });
   } finally {
     releaseImages();
