@@ -1,9 +1,10 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
-async function seedCanvas(page, objects) {
+async function seedCanvas(page, objects, scripts = []) {
   await page.route("**/beta/", route => route.fulfill({ contentType: "text/html", body: "<title>Seed workspace</title>" }), { times: 1 });
   await page.goto("/beta/");
-  await page.evaluate(async (items) => {
+  await page.evaluate(async ({ items, scripts }) => {
     const db = await new Promise((resolve, reject) => {
       const request = indexedDB.open("tyter-editor-example", 1);
       request.onupgradeneeded = () => request.result.createObjectStore("workspace");
@@ -16,17 +17,107 @@ async function seedCanvas(page, objects) {
       transaction.onabort = () => reject(transaction.error);
       transaction.objectStore("workspace").put({
         activeCanvasId: "test-canvas",
-        canvases: [{ id: "test-canvas", title: "Медиа", activeId: null, scripts: [], objects: items }],
+        canvases: [{ id: "test-canvas", title: "Медиа", activeId: scripts.at(-1)?.document.id ?? null, scripts, objects: items }],
       }, "beta");
     });
     db.close();
-  }, objects);
+  }, { items: objects, scripts });
 }
+
+test("inactive screenplay stays expanded and retains its full text when switching", async ({ page }) => {
+  const scripts = ["first", "second"].map((id, i) => ({
+    position: { x: i * 752, y: 0 },
+    document: {
+      id, title: id, content: {
+        type: "doc", content: Array.from({ length: 20 }, (_, n) => ({
+          type: "paragraph", attrs: { blockId: id + n, format: n === 0 ? "scene" : "action" },
+          content: [{ type: "text", text: id + " line " + n }],
+        })),
+      },
+    },
+  }));
+  await seedCanvas(page, [], scripts);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const card = (id) => page.locator('[data-canvas-item="script:' + id + '"]');
+  const first = card("first"), second = card("second");
+  await expect(first.locator(".screenplay__body")).toContainText("first line 19");
+  const firstBox = await first.boundingBox(), secondBox = await second.boundingBox();
+  expect(firstBox.height).toBe(secondBox.height);
+  expect(firstBox.x + firstBox.width).toBeLessThanOrEqual(secondBox.x);
+  await page.getByRole("button", { name: "Открыть сценарий first" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(first.locator('[contenteditable="true"]')).toBeAttached();
+  await expect(second.locator(".screenplay__body")).toContainText("second line 19");
+  await expect(page.locator(".canvas-script__preview")).toHaveCount(0);
+});
+
+test("a stored video keeps the same canvas geometry when its frame appears", async ({ page }) => {
+  await seedCanvas(page, [{
+    id: "video", type: "video", title: "Клип", source: "./sample/platform-sequence.mp4",
+    mediaSize: { width: 3, height: 2 }, x: 0, y: 0,
+  }]);
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  await page.route("**/sample/platform-sequence.mp4", async (route) => {
+    await pending;
+    await route.continue();
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const card = page.getByRole("region", { name: "Клип" });
+  let box;
+  try {
+    const skeleton = card.locator(".canvas-skeleton");
+    await expect(skeleton).toBeVisible();
+    await expect.poll(async () => {
+      const current = await skeleton.boundingBox();
+      return Math.abs(current.height - current.width * 2 / 3);
+    }).toBeLessThan(1);
+    box = await skeleton.boundingBox();
+  } finally {
+    release();
+  }
+  await expect(card.locator("video")).toBeVisible();
+  const frame = await card.locator("video").boundingBox();
+  expect(frame).toEqual(box);
+});
+
+test("batch imports reserve the complete image and video cards before reveal", async ({ page }) => {
+  await page.addInitScript(() => {
+    const originalRead = FileReader.prototype.readAsDataURL;
+    FileReader.prototype.readAsDataURL = function (file) {
+      if (file.type === "video/mp4") {
+        window.releaseClip = () => originalRead.call(this, file);
+        return;
+      }
+      originalRead.call(this, file);
+    };
+  });
+  await page.goto("/beta/");
+  await expect(page.locator(".project-switcher__trigger")).toBeEnabled();
+  const path = (file) => new URL("../../public/ds/multiplayer/sample/" + file, import.meta.url);
+  await page.getByLabel("Выберите файлы для проекта").setInputFiles([
+    { name: "frame.jpg", mimeType: "image/jpeg", buffer: await readFile(path("platform-wide.jpg")) },
+    { name: "clip.mp4", mimeType: "video/mp4", buffer: await readFile(path("platform-sequence.mp4")) },
+  ]);
+  await page.waitForFunction(() => typeof window.releaseClip === "function");
+  const pending = page.locator(".canvas-object--pending");
+  await expect(pending).toHaveCount(2);
+  await expect(pending.locator(".canvas-skeleton")).toHaveCount(2);
+  const first = await pending.filter({ hasText: "frame.jpg" }).boundingBox();
+  const second = await pending.filter({ hasText: "clip.mp4" }).boundingBox();
+  await page.evaluate(() => window.releaseClip());
+  const image = page.getByRole("region", { name: "frame.jpg" });
+  const video = page.getByRole("region", { name: "clip.mp4" });
+  await expect(image.getByRole("img")).toBeVisible();
+  await expect(video.locator("video")).toBeVisible();
+  expect(await image.boundingBox()).toEqual(first);
+  expect(await video.boundingBox()).toEqual(second);
+});
 
 test("canvas image scans in while the resource is pending and clears on load or error", async ({ page }) => {
   await seedCanvas(page, [
-    { id: "wide", type: "image", title: "Панорама", source: "./sample/platform-wide.jpg", x: -200, y: 0 },
-    { id: "detail", type: "image", title: "Деталь", source: "./sample/platform-detail.jpg", x: 200, y: 0 },
+    { id: "wide", type: "image", title: "Панорама", source: "./sample/platform-wide.jpg", mediaSize: { width: 1280, height: 720 }, x: -200, y: 0 },
+    { id: "detail", type: "image", title: "Деталь", source: "./sample/platform-detail.jpg", mediaSize: { width: 1280, height: 720 }, x: 200, y: 0 },
   ]);
 
   let releaseImages;
@@ -132,10 +223,12 @@ test("a portrait image reserves the size of its final canvas card while importin
   }, { timeout: 3500 }).toBeLessThan(2);
 
   const pending = await placeholder.boundingBox();
+  const pendingCard = await page.locator(".canvas-object--pending").boundingBox();
   await page.evaluate(() => window.releasePortrait());
   const image = page.getByRole("img", { name: "portrait.png" });
   await expect(image).toBeVisible();
   const ready = await image.boundingBox();
   expect(Math.abs(ready.height - pending.height)).toBeLessThan(2);
   expect(Math.abs(ready.width - pending.width)).toBeLessThan(2);
+  expect(await page.getByRole("region", { name: "portrait.png" }).boundingBox()).toEqual(pendingCard);
 });
