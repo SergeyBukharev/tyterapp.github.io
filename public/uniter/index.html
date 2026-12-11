@@ -366,7 +366,7 @@ body.watch-active .shell{padding-bottom:calc(84px + env(safe-area-inset-bottom))
  .exp-head-actions,.exp-editor-top,.exp-actions{flex-wrap:wrap;max-width:100%}.exp-card{padding:12px}.exp-card button{white-space:normal}.nmt-intro{padding:16px}.nmt-card{padding:12px}.nmt-card-top strong{overflow-wrap:anywhere}.chartbox{min-height:230px}.chartbox #chart{max-width:100%;}
  .project-dialog,.project-paywall{max-width:calc(100vw - 24px)}.paywall-content{padding:22px}.menu{max-width:calc(100vw - 24px)}
 }
-@media(max-width:360px){body>header .brand{font-size:12px}.actions{gap:2px}.actions .iconbtn{width:26px}.actions .export-btn{padding-inline:6px}.history-menu{right:-70px;max-width:calc(100vw - 20px)}.paywall-content{padding:18px}.project-dialog form{padding:16px}}
+@media(max-width:360px){body>header .brand{font-size:12px}.paywall-content{padding:18px}.project-dialog form{padding:16px}}
 @media print{#financeMetrics,#nmtWorkspace>.nmt-metrics,#financeMetrics.rail-ready,#nmtWorkspace>.nmt-metrics.rail-ready{position:static;height:auto!important;margin-bottom:0!important;overflow:visible;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;--compact:0!important}}
 </style>
 <style id="v38-brand-motion">
@@ -678,10 +678,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 @media screen {
   :root {
     color-scheme: dark;
-    --bg: #111111;
-    --panel: #1a1b1d;
-    --sub: #222222;
-    --line: #ffffff26;
+    --bg: #121212;
+    --panel: #1d1d1f;
+    --sub: #27272a;
+    --line: #ffffff1c;
     --fg: #ffffff;
     --muted: #c4c5c8;
     --blue: #434fff;
@@ -690,7 +690,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
     --uniter-focus: #8992ff;
     --uniter-hover: #333333;
     --uniter-active: #282b63;
-    --uniter-control-radius: 12px;
+    --uniter-control-radius: 10px;
+    --uniter-elevation: 0 2px 3px #0002, 0 6px 18px #0002, inset 0 1px #ffffff08;
+    --uniter-track: #121214;
+    --uniter-thumb: #3b3b40;
     --uniter-panel-radius: 20px;
     --uniter-control-shadow: inset 0 -2px 4px #0006;
     --uniter-font: Manrope, system-ui, sans-serif;
@@ -979,6 +982,70 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 .product-switch__option > svg { flex: none; }
 .product-switch__option:focus-visible { outline-offset: -2px; }
 
+/* Shared dashboard surfaces and toolbar. */
+@media screen {
+  body > header { align-items: center; flex-wrap: nowrap; }
+  .actions { --action-size: 36px; --action-gap: 5px; gap: var(--action-gap); }
+  .actions > *, .actions .iconbtn, .actions #exportToggle { flex: none; }
+  .actions .iconbtn, .actions #exportToggle, .uniter-guide {
+    height: var(--action-size); min-height: var(--action-size); display: inline-flex;
+    align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 650;
+  }
+  .actions .iconbtn, .actions #historyToggle { width: var(--action-size); padding: 0; }
+  .actions .iconbtn:not(:disabled):hover, .uniter-guide:hover { background: var(--uniter-hover); color: var(--fg); }
+  .uniter-guide {
+    text-decoration: none; padding-inline: 11px; border-radius: var(--uniter-control-radius); color: var(--muted);
+  }
+  .actions .export-icon { display: none; }
+  .actions .menu { max-height: min(380px, 78dvh); overflow-y: auto; }
+  .actions .menu button { height: auto; overflow-wrap: anywhere; }
+  .actions .iconbtn svg { flex-shrink: 0; }
+  .side .nav, .panel, .lab-card, .metric, .nmt-funnel__report, .nmt-funnel__editor, .nmt-funnel__settings-content {
+    box-shadow: var(--uniter-elevation);
+  }
+  .side .nav { background: var(--panel); padding: 7px; border-radius: var(--uniter-panel-radius); gap: 3px; }
+  .side .nav a { font-weight: 550; border-radius: 12px; color: var(--muted); }
+  .side .nav a.active:not(.experiment-banner) { background: var(--uniter-thumb); color: white; box-shadow: 0 2px 4px #0003, inset 0 1px #ffffff10; }
+  .side .nav a.active .nav-icon { color: #b9bdff; }
+  .metric .name, .lab-card .lab-stat-label { color: var(--muted); font-weight: 550; }
+  .metric .val { font-weight: 700; letter-spacing: -.04em; }
+  .metric .desc { font-size: 12px; color: #aaaab4; }
+  #financeMetrics .metric .name { display: flex; align-items: center; gap: 8px; }
+  .metric .name svg {
+    flex: none; width: 24px; height: 24px; padding: 4px; border-radius: 7px; background: #ffffff0c;
+    fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .tabs, #expFilters { background: var(--uniter-track); padding: 4px; border-radius: 14px; }
+  .tabs button:not(.experiment-banner), #expFilters button:not(.experiment-banner) { background: transparent; border: 0; color: var(--muted); }
+  .tabs button.active:not(.experiment-banner), #expFilters button.active:not(.experiment-banner) {
+    color: white; background: var(--uniter-thumb); box-shadow: 0 2px 4px #0003, inset 0 1px #ffffff12;
+  }
+  .panel-head { font-weight: 650; }
+}
+@media screen and (max-width: 720px) {
+  .hero .tabs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 2px; }
+  .hero .tabs button { min-height: 42px; padding-inline: 3px; font-size: clamp(11px,3vw,13px); }
+  .hero .tabs button[data-scenario="base"] { padding-inline: 10px; }
+  .side .nav { scroll-snap-type: x proximity; }
+  .side .nav a { scroll-snap-align: start; min-height: 44px; }
+}
+@media screen and (max-width: 540px) {
+  body > header { padding: 7px max(8px,env(safe-area-inset-right)) 7px max(8px,env(safe-area-inset-left)); gap: 3px; }
+  body > header .actions { --action-size: clamp(40px,12vw,44px); --action-gap: clamp(3px,1vw,6px); }
+  body > header #brandHome { min-width: 40px; min-height: 44px; justify-content: center; }
+  .actions #exportToggle, .actions .uniter-guide { width: var(--action-size); padding: 0; }
+  .actions .uniter-guide span, .actions #exportToggle :is(span,.export-chevron) { display: none; }
+  .actions #exportToggle .export-icon { display: block; width: 20px; height: 20px; }
+  .actions #historyMenu { right: calc(-2 * (var(--action-size) + var(--action-gap))); max-width: calc(100vw - 20px); }
+  .actions > .iconbtn, .actions #historyToggle { border-color: transparent; background: transparent; }
+  .actions .iconbtn svg, .actions .uniter-guide svg { width: 19px; height: 19px; }
+  .actions .menu button { min-height: 44px; }
+  .metric .name svg { display: none; }
+}
+@media screen and (max-width: 399px) {
+  body > header #brandHome span { display: none; }
+}
+
 /* Sales funnel — standalone project workspace. */
 #overview.funnel-workspace > :not(#nmtFunnel) { display: none !important; }
 .nmt-funnel {
@@ -1011,10 +1078,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 }
 .nmt-funnel__modes::before, .nmt-funnel__layouts::before {
   content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 6px);
-  background: var(--blue); border-radius: 10px; z-index: -1; box-shadow: var(--uniter-control-shadow);
+  border-radius: 10px; z-index: -1;
   transition: transform .32s var(--funnel-ease);
 }
-.nmt-funnel__layouts::before { background: var(--uniter-hover); box-shadow: none; }
+.nmt-funnel__modes::before, .nmt-funnel__layouts::before {
+  background: var(--uniter-thumb); box-shadow: 0 2px 5px #0004, inset 0 1px #ffffff12;
+}
+.nmt-funnel__modes { background: var(--uniter-track); }
+.nmt-funnel__layout-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.nmt-funnel__help { display: inline-block; color: #bbc2ff; text-underline-offset: 3px; }
+.nmt-funnel__badge { display: block; color: #c3c9ff; font-weight: 500; font-size: 11px; }
+.nmt-funnel__report { scroll-margin-top: 76px; }
+.nmt-funnel__editor .nmt-funnel__note { text-wrap: pretty; }
+.nmt-funnel__settings-content { scroll-margin-top: 76px; }
 .nmt-funnel :is(.nmt-funnel__modes, .nmt-funnel__layouts):has(:last-child[aria-pressed="true"])::before { transform: translateX(calc(100% + 4px)); }
 .nmt-funnel :is(.nmt-funnel__modes, .nmt-funnel__layouts, .nmt-funnel__stage-actions) button,
 .nmt-funnel .nmt-funnel__example, .nmt-funnel .nmt-funnel__jump {
@@ -1025,8 +1101,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 .nmt-funnel__layouts { background: var(--bg); flex: none; border-radius: 13px; }
 .nmt-funnel__layouts button { width: 36px; height: 32px; padding: 7px; display: grid; place-items: center; }
 .nmt-funnel__layouts svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.nmt-funnel__toolbar { display: grid; grid-template-columns: minmax(0,300px) auto 1fr; gap: 8px; align-items: center; }
-.nmt-funnel__scope { width: 100%; text-overflow: ellipsis; }
+.nmt-funnel-link { margin-left: auto; font-size: 13px; color: #b6bcff; text-underline-offset: 3px; }
+.nmt-funnel__groups, .nmt-funnel__config { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; align-content: start; }
+.nmt-funnel__toolbar { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 8px; align-items: center; }
+.nmt-funnel__toolbar h2 { margin-bottom: 3px; font-size: 16px; }
+.nmt-funnel__new, .nmt-funnel__actions { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+.nmt-funnel__new { background: var(--panel); padding: 14px; border-radius: 16px; }
+.nmt-funnel__new label { flex: 1 1 235px; min-width: 0; }
+.nmt-funnel__new input, .nmt-funnel__config input { width: 100%; }
+.nmt-funnel__segments {
+  position: relative; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr));
+  max-height: 242px; overflow: auto; scrollbar-width: thin; overscroll-behavior: contain;
+}
+.nmt-funnel__segments:empty { display: none; }
+.nmt-funnel__segments:has(:only-child) { max-width: 345px; }
+.nmt-funnel__segments:has(:only-child) .nmt-funnel__segment { min-height: 60px; }
+.nmt-funnel .nmt-funnel__segment {
+  display: grid; align-content: center; gap: 3px; min-width: 0; height: auto; min-height: 70px;
+  padding: 10px 14px; text-align: left; color: var(--fg); white-space: normal; overflow-wrap: anywhere;
+  border: 1px solid var(--funnel-edge); background: var(--panel); box-shadow: none; border-radius: 14px;
+  transition: border-color .2s, background .2s;
+}
+.nmt-funnel .nmt-funnel__segment:focus-visible { outline-offset: -3px; }
+.nmt-funnel__segment strong { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.nmt-funnel__segment small { font-size: 12px; font-weight: 500; color: var(--funnel-muted); }
+.nmt-funnel .nmt-funnel__segment:hover { background: var(--uniter-hover); }
+.nmt-funnel .nmt-funnel__segment[aria-pressed="true"] { background: var(--uniter-active); border-color: #727cff; }
+.nmt-funnel__segment[aria-pressed="true"] small { color: #c7cbff; }
+.nmt-funnel__segment[aria-pressed="true"] strong::after {
+  content: ""; flex: none; margin-left: auto; margin-right: 3px; width: 5px; height: 10px;
+  border: solid #bdc4ff; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px);
+}
+.nmt-funnel__segment[data-scope="all"] strong::before { content: "∑"; color: #b6bcff; }
+.nmt-funnel__caption { min-width: 0; overflow-wrap: anywhere; }
 .nmt-funnel__title { display: flex; align-items: center; gap: 10px; }
 .nmt-funnel__home { display: none; }
 .nmt-funnel__editor-head { min-height: 32px; }
@@ -1041,10 +1148,14 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
 .nmt-funnel__settings-toggle::-webkit-details-marker { display: none; }
 .nmt-funnel__toolbar .nmt-funnel__settings-toggle { justify-self: end; background: transparent; }
 .nmt-funnel__toolbar .nmt-funnel__settings-toggle:is(:hover,[aria-expanded="true"]), .nmt-funnel .nmt-funnel__button:hover { background: var(--uniter-hover); }
+.nmt-funnel .nmt-funnel__button.primary { background: var(--blue); color: white; }
+.nmt-funnel .nmt-funnel__button.primary:hover { filter: brightness(1.12); }
 .nmt-funnel__settings-content {
-  grid-column: 1 / -1; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr));
-  background: var(--panel); padding: 16px; border-radius: 16px;
+  display: grid; gap: 24px; grid-template-columns: minmax(0,.7fr) minmax(0,1fr);
+  background: var(--panel); padding: 18px; border-radius: var(--uniter-panel-radius);
 }
+.nmt-funnel__definition { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 8px; }
+.nmt-funnel__config .nmt-funnel__actions { justify-content: space-between; }
 .nmt-funnel__workbench { display: grid; align-items: start; grid-template-columns: minmax(0,1fr); gap: 16px; }
 .nmt-funnel__report, .nmt-funnel__editor, .nmt-funnel__settings {
   min-width: 0; background: var(--panel); border: 1px solid var(--funnel-edge);
@@ -1109,13 +1220,15 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
   background: linear-gradient(100deg,color-mix(in srgb,currentColor 64%,var(--blue)),currentColor);
   transition: width .44s var(--funnel-ease);
 }
-.nmt-funnel__editor { container: editor / inline-size; display: grid; gap: 16px; }
+.nmt-funnel__editor { grid-template-columns: minmax(0,1fr); display: grid; gap: 16px; }
 .nmt-funnel .nmt-funnel__example { color: #b6bcff; padding: 4px 0; font-size: 13px; min-height: 32px; }
 .nmt-funnel__editor-list { display: grid; gap: 10px; }
 .nmt-funnel__editor-stage {
-  display: grid; align-items: center; grid-template-columns: auto minmax(0,1fr) auto;
-  gap: 8px; padding-block: 4px;
+  display: grid; align-items: center; grid-template-columns: auto minmax(0,1fr) clamp(112px,40%,174px);
+  gap: 9px; padding-block: 4px;
 }
+.nmt-funnel__editor-stage label { font-size: 14px; font-weight: 600; color: var(--fg); overflow-wrap: anywhere; cursor: text; }
+.nmt-funnel__editor-stage[data-invalid] label { color: var(--red); }
 .nmt-funnel__order {
   display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
   color: color-mix(in srgb,var(--stage-color) 70%,white);
@@ -1123,18 +1236,39 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
   font-size: 12px; font-weight: 700; transition: color .25s, background .25s;
 }
 .nmt-funnel__editor-stage:is(.is-linked,:focus-within) .nmt-funnel__order { background: var(--stage-color); color: var(--bg); }
-.nmt-funnel__stage-fields { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr) minmax(110px,.73fr); gap: 6px; }
-.nmt-funnel__stage-fields:not(:has(.nmt-funnel__value)) { grid-template-columns: minmax(0,1fr); }
+.nmt-funnel__sum { border-bottom: 1px solid var(--funnel-edge); font-size: 14px; }
+.nmt-funnel__sum summary, .nmt-funnel .nmt-funnel__source {
+  display: grid; align-items: center; column-gap: 10px; overflow-wrap: anywhere; font-weight: 600; cursor: pointer;
+}
+.nmt-funnel__sum summary {
+  list-style: none; grid-template-columns: auto minmax(0,1fr) auto auto; min-height: 54px; padding: 6px 6px 6px 0;
+}
+.nmt-funnel__sum summary::-webkit-details-marker { display: none; }
+.nmt-funnel__sum summary::after {
+  content: ""; width: 7px; height: 7px; border: solid var(--funnel-muted); border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg); transition: transform .22s var(--funnel-ease);
+}
+.nmt-funnel__sum[open] summary::after { transform: rotate(225deg); }
+.nmt-funnel__sum:is(.is-linked,:focus-within) summary { color: color-mix(in srgb,var(--stage-color) 55%,white); }
+.nmt-funnel .nmt-funnel__source {
+  grid-template-columns: minmax(0,1fr) auto auto; width: 100%; min-height: 44px; height: auto;
+  color: var(--fg); font-size: 13px; text-align: left; white-space: normal; padding: 8px 10px;
+  border: none; background: var(--bg); box-shadow: none; margin-bottom: 4px;
+}
+.nmt-funnel__source:last-child { margin-bottom: 10px; }
+.nmt-funnel .nmt-funnel__source:hover { background: var(--uniter-hover); }
+.nmt-funnel__source [aria-hidden], .nmt-funnel__source[data-missing] strong { color: #b6bcff; }
 .nmt-funnel__editor input { width: 100%; font-variant-numeric: tabular-nums; }
 .nmt-funnel__value { position: relative; min-width: 0; }
 .nmt-funnel__value input { padding-right: 35px; font-weight: 700; }
 .nmt-funnel__value input::-webkit-inner-spin-button { appearance: none; }
 .nmt-funnel__value span { pointer-events: none; color: var(--funnel-muted); }
 .nmt-funnel__stage-actions { display: flex; gap: 2px; }
-.nmt-funnel .nmt-funnel__stage-actions button { padding: 0; width: 28px; height: 40px; font-size: 18px; }
+.nmt-funnel .nmt-funnel__stage-actions button { padding: 0; width: 38px; height: 44px; font-size: 18px; }
 .nmt-funnel .nmt-funnel__stage-actions button:not(:disabled):hover { background: var(--uniter-hover); }
 .nmt-funnel .nmt-funnel__stage-actions [data-funnel-action="remove"]:hover { color: var(--red); }
-.nmt-funnel__editor .nmt-funnel__button { border: 1px dashed oklch(.72 .12 275 / .55); color: #c4cbff; background: oklch(.56 .22 273 / .09); }
+.nmt-funnel .nmt-funnel__shortcut { width: 100%; color: #c4cbff; background: oklch(.56 .22 273 / .12); }
+.nmt-funnel__report .nmt-funnel__shortcut { margin-top: 12px; }
 .nmt-funnel__goal { display: grid; gap: 8px; border-top: 1px solid var(--funnel-edge); padding-top: 14px; }
 .nmt-funnel__goal strong { color: var(--fg); font-size: 16px; margin-left: 6px; }
 .nmt-funnel__settings { padding-block: 8px; }
@@ -1149,27 +1283,38 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
 }
 @container (min-width: 854px) {
   .nmt-funnel__workbench { grid-template-columns: minmax(0,1.26fr) minmax(0,1fr); }
+  .nmt-funnel .nmt-funnel__shortcut { display: none; }
 }
-@container editor (max-width: 380px) {
-  .nmt-funnel__stage-fields { display: contents; }
-  .nmt-funnel__editor-stage [data-funnel-name] { grid-column: 2 / -1; }
-  .nmt-funnel__value { grid-column: 2; }
-  .nmt-funnel__stage-actions { grid-column: 3; justify-content: flex-end; }
-  .nmt-funnel .nmt-funnel__stage-actions button { width: 40px; height: 44px; }
-  .nmt-funnel__editor input { font-size: 16px; }
+@container (max-width: 700px) {
+  .nmt-funnel__toolbar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .nmt-funnel__toolbar > div { grid-column: 1 / -1; }
+  .nmt-funnel__toolbar :is(.nmt-funnel__settings-toggle, .nmt-funnel__button) {
+    width: 100%; gap: 4px; padding-inline: 4px; font-size: 13px; white-space: normal; line-height: 1.25;
+  }
+  .nmt-funnel__settings-content { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 14px; }
+  .nmt-funnel .nmt-funnel__stage-actions button { width: 44px; }
+  .nmt-funnel__segments { grid-template-columns: repeat(auto-fill,minmax(min(100%,156px),1fr)); }
+  .nmt-funnel .nmt-funnel__segment { padding: 9px 10px; }
+  .nmt-funnel__segment[data-scope="all"] { grid-column: 1 / -1; min-height: 48px; }
+  .nmt-funnel__segment[data-scope="all"] small { display: none; }
+  .nmt-funnel__segment:only-child { grid-column: 1 / -1; }
+  .nmt-funnel__segments:has(:only-child) { max-width: none; }
+  .nmt-funnel__layouts button { width: 44px; height: 44px; }
+  .nmt-funnel__new label { flex-basis: 100%; }
+  .nmt-funnel__new .nmt-funnel__button, .nmt-funnel__actions .nmt-funnel__button { flex: auto; padding-inline: 8px; }
+  .nmt-funnel input { font-size: 16px; }
 }
-@container editor (max-width: 305px) {
-  .nmt-funnel__value { grid-column: 2 / -1; }
+@container (max-width: 395px) {
+  .nmt-funnel__definition { grid-template-columns: auto minmax(0,1fr); gap: 2px 8px; }
+  .nmt-funnel__stage-actions { grid-column: 2; justify-content: flex-end; }
 }
 @container (max-width: 610px) {
   .nmt-funnel { gap: 12px; }
   .nmt-funnel__modes { width: 100%; }
   .nmt-funnel__modes button { flex: 1; min-height: 44px; }
-  .nmt-funnel__toolbar { grid-template-columns: minmax(0,1fr) auto 44px; }
-  .nmt-funnel__toolbar .nmt-funnel__settings-toggle { width: 44px; padding: 0; }
-  .nmt-funnel__toolbar .nmt-funnel__settings-toggle span { display: none; }
-  .nmt-funnel__toolbar .nmt-funnel__button { padding-inline: 9px; gap: 4px; }
-  .nmt-funnel__editor-head { min-height: 44px; }
+  .nmt-funnel__editor-head { min-height: 44px; gap: 0 8px; }
+  .nmt-funnel__editor { gap: 12px; }
+  .nmt-funnel__editor-stage { gap: 7px; }
   .nmt-funnel .nmt-funnel__metrics { grid-template-columns: 1.36fr 1fr 1fr; gap: 6px; padding-block: 12px; }
   .nmt-funnel__metrics .nmt-funnel__total { display: block; }
   .nmt-funnel__metrics dt { font-size: 11px; }
@@ -1182,11 +1327,12 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
   .nmt-funnel__stage-name { font-size: 13px; }
   .nmt-funnel__count { font-size: 19px; }
   .nmt-funnel__stage .nmt-funnel__note { font-size: 11px; }
-  .nmt-funnel__layouts button { width: 42px; height: 40px; }
   .nmt-funnel .nmt-funnel__example { min-height: 44px; }
 }
 @container (max-width: 390px) {
-  .nmt-funnel__metrics dt { min-height: 34px; text-wrap: balance; }
+  .nmt-funnel__toolbar :is(.nmt-funnel__settings-toggle, .nmt-funnel__button) { font-size: 12px; }
+  .nmt-funnel__toolbar button:first-of-type span { font-size: 16px; }
+  .nmt-funnel__metrics dt { text-wrap: balance; }
   .nmt-funnel__metrics dd { font-size: 17px; }
   .nmt-funnel__metrics > div { align-self: start; }
 }
@@ -1200,6 +1346,7 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
   .nmt-funnel__report, .nmt-funnel__editor, .nmt-funnel__settings-content, .nmt-funnel__table, .nmt-funnel__goal {
     animation: funnel-arrive .35s var(--funnel-ease) backwards;
   }
+  .nmt-funnel__new, .nmt-funnel__sum[open] .nmt-funnel__source { animation: funnel-arrive .23s var(--funnel-ease) backwards; }
   .nmt-funnel__stage { animation: funnel-arrive .32s var(--funnel-ease) calc(var(--level) * 45ms) backwards; }
   .nmt-funnel__track { animation: funnel-slice .58s var(--funnel-ease) calc(var(--level) * 58ms) backwards; }
 }
@@ -1207,12 +1354,19 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
   .nmt-funnel *, .nmt-funnel *::before, .nmt-funnel *::after { animation: none !important; transition: none !important; }
 }
 @media print {
-  .nmt-funnel__toolbar, .nmt-funnel__editor, .nmt-funnel__layouts { display: none; }
+  .nmt-funnel__groups, .nmt-funnel__settings-content, .nmt-funnel__editor, .nmt-funnel__layouts, .nmt-funnel .nmt-funnel__shortcut { display: none; }
   .nmt-funnel__stage { break-inside: avoid; }
 }
 </style>
 </head><body>
-<header><button type="button" class="brand brand-home" id="brandHome" aria-label="Uniter — обзор проекта"><div class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="uniterMarkGradientHeader" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a96aff"/><stop offset=".48" stop-color="#5139f5"/><stop offset="1" stop-color="#3516bb"/></linearGradient></defs><rect width="100" height="100" rx="27" fill="url(#uniterMarkGradientHeader)"/><path d="M27 33V51a23 23 0 0 0 46 0V33" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg></div><span><strong>Uniter</strong></span></button><div class="actions"><button class="iconbtn" id="undo" title="Отменить последнее изменение (Ctrl+Z)" aria-label="Отменить"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12"/></svg></button><button class="iconbtn" id="redo" title="Повторить (Ctrl+Shift+Z)" aria-label="Повторить"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5m5 5H10a6 6 0 0 0 0 12"/></svg></button><div class="dropdown"><button class="iconbtn" id="historyToggle" title="История версий" aria-label="История версий" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/></svg></button><div class="menu history-menu" id="historyMenu" hidden><div class="menu-head">История версий</div><div id="historyList"></div></div></div><button class="iconbtn" id="reset" title="Сбросить модель" aria-label="Сбросить модель"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button><div class="dropdown"><button class="export-btn dropdown-trigger" id="exportToggle" aria-expanded="false">Экспорт <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="exportMenu" hidden><button id="xlsx">Excel (.xlsx)</button><button id="csv">CSV (.csv)</button><button id="export">JSON (.json)</button><hr><button id="import">Импорт JSON</button></div></div><input type="file" id="file" accept=".json,application/json" hidden></div></header>
+<header><button type="button" class="brand brand-home" id="brandHome" aria-label="Uniter — обзор проекта"><div class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="uniterMarkGradientHeader" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a96aff"/><stop offset=".48" stop-color="#5139f5"/><stop offset="1" stop-color="#3516bb"/></linearGradient></defs><rect width="100" height="100" rx="27" fill="url(#uniterMarkGradientHeader)"/><path d="M27 33V51a23 23 0 0 0 46 0V33" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg></div><span><strong>Uniter</strong></span></button><div class="actions">
+  <a class="uniter-guide" href="guide.html" aria-label="Гайд по Uniter" title="Гайд по Uniter">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg>
+    <span>Гайд</span>
+  </a>
+  <button class="iconbtn" id="undo" title="Отменить последнее изменение (Ctrl+Z)" aria-label="Отменить"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12"/></svg></button><button class="iconbtn" id="redo" title="Повторить (Ctrl+Shift+Z)" aria-label="Повторить"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5m5 5H10a6 6 0 0 0 0 12"/></svg></button><div class="dropdown"><button class="iconbtn" id="historyToggle" title="История версий" aria-label="История версий" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/></svg></button><div class="menu history-menu" id="historyMenu" hidden><div class="menu-head">История версий</div><div id="historyList"></div></div></div><button class="iconbtn" id="reset" title="Сбросить модель" aria-label="Сбросить модель"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button><div class="dropdown"><button class="export-btn dropdown-trigger" id="exportToggle" aria-expanded="false" aria-label="Экспорт" title="Экспорт и импорт">
+    <svg class="export-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+    <span>Экспорт</span><svg class="export-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="exportMenu" hidden><button id="xlsx">Excel (.xlsx)</button><button id="csv">CSV (.csv)</button><button id="export">JSON (.json)</button><hr><button id="import">Импорт JSON</button></div></div><input type="file" id="file" accept=".json,application/json" hidden></div></header>
 <div class="shell"><aside class="side"><div class="project-switch dropdown"><button id="projectToggle" class="dropdown-trigger" type="button" aria-label="Выбрать проект" aria-expanded="false" aria-controls="projectMenu"><span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h5"/></svg></span><span id="projectLabel">Unit Economy</span><svg class="project-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="projectMenu" hidden><div class="project-menu-head"><span>Проекты</span><span id="projectCount">1 / 3</span></div><div id="projectList"></div><hr><button id="newProject" type="button"><span>＋</span> Новый проект</button><button id="deleteProject" type="button" hidden>Удалить текущий проект</button></div></div><div class="model-switch dropdown"><select id="modelType" hidden aria-hidden="true" tabindex="-1"><option value="saas">SaaS · подписка + токены</option><option value="paas">PaaS · потребление</option><option value="nmt">Next Move Theory</option></select><button id="modelToggle" class="export-btn dropdown-trigger" aria-label="Выбрать модель" aria-expanded="false" aria-controls="modelMenu"><span id="modelLabel">SaaS · подписка + токены</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="modelMenu" hidden><button data-model-choice="saas">SaaS · подписка + токены</button><button data-model-choice="paas">PaaS · потребление</button><hr><button data-model-choice="nmt">Next Move Theory <small>ex AURA</small></button><button id="learnMenuItem">Обучение NMT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></div><nav class="nav"><a href="#overview" class="active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg> Обзор</a>
 <a href="#nmtFunnel"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20l-3 4H5zM6 12h12l-3 4H9zM10 19h4"/></svg> Воронка продаж</a><a href="#marginLab"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19 19 4M12 4h7v7"/><path d="M4 12v7h7" opacity=".45"/></svg> Маржа</a><a href="#model"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg> Монетизация</a><a href="#expenses"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h10"/></svg> Расходы</a><a href="#breakeven"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18 21 6M3 11l18 3"/><circle cx="12" cy="12" r="2.2" fill="var(--nav-icon-dot,#1c1c1c)"/></svg> Безубыточность</a><a href="#retention"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 8A8 8 0 0 0 6 5.5L3 9m0 0V4m0 5h5M4.5 16A8 8 0 0 0 18 18.5l3-3m0 0v5m0-5h-5"/></svg> LTV / CAC</a></nav><nav class="nav" id="nmtNav" hidden><a class="active" href="#overview"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg> Обзор</a>
 <a href="#nmtFunnel"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20l-3 4H5zM6 12h12l-3 4H9zM10 19h4"/></svg> Воронка продаж</a><a href="#nmtGoal"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg> Цель и ограничение</a><a href="#nmtSegments"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="9" r="4.5"/><circle cx="16" cy="9" r="4.5"/><circle cx="12" cy="16" r="4.5"/></svg> Сегменты · AJTBD</a><a href="#nmtEconomy"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16"/><rect x="8" y="12" width="3" height="5" rx=".7"/><rect x="15" y="6" width="3" height="11" rx=".7"/></svg> Юнит-экономика</a><a href="#nmtRat"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 9-9 9-9-9 9-9Z"/><path d="M12 7v6"/><circle cx="12" cy="16.5" r=".8" fill="currentColor" stroke="none"/></svg> RAT · гипотезы</a><a href="#nmtMove"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/><circle cx="5" cy="12" r="2" fill="var(--nav-icon-dot,#1c1c1c)"/></svg> Следующий ход</a></nav><a class="experiment-link experiment-banner side-banner" href="#experiments"><span class="banner-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v7L4.5 19a1.3 1.3 0 0 0 1.1 2h12.8a1.3 1.3 0 0 0 1.1-2L14 10V3M8 15h8"/></svg></span><span class="banner-copy"><strong>Карточки экспериментов</strong></span><svg class="banner-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><div class="product-switch dropdown">
@@ -1235,7 +1389,7 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
   </div>
 </div></aside>
 <main class="main" id="overview"><section class="hero"><div class="doc-title"><h1 id="docTitle">Unit Economy</h1><input id="titleInput" type="text" maxlength="100" aria-label="Название документа" hidden><button id="editTitle" class="iconbtn" title="Редактировать название" aria-label="Редактировать название"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/></svg></button></div><div><div class="tabs" aria-label="Сценарий"><button data-scenario="low">Пессимистичный</button><button data-scenario="base" class="active">Базовый</button><button data-scenario="high">Оптимистичный</button></div><span id="saved" hidden></span></div></section>
-<section class="metrics" id="financeMetrics" aria-label="Финансовые показатели"><div class="metric"><div class="name">Выручка / мес.</div><div class="val" id="revenue">—</div><div class="desc" id="revenueSub"></div></div><div class="metric"><div class="name">Маржинальность</div><div class="val" id="margin">—</div><div class="desc">после переменных затрат</div></div><div class="metric"><div class="name">Прибыль / мес.</div><div class="val" id="profit">—</div><div class="desc" id="profitSub"></div></div><div class="metric"><div class="name">Точка безубыточности</div><div class="val" id="be">—</div><div class="desc" id="beSub">пользователей MAU</div></div></section>
+<section class="metrics" id="financeMetrics" aria-label="Финансовые показатели"><div class="metric"><div class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h16v13H3zM3 6l12-3v3m6 4h-7v5h7z"/></svg>Выручка / мес.</div><div class="val" id="revenue">—</div><div class="desc" id="revenueSub"></div></div><div class="metric"><div class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M9 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m10 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>Маржинальность</div><div class="val" id="margin">—</div><div class="desc">после переменных затрат</div></div><div class="metric"><div class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9m-6 0h6v6"/></svg>Прибыль / мес.</div><div class="val" id="profit">—</div><div class="desc" id="profitSub"></div></div><div class="metric"><div class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M4 17 19 4m-15 3 16 7"/></svg>Точка безубыточности</div><div class="val" id="be">—</div><div class="desc" id="beSub">пользователей MAU</div></div></section>
 <section class="lab-grid" id="marginLab" aria-label="Основная модель и песочница">
 <article class="panel lab-card"><div class="lab-top"><div class="lab-kicker">Основная модель</div></div><div class="lab-stats"><div><div class="lab-stat-label">Валовая маржинальность</div><div class="lab-stat-value" id="liveMargin">—</div></div><div><div class="lab-stat-label">Валовая прибыль в месяц</div><div class="lab-stat-value" id="liveGross">—</div></div></div><div class="lab-bar margin-adjust-bar" role="group" id="liveBar" aria-label="Структура выручки"><div class="lab-cost" id="liveCostBar"></div><div class="lab-gain" id="liveGainBar"></div><span class="margin-handle" id="liveMarginHandle" role="slider" tabindex="0" aria-label="Маржинальность: Базовые расходы платящего пользователя" aria-valuemin="-100000000000" aria-valuemax="100" aria-valuenow="0" title="Перетащите: базовые расходы платящего пользователя"></span></div><div class="lab-legend"><span><i class="dot" style="background:#6660ee"></i>Переменные расходы</span><span><i class="dot" id="liveLegendDot" style="background:#229f6c"></i><span id="liveLegend">Валовая прибыль</span></span></div><div class="lab-rule"></div><div class="live-controls"><div class="lab-control"><label for="livePrice">Цена подписки / месяц</label><div class="precise-value-wrap"><button type="button" class="lab-value precise-value" id="livePriceVal" title="Ввести точное значение">—</button><input type="text" class="precise-value-input" inputmode="decimal" autocomplete="off" spellcheck="false" hidden></div><input class="range" id="livePrice" type="range" min="0" max="100" step="0.5"></div><div class="lab-control"><label for="liveConversion">Конверсия в оплату</label><div class="precise-value-wrap"><button type="button" class="lab-value precise-value" id="liveConversionVal" title="Ввести точное значение">—</button><input type="text" class="precise-value-input" inputmode="decimal" autocomplete="off" spellcheck="false" hidden></div><input class="range" id="liveConversion" type="range" min="0" max="100" step="0.1"></div><div class="lab-control"><label for="liveMau">Активные пользователи / месяц</label><div class="precise-value-wrap"><button type="button" class="lab-value precise-value" id="liveMauVal" title="Ввести точное значение">—</button><input type="text" class="precise-value-input" inputmode="numeric" autocomplete="off" spellcheck="false" hidden></div><input class="range" id="liveMau" type="range" min="0" max="100000" step="1"></div></div><div class="live-rows"><div class="lineitem"><span>Операционная прибыль</span><strong id="liveNet">—</strong></div><div class="lineitem"><span>Платящих пользователей</span><strong id="livePaid">—</strong></div></div><div class="lab-foot">Эти ползунки управляют всей финансовой моделью: токены, расходы, LTV и точка безубыточности пересчитываются сразу.</div></article>
 <article class="panel lab-card"><div class="lab-top"><div class="lab-kicker">Песочница</div><button class="lab-preset" id="labFromModel" title="Копировать текущие показатели основной модели">Из модели</button></div><div class="lab-stats"><div><div class="lab-stat-label">Валовая маржинальность</div><div class="lab-stat-value good" id="labMargin">12,5%</div></div><div><div class="lab-stat-label">Валовая прибыль в месяц</div><div class="lab-stat-value" id="labProfit">$500</div></div></div><div class="lab-bar margin-adjust-bar" role="group" id="labBar" aria-label="Соотношение себестоимости и прибыли"><div class="lab-cost" id="labCostBar"></div><div class="lab-gain" id="labGainBar"></div><span class="margin-handle" id="labMarginHandle" role="slider" tabindex="0" aria-label="Маржинальность: Себестоимость пользователя" aria-valuemin="-100000000000" aria-valuemax="100" aria-valuenow="0" title="Перетащите: себестоимость пользователя"></span></div><div class="lab-legend"><span><i class="dot" style="background:#6660ee"></i>Себестоимость</span><span><i class="dot" id="labLegendDot" style="background:#229f6c"></i><span id="labLegend">Валовая прибыль</span></span></div><div class="lab-rule"></div><div class="lab-control"><label for="labPrice">Доход с пользователя</label><div class="precise-value-wrap"><button type="button" class="lab-value precise-value" id="labPriceVal" title="Ввести точное значение">$8</button><input type="text" class="precise-value-input" inputmode="decimal" autocomplete="off" spellcheck="false" hidden></div><input class="range" type="range" id="labPrice" min="0" max="100" step="0.5" value="8"></div><div class="lab-control"><label for="labCost">Себестоимость пользователя</label><div class="precise-value-wrap"><button type="button" class="lab-value precise-value" id="labCostVal" title="Ввести точное значение">$7</button><input type="text" class="precise-value-input" inputmode="decimal" autocomplete="off" spellcheck="false" hidden></div><input class="range" type="range" id="labCost" min="0" max="50" step="0.5" value="7"></div><div class="lab-control"><label for="labUsers">Платящие пользователи</label><div class="precise-value-wrap"><button type="button" class="lab-value precise-value" id="labUsersVal" title="Ввести точное значение">500</button><input type="text" class="precise-value-input" inputmode="numeric" autocomplete="off" spellcheck="false" hidden></div><input class="range" type="range" id="labUsers" min="0" max="10000" step="1" value="500"></div><div class="lab-foot">Без учёта постоянных расходов, маркетинга и налогов. Независимый калькулятор.</div></article></section><div class="grid" id="model"><section class="panel"><div class="panel-head"><h2 id="audienceTitle">Аудитория и подписка</h2><span class="tag" id="modelTag">SAAS</span></div><div class="panel-body"><div class="fields" id="audience"></div><div class="divider"></div><div class="fields" id="pricing"></div><div class="hint" id="pricingHint">Внутренние токены сервиса.</div><div class="divider"></div><div class="field"><label for="topupMode" id="topupLabel">Дополнительные пакеты</label><select id="topupMode"><option value="auto">Автодокупка по потребности (модель)</option><option value="manual">Вручную: среднее число пакетов / платящего</option></select></div><div class="fields" id="topups" style="margin-top:10px"></div></div></section>
@@ -1264,24 +1418,52 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
       <button type="button" data-funnel-mode="forecast" aria-pressed="false">Прогноз</button>
     </div>
   </div>
-  <div class="nmt-funnel__toolbar">
-    <label class="nmt-funnel__sr" for="nmtFunnelSegment">Сегмент воронки</label>
-    <select id="nmtFunnelSegment" class="nmt-funnel__scope"></select>
-    <button type="button" class="nmt-funnel__button" id="nmtFunnelAddSegment" aria-label="Добавить сегмент"><span aria-hidden="true">＋</span> Сегмент</button>
-    <button type="button" id="nmtFunnelSettingsToggle" class="nmt-funnel__settings-toggle" aria-controls="nmtFunnelSettings" aria-expanded="false" aria-label="Настройки воронки">
+  <section class="nmt-funnel__groups" aria-labelledby="nmtFunnelGroupsTitle">
+    <div class="nmt-funnel__toolbar">
+      <div>
+        <h2 id="nmtFunnelGroupsTitle">Сегменты клиентов</h2>
+        <p class="nmt-funnel__note"><span id="nmtFunnelGroupsHint"></span> <a class="nmt-funnel__help" href="guide.html#funnel">Откуда берутся данные?</a></p>
+      </div>
+      <button type="button" class="nmt-funnel__button" id="nmtFunnelAddSegment" aria-expanded="false" aria-controls="nmtFunnelNew"><span aria-hidden="true">＋</span> Добавить сегмент</button>
+      <button type="button" id="nmtFunnelSettingsToggle" class="nmt-funnel__settings-toggle" aria-controls="nmtFunnelSettings" aria-expanded="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h10m6 0h2"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>
-        <span>Настройки воронки</span>
-    </button>
-    <div class="nmt-funnel__settings-content" id="nmtFunnelSettings" hidden>
-        <div class="nmt-field" id="nmtFunnelRename"><label for="nmtFunnelName">Название сегмента</label><input id="nmtFunnelName" type="text" maxlength="100" placeholder="Название сегмента"></div>
-        <div class="nmt-field"><label for="nmtFunnelPeriod">Период</label><input id="nmtFunnelPeriod" type="text" maxlength="100" placeholder="Например, ноябрь 2026"></div>
-        <div class="nmt-field"><label for="nmtFunnelLayout">Вид графика</label><select id="nmtFunnelLayout"><option value="funnel">Воронка</option><option value="bars">Полосы</option></select></div>
+        Настроить этапы
+      </button>
+    </div>
+    <form class="nmt-funnel__new" id="nmtFunnelNew" hidden>
+      <label class="nmt-field">Название нового сегмента
+        <input id="nmtFunnelNewName" type="text" maxlength="100" required placeholder="Например, Поиск или Реклама" autocomplete="off">
+      </label>
+      <button type="submit" class="nmt-funnel__button primary">Создать сегмент</button>
+      <button type="button" class="nmt-funnel__button" id="nmtFunnelCancel">Отмена</button>
+    </form>
+    <div id="nmtFunnelSegment" class="nmt-funnel__segments" role="group" aria-labelledby="nmtFunnelGroupsTitle"></div>
+  </section>
+  <div class="nmt-funnel__settings-content" id="nmtFunnelSettings" hidden>
+    <div class="nmt-funnel__config">
+      <h2>Этапы для всех сегментов</h2>
+      <p class="nmt-funnel__note">Названия и порядок общие. При удалении этапа его данные исчезнут во всех сегментах и в прогнозе.</p>
+      <div class="nmt-field"><label for="nmtFunnelPeriod">Период</label><input id="nmtFunnelPeriod" type="text" maxlength="100" placeholder="Например, ноябрь 2026"></div>
+      <div class="nmt-funnel__layout-field">
+        <span id="nmtFunnelLayoutLabel">Вид графика</span>
+        <div class="nmt-funnel__layouts" id="nmtFunnelLayout" role="group" aria-labelledby="nmtFunnelLayoutLabel"></div>
+      </div>
+    </div>
+    <div class="nmt-funnel__config">
+      <ol id="nmtFunnelStructure" class="nmt-funnel__editor-list" aria-label="Общие этапы"></ol>
+      <div class="nmt-funnel__actions">
+        <button type="button" class="nmt-funnel__button" id="nmtFunnelAddStage"><span aria-hidden="true">＋</span> Добавить этап</button>
+        <button type="button" class="nmt-funnel__button primary" id="nmtFunnelDone">Готово</button>
+      </div>
     </div>
   </div>
   <div class="nmt-funnel__workbench">
     <div class="nmt-funnel__report">
       <div class="nmt-funnel__report-head">
-        <h2>Конверсия <span id="nmtFunnelPeriodLabel" class="nmt-funnel__period" hidden></span></h2>
+        <div class="nmt-funnel__caption">
+          <span class="nmt-funnel__period" id="nmtFunnelPeriodLabel"></span>
+          <h2 tabindex="-1" id="nmtFunnelReportTitle"></h2>
+        </div>
         <div class="nmt-funnel__layouts" role="group" aria-label="Представление данных">
           <button type="button" data-funnel-layout="funnel" title="Воронка" aria-label="Воронка"><svg viewBox="0 0 24 24"><path d="M3 5h18M6 10h12M9 15h6M11 20h2"/></svg></button>
           <button type="button" data-funnel-layout="bars" title="Полосы" aria-label="Полосы"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h9M4 19h5"/></svg></button>
@@ -1299,6 +1481,7 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
         <div><dt>На входе</dt><dd id="nmtFunnelEntry">—</dd></div>
         <div><dt>На выходе</dt><dd id="nmtFunnelFinish">—</dd></div>
       </dl>
+      <button type="button" class="nmt-funnel__button nmt-funnel__shortcut" id="nmtFunnelShortcut"></button>
       <ol class="nmt-funnel__stages" id="nmtFunnelStages" aria-label="График воронки"></ol>
       <p class="nmt-funnel__summary" id="nmtFunnelSummary" aria-live="polite"></p>
       <div class="nmt-funnel__loss" hidden>
@@ -1307,16 +1490,18 @@ body:has(.funnel-workspace) #watchDock:has(#watchTrack:empty) { display: none; }
     </div>
     <div class="nmt-funnel__editor">
       <div class="nmt-funnel__editor-head">
-        <h2>Этапы</h2>
+        <h2 id="nmtFunnelEditorTitle">Данные сегмента</h2>
         <button type="button" id="nmtFunnelExample" class="nmt-funnel__example" hidden>Подставить пример</button>
       </div>
+      <div class="nmt-field" id="nmtFunnelRename"><label for="nmtFunnelName">Название сегмента</label><input id="nmtFunnelName" type="text" maxlength="100" placeholder="Например, Реклама"></div>
       <p class="nmt-funnel__note" id="nmtFunnelFieldsHint"></p>
-      <ol id="nmtFunnelEditor" class="nmt-funnel__editor-list" aria-label="Редактор этапов"></ol>
-      <button type="button" class="nmt-funnel__button" id="nmtFunnelAddStage"><span aria-hidden="true">＋</span> Добавить этап</button>
+      <div class="nmt-funnel__breakdown" id="nmtFunnelBreakdown" hidden></div>
+      <ol id="nmtFunnelEditor" class="nmt-funnel__editor-list" aria-label="Данные по этапам"></ol>
       <div id="nmtFunnelGoal" class="nmt-funnel__goal" hidden>
         <div class="nmt-field"><label for="nmtFunnelTarget">Цель на последнем этапе</label><input id="nmtFunnelTarget" type="number" min="0" max="1000000000" step="1" placeholder="Например, 100" data-funnel-value="target"></div>
         <p class="nmt-funnel__note">Нужно на входе <strong id="nmtFunnelRequired">—</strong></p>
       </div>
+      <button type="button" class="nmt-funnel__button nmt-funnel__shortcut" id="nmtFunnelToChart">К графику ↑</button>
     </div>
   </div>
   <details class="nmt-funnel__settings" id="nmtFunnelCompare" hidden>
@@ -1388,6 +1573,9 @@ function normalizeFunnelSegment(segment, stages) {
   const forecast = segment?.funnelForecast;
   return {
     ...Object.fromEntries(stages.map(({id}) => [id, nmtFunnelCount(segment?.[id])])),
+    funnelExamples: Object.fromEntries(['actual', 'forecast'].map(mode => [
+      mode, stages.map(stage => stage.id).filter(id => Array.isArray(segment?.funnelExamples?.[mode]) && segment.funnelExamples[mode].includes(id)),
+    ])),
     funnelForecast: {
       entry: nmtFunnelCount(forecast?.entry),
       target: nmtFunnelCount(forecast?.target),
@@ -1530,12 +1718,14 @@ function exportModel() {
 }
 function renderFunnel() {
   funnelModel = state.model === 'nmt' ? state : normalize({...profiles.nmt, model:'nmt'});
+  try { funnelScope = sessionStorage.getItem(projectKey('uniter-funnel-scope')); }
+  catch { funnelScope = null; }
   refreshFunnel();
 }
 function refreshFunnel() {
   const n = funnelModel.nmt;
   watchRowIds(n.segments, 'segment');
-  nmtSyncFunnelOptions(n.segments);
+  renderFunnelSegments(n);
   nmtRenderFunnelSettings(n);
   nmtRenderFunnelFields();
   nmtUpdateFunnel();
@@ -1552,27 +1742,79 @@ function changeFunnel(label, mutate) {
   saveFunnel();
   historyCommit();
 }
-let nmtFunnelOptions = '';
+let funnelScope = null;
 const nmtFunnelSegmentKey = segment => 'segment:' + segment._watchId;
 const nmtFunnelSegmentName = (segment, index) => segment.name.trim().slice(0, 100) || 'Сегмент ' + (index + 1);
 function nmtFunnelIndex() {
-  const selected = $('nmtFunnelSegment').value;
-  return funnelModel.nmt.segments.findIndex(segment => nmtFunnelSegmentKey(segment) === selected);
+  return funnelModel.nmt.segments.findIndex(segment => nmtFunnelSegmentKey(segment) === funnelScope);
 }
-function nmtSyncFunnelOptions(segments) {
-  const select = $('nmtFunnelSegment');
-  const options = '<option value="all">Все сегменты</option>' + segments.map((segment, index) =>
-    `<option value="${esc(nmtFunnelSegmentKey(segment))}">${esc(nmtFunnelSegmentName(segment, index))}</option>`).join('');
-  if (options === nmtFunnelOptions) return;
-  const selected = select.value;
-  select.innerHTML = options;
-  if (Array.from(select.options).some(option => option.value === selected)) {
-    select.value = selected;
-  } else if (segments.length === 1) {
-    select.value = nmtFunnelSegmentKey(segments[0]);
+function rememberFunnelScope(scope) {
+  funnelScope = scope;
+  try { sessionStorage.setItem(projectKey('uniter-funnel-scope'), scope); } catch {}
+}
+function renderFunnelSegments(n) {
+  const segments = n.segments;
+  if (segments.length && nmtFunnelIndex() < 0 && (segments.length === 1 || funnelScope !== 'all')) {
+    rememberFunnelScope(nmtFunnelSegmentKey(segments[0]));
   }
-  nmtFunnelOptions = options;
+  $('nmtFunnelGroupsHint').textContent = segments.length > 1
+    ? 'Этапы общие. Введи числа по группам или выбери «Все сегменты» для суммы.'
+    : 'Сегмент — группа клиентов, например из поиска. Для каждой группы введи свои числа.';
+  const total = segments.length > 1 ? `<button type="button" class="nmt-funnel__segment" data-scope="all">
+    <strong>Все сегменты</strong><small>Сумма по этапам</small></button>` : '';
+  $('nmtFunnelSegment').innerHTML = total + segments.map((segment, i) =>
+    `<button type="button" class="nmt-funnel__segment" data-scope="${esc(nmtFunnelSegmentKey(segment))}">
+      <strong>${esc(nmtFunnelSegmentName(segment, i))}</strong><small></small></button>`).join('');
 }
+function updateFunnelSegments(n, selected) {
+  const list = $('nmtFunnelSegment');
+  const index = nmtFunnelIndex();
+  const title = selected ? nmtFunnelSegmentName(selected, index) : n.segments.length ? 'Все сегменты' : 'Нет сегментов';
+  $('nmtFunnelReportTitle').textContent = title;
+  for (const [i, button] of [...list.children].entries()) {
+    const active = button.dataset.scope === funnelScope;
+    button.setAttribute('aria-pressed', String(active));
+    if (button.dataset.scope === 'all') continue;
+    const k = i - (n.segments.length > 1 ? 1 : 0);
+    const segment = n.segments[k];
+    const name = nmtFunnelSegmentName(segment, k);
+    const result = nmtFunnelStats(n.funnelStages, [segment], n.funnelMode);
+    const completed = result.counts.filter(value => value !== null).length;
+    const info = !result.valid ? 'Проверь значения'
+      : completed < n.funnelStages.length ? `Заполнено ${completed} из ${n.funnelStages.length}`
+      : num(result.counts[0]) + ' → ' + num(result.counts.at(-1)) +
+        (result.conversion === null ? '' : ' · ' + num(result.conversion, 2) + '%');
+    const label = button.querySelector('strong');
+    const detail = button.querySelector('small');
+    if (label.textContent !== name) label.textContent = name;
+    const description = segment.funnelExamples?.[n.funnelMode]?.length ? 'Пример · ' + info : info;
+    if (detail.textContent !== description) detail.textContent = description;
+    button.title = name;
+    if (active && list.scrollHeight > list.clientHeight) {
+      const top = button.offsetTop;
+      if (top < list.scrollTop) list.scrollTop = top;
+      else if (top + button.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top + button.offsetHeight - list.clientHeight;
+    }
+  }
+}
+function selectFunnelScope(scope) {
+  historyCommit();
+  rememberFunnelScope(scope);
+  nmtRenderFunnelFields();
+  nmtUpdateFunnel();
+}
+$('nmtFunnelSegment').addEventListener('click', event => {
+  const button = event.target.closest('[data-scope]');
+  if (!button) return;
+  if (button.dataset.scope === funnelScope && nmtFunnelIndex() >= 0) {
+    const firstEmpty = [...$('nmtFunnelEditor').querySelectorAll('input')].findIndex(input => !input.value);
+    focusFunnelValue(Math.max(0, firstEmpty));
+  } else selectFunnelScope(button.dataset.scope);
+});
+$('nmtSegmentRows').addEventListener('click', event => {
+  const link = event.target.closest('[data-open-funnel]');
+  if (link) rememberFunnelScope(nmtFunnelSegmentKey(state.nmt.segments[link.dataset.openFunnel]));
+});
 function nmtRenderFunnelFields() {
   const n = funnelModel.nmt;
   const index = nmtFunnelIndex();
@@ -1586,43 +1828,60 @@ function nmtRenderFunnelFields() {
   $('nmtFunnelTarget').removeAttribute('aria-invalid');
   $('nmtFunnelAddStage').disabled = n.funnelStages.length >= nmtFunnelMaxStages;
   $('nmtFunnelAddSegment').disabled = n.segments.length >= 100;
-  $('nmtFunnelFieldsHint').textContent = !segment
-    ? 'Выбери сегмент, чтобы ввести данные. Названия и порядок общие для всех сегментов.'
-    : planning ? 'Введи число на входе и процент перехода к каждому следующему этапу.'
-      : 'Введи число участников, дошедших до каждого этапа за один период.';
-  $('nmtFunnelEditor').innerHTML = n.funnelStages.map((stage, i) => {
-    const {id, label} = stage;
-    const name = nmtFunnelStageName(stage, i);
-    const inputId = 'nmt-segments-' + index + '-' + id;
-    const percentage = planning && i > 0;
-    const rate = plan?.rates?.[id];
-    const value = planning ? (percentage ? (rate != null ? rate / 100 : '') : plan?.entry ?? '') : segment?.[id] ?? '';
-    const valueLabel = percentage ? 'Конверсия в этап «' + name + '», %' : name;
-    const number = segment ? `
-      <label class="nmt-funnel__sr" for="${inputId}" data-funnel-value-label>${esc(valueLabel)}</label>
-      <div class="nmt-funnel__value">
-        <input id="${inputId}" data-funnel-value="${planning ? percentage ? 'rate' : 'entry' : 'count'}" type="number"
-          min="0" max="${percentage ? 100 : nmtFunnelMaxCount}" step="${percentage ? '0.01' : '1'}" value="${value}"
-          inputmode="${percentage ? 'decimal' : 'numeric'}" placeholder="—">
-        <span class="unit" aria-hidden="true">${percentage ? '%' : 'чел.'}</span>
-      </div>` : '';
-    return `<li class="nmt-funnel__editor-stage" data-stage-id="${id}" style="--stage-color:${funnelColor(i,n.funnelStages.length)}">
+  const aggregate = !segment && n.segments.length > 0;
+  $('nmtFunnelEditorTitle').textContent = aggregate ? 'Сумма по этапам' : planning ? 'Прогноз сегмента' : 'Данные сегмента';
+  $('nmtFunnelShortcut').textContent = aggregate ? 'Посмотреть вклад сегментов ↓' : 'Ввести данные ↓';
+  $('nmtFunnelShortcut').hidden = !n.segments.length;
+  $('nmtFunnelBreakdown').hidden = !aggregate;
+  if (!aggregate) $('nmtFunnelBreakdown').replaceChildren();
+  $('nmtFunnelEditor').hidden = !segment;
+  $('nmtFunnelStructure').innerHTML = n.funnelStages.map(({id, label}, i) => `
+    <li class="nmt-funnel__definition" data-stage-id="${id}" style="--stage-color:${funnelColor(i,n.funnelStages.length)}">
       <span class="nmt-funnel__order" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
-      <div class="nmt-funnel__stage-fields">
-        <label class="nmt-funnel__sr" for="nmt-funnel-label-${i}">Этап ${i + 1}</label>
-        <input id="nmt-funnel-label-${i}" data-funnel-name type="text" maxlength="48" value="${esc(label)}" placeholder="Название этапа">
-        ${number}
-      </div>
+      <input aria-label="Этап ${i + 1}" data-funnel-name type="text" maxlength="48" value="${esc(label)}" placeholder="Название этапа">
       <div class="nmt-funnel__stage-actions" role="group" aria-label="Порядок этапа ${i + 1}">
         <button type="button" data-funnel-action="up" aria-label="Поднять этап ${i + 1}" title="Выше"${i === 0 ? ' disabled' : ''}>↑</button>
         <button type="button" data-funnel-action="down" aria-label="Опустить этап ${i + 1}" title="Ниже"${i + 1 === n.funnelStages.length ? ' disabled' : ''}>↓</button>
         <button type="button" data-funnel-action="remove" aria-label="Удалить этап ${i + 1}" title="Удалить"${n.funnelStages.length <= 2 ? ' disabled' : ''}>×</button>
       </div>
+    </li>`).join('');
+  if (!segment) {
+    $('nmtFunnelEditor').replaceChildren();
+    return;
+  }
+  $('nmtFunnelEditor').innerHTML = n.funnelStages.map((stage, i) => {
+    const {id} = stage;
+    const name = nmtFunnelStageName(stage, i);
+    const inputId = 'nmt-segments-' + index + '-' + id;
+    const percentage = planning && i > 0;
+    const rate = plan?.rates?.[id];
+    const value = planning ? (percentage ? (rate != null ? rate / 100 : '') : plan?.entry ?? '') : segment[id] ?? '';
+    return `<li class="nmt-funnel__editor-stage" data-stage-id="${id}" style="--stage-color:${funnelColor(i,n.funnelStages.length)}">
+      <span class="nmt-funnel__order" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+      <div>
+        <label for="${inputId}" data-funnel-value-label>${esc(name)}</label>
+        <small class="nmt-funnel__badge" id="${inputId}-example" hidden>Пример</small>
+      </div>
+      <div class="nmt-funnel__value">
+        <input id="${inputId}" data-funnel-value="${planning ? percentage ? 'rate' : 'entry' : 'count'}" type="number"
+          min="0" max="${percentage ? 100 : nmtFunnelMaxCount}" step="${percentage ? '0.01' : '1'}" value="${value}"
+          inputmode="${percentage ? 'decimal' : 'numeric'}" placeholder="—">
+        <span class="unit" aria-hidden="true">${percentage ? '%' : 'чел.'}</span>
+      </div>
     </li>`;
   }).join('');
 }
+const layoutButtons = document.querySelector('.nmt-funnel__report .nmt-funnel__layouts');
+$('nmtFunnelLayout').append(...[...layoutButtons.children].map(button => button.cloneNode(true)));
+for (const group of document.querySelectorAll('.nmt-funnel__layouts, .nmt-funnel__modes')) {
+  group.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : Number(event.target === group.firstElementChild);
+    group.children[next].focus();
+  });
+}
 function nmtRenderFunnelSettings(n) {
-  $('nmtFunnelLayout').value = n.funnelLayout;
   for (const button of document.querySelectorAll('[data-funnel-layout]')) {
     button.setAttribute('aria-pressed', String(button.dataset.funnelLayout === n.funnelLayout));
   }
@@ -1795,11 +2054,59 @@ $('nmtFunnelStages').addEventListener('click', event => {
   const level = event.target.closest('.nmt-funnel__stage');
   if (!level) return;
   const index = [...$('nmtFunnelStages').children].indexOf(level);
-  const row = $('nmtFunnelEditor').children[index];
-  const field = row.querySelector('[data-funnel-value]') || row.querySelector('[data-funnel-name]');
-  field.focus();
-  field.select();
+  const detail = $('nmtFunnelBreakdown').children[index];
+  if (nmtFunnelIndex() >= 0) focusFunnelValue(index);
+  else if (detail) {
+    detail.open = true;
+    detail.querySelector('summary').focus();
+    detail.scrollIntoView({block:'nearest', behavior:'instant'});
+  } else $('nmtFunnelAddSegment').focus();
 });
+function focusFunnelValue(index) {
+  const input = $('nmtFunnelEditor').children[index]?.querySelector('[data-funnel-value]');
+  if (!input) return;
+  input.focus();
+  input.select();
+}
+function renderFunnelBreakdown(n, counts) {
+  const panel = $('nmtFunnelBreakdown');
+  const opened = new Set([...panel.querySelectorAll('details[open]')].map(el => el.dataset.stageId));
+  const rows = n.segments.map(segment => funnelCounts(n.funnelStages, segment, n.funnelMode));
+  panel.innerHTML = n.funnelStages.map(({id}, i) => {
+    const name = nmtFunnelStageName(n.funnelStages[i], i);
+    const missing = rows.filter(row => row[i] === null).length;
+    const total = missing ? `${rows.length-missing} из ${rows.length}` : num(counts[i]);
+    return `<details class="nmt-funnel__sum" data-stage-id="${id}" style="--stage-color:${funnelColor(i, n.funnelStages.length)}"
+        ${opened.has(id) || (!opened.size && i === 0) ? 'open' : ''}>
+      <summary><span class="nmt-funnel__order">${String(i+1).padStart(2,'0')}</span>
+        <span>${esc(name)}</span><strong>${total}</strong></summary>
+      ${rows.map((row, k) => `<button type="button" class="nmt-funnel__source" ${row[i] === null ? 'data-missing' : ''} data-source="${k}" data-step-index="${i}">
+        <span>${esc(nmtFunnelSegmentName(n.segments[k], k))}</span>
+        <strong>${row[i] === null ? 'Заполнить' : num(row[i])}</strong><span aria-hidden="true">↗</span></button>`).join('')}
+    </details>`;
+  }).join('');
+}
+$('nmtFunnelBreakdown').addEventListener('click', event => {
+  const source = event.target.closest('[data-source]');
+  if (!source) return;
+  const n = funnelModel.nmt;
+  const segment = n.segments[Number(source.dataset.source)];
+  let index = Number(source.dataset.stepIndex);
+  if (n.funnelMode === 'forecast') {
+    const firstGap = funnelCounts(n.funnelStages, segment, 'forecast').indexOf(null);
+    if (firstGap >= 0) index = Math.min(firstGap, index);
+  }
+  selectFunnelScope(nmtFunnelSegmentKey(segment));
+  focusFunnelValue(index);
+});
+$('nmtFunnelShortcut').onclick = () => {
+  if (nmtFunnelIndex() < 0) $('nmtFunnelBreakdown').querySelector('summary')?.focus();
+  else focusFunnelValue(0);
+};
+$('nmtFunnelToChart').onclick = () => {
+  $('nmtFunnelReportTitle').focus({preventScroll:true});
+  document.querySelector('.nmt-funnel__report').scrollIntoView({behavior:funnelMotion.matches ? 'instant' : 'smooth', block:'start'});
+};
 function highlightFunnelStage(event) {
   const id = event.type === 'pointerleave' ? null : event.target.closest('[data-stage-id]')?.dataset.stageId;
   for (const row of $('nmtFunnel').querySelectorAll('[data-stage-id]')) {
@@ -1815,13 +2122,25 @@ function canFillExample(n, segment) {
   const plan = segment.funnelForecast;
   return plan?.entry == null && n.funnelStages.slice(1).every(({id}) => plan?.rates?.[id] == null);
 }
+function updateFunnelHint(scope, selected, mode) {
+  const hasExample = scope.some(segment => segment.funnelExamples?.[mode]?.length);
+  let text;
+  if (!scope.length) text = 'Добавь сегмент, чтобы начать расчёт.';
+  else if (!selected) text = 'Складываем число людей из всех сегментов на каждом этапе. Раскрой этап и нажми на группу, чтобы изменить её данные.';
+  else if (mode === 'forecast') text = 'Введи число людей на входе и процент перехода с предыдущего этапа. Uniter рассчитает каждый следующий этап. Факт сохранится отдельно.';
+  else text = 'Введи вручную число людей на каждом этапе за один период. Возьми данные из аналитики или CRM. Из финансовой модели они сюда не переносятся.';
+  if (hasExample) text = 'В расчёте есть данные из примера. ' + text;
+  $('nmtFunnelFieldsHint').textContent = text;
+}
 function nmtUpdateFunnel() {
   const n = funnelModel.nmt;
   const {segments, funnelStages, funnelMode} = n;
-  nmtSyncFunnelOptions(segments);
   const selected = segments[nmtFunnelIndex()];
+  updateFunnelSegments(n, selected);
   const scope = selected ? [selected] : segments;
+  updateFunnelHint(scope, selected, funnelMode);
   const {counts, coverage, valid, invalid, conversion} = nmtFunnelStats(funnelStages, scope, funnelMode);
+  if (!selected && segments.length) renderFunnelBreakdown(n, counts);
   const maximum = Math.max(...counts, 1);
   const countText = value => value === null ? '—' : num(value);
   const stages = $('nmtFunnelStages');
@@ -1829,8 +2148,10 @@ function nmtUpdateFunnel() {
   const changedLayout = stages.dataset.layout !== n.funnelLayout;
   stages.dataset.layout = n.funnelLayout;
   const period = $('nmtFunnelPeriodLabel');
-  period.textContent = n.funnelPeriod.trim();
-  period.hidden = !period.textContent;
+  const source = !selected ? (segments.length ? 'сумма сегментов' : '')
+    : selected.funnelExamples?.[funnelMode]?.length ? 'есть пример'
+    : funnelMode === 'forecast' ? 'расчёт по конверсии' : 'ручной ввод';
+  period.textContent = [funnelMode === 'forecast' ? 'Прогноз' : 'Факт', source, n.funnelPeriod.trim()].filter(Boolean).join(' · ');
   const rows = [...$('nmtFunnelEditor').children];
   let biggestDrop = {index: -1, count: 0};
   const chart = prepareFunnelChart(stages, funnelStages, changedLayout);
@@ -1844,9 +2165,14 @@ function nmtUpdateFunnel() {
     if (row?.dataset.stageId === item.id) {
       row.toggleAttribute('data-invalid', bad && !!selected);
       const label = row.querySelector('[data-funnel-value-label]');
-      if (label) label.textContent = funnelMode === 'forecast' && i ? 'Конверсия в этап «' + name + '», %' : name;
+      label.textContent = name;
       const input = row.querySelector('[data-funnel-value]');
+      const badge = row.querySelector('.nmt-funnel__badge');
+      badge.hidden = !selected?.funnelExamples?.[funnelMode]?.includes(item.id);
       if (input) {
+        if (badge.hidden) input.removeAttribute('aria-describedby');
+        else input.setAttribute('aria-describedby', badge.id);
+        if (funnelMode === 'forecast' && i) input.setAttribute('aria-label', 'Конверсия в этап «' + name + '», %');
         if (bad || !input.validity.valid) input.setAttribute('aria-invalid', 'true');
         else input.removeAttribute('aria-invalid');
       }
@@ -1879,9 +2205,10 @@ function nmtUpdateFunnel() {
   $('nmtFunnelRequired').textContent = nmtFunnelRequired(funnelStages, selected?.funnelForecast);
   const summary = $('nmtFunnelSummary');
   summary.toggleAttribute('data-invalid', !valid);
-  summary.classList.toggle('nmt-funnel__sr', conversion !== null);
+  summary.classList.toggle('nmt-funnel__sr', conversion !== null && !!selected);
   if (!scope.length) summary.textContent = 'Добавь первый сегмент, чтобы заполнить воронку.';
   else if (!valid) summary.textContent = 'В одном из сегментов число участников выросло. Следующий этап не может быть больше предыдущего.';
+  else if (!selected && conversion !== null) summary.textContent = `Общая конверсия = ${num(counts.at(-1))} ÷ ${num(counts[0])} × 100 = ${num(conversion, 2)}%`;
   else if (conversion !== null) summary.textContent = `Конверсия от первого до последнего этапа · ${num(conversion, 2)}%`;
   else if (counts[0] === 0) summary.textContent = 'На входе 0 участников. Конверсия не определена.';
   else summary.textContent = selected ? 'Введи данные по этапам, чтобы увидеть конверсию.'
@@ -1915,9 +2242,40 @@ function nmtFunnelExportRows(n) {
   }
   return rows;
 }
-$('nmtFunnelSegment').addEventListener('change', () => {
-  nmtRenderFunnelFields();
-  nmtUpdateFunnel();
+function toggleFunnelCreator(open) {
+  const form = $('nmtFunnelNew');
+  form.hidden = !open;
+  $('nmtFunnelAddSegment').setAttribute('aria-expanded', String(open));
+  form.reset();
+  $('nmtFunnelNewName').setCustomValidity('');
+  if (open) $('nmtFunnelNewName').focus();
+}
+$('nmtFunnelNew').addEventListener('submit', event => {
+  event.preventDefault();
+  const field = $('nmtFunnelNewName');
+  const name = field.value.trim();
+  const segments = funnelModel.nmt.segments;
+  if (segments.length >= 100) return;
+  if (!name || segments.some((s, i) => nmtFunnelSegmentName(s,i).toLowerCase() === name.toLowerCase())) {
+    field.setCustomValidity(name ? 'Сегмент с таким названием уже есть' : 'Введи название сегмента');
+    field.reportValidity();
+    return;
+  }
+  const item = {...clone(nmtInitial.segments[0]), name};
+  changeFunnel('Добавлен сегмент', () => {
+    segments.push(item);
+    watchRowIds(segments, 'segment');
+    rememberFunnelScope(nmtFunnelSegmentKey(item));
+  });
+  toggleFunnelCreator(false);
+  focusFunnelValue(0);
+});
+$('nmtFunnelNewName').oninput = event => event.target.setCustomValidity('');
+$('nmtFunnelNew').addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    toggleFunnelCreator(false);
+    $('nmtFunnelAddSegment').focus();
+  }
 });
 $('nmtFunnel').addEventListener('input', e => {
   const input = e.target;
@@ -1938,6 +2296,9 @@ $('nmtFunnel').addEventListener('input', e => {
   } else if (funnelValue && segment) {
     historyBegin('Данные воронки');
     const plan = segment.funnelForecast ??= {rates: {}};
+    if (stage && segment.funnelExamples?.[n.funnelMode]) {
+      segment.funnelExamples[n.funnelMode] = segment.funnelExamples[n.funnelMode].filter(id => id !== stage.id);
+    }
     if (funnelValue === 'count') segment[stage.id] = nmtFunnelCount(input.value);
     else if (funnelValue === 'rate') plan.rates[stage.id] = nmtFunnelRate(input.value);
     else plan[funnelValue] = nmtFunnelCount(input.value);
@@ -1948,18 +2309,22 @@ $('nmtFunnel').addEventListener('input', e => {
   saveFunnel();
   historyTimer=setTimeout(historyCommit,750);
 });
-$('nmtFunnel').addEventListener('change', e => {
-  if (e.target.id === 'nmtFunnelLayout') {
-    changeFunnel('Вид графика', () => { funnelModel.nmt.funnelLayout = e.target.value; });
-  } else historyCommit();
-});
+$('nmtFunnel').addEventListener('change', () => historyCommit());
 $('nmtFunnel').addEventListener('click', e => {
   const button = e.target.closest('button');
   if (!button) return;
-  if (button.id === 'nmtFunnelSettingsToggle') {
+  if (button.id === 'nmtFunnelAddSegment' || button.id === 'nmtFunnelCancel') {
+    const open = $('nmtFunnelNew').hidden;
+    toggleFunnelCreator(open);
+    if (!open) $('nmtFunnelAddSegment').focus();
+    return;
+  }
+  if (button.id === 'nmtFunnelSettingsToggle' || button.id === 'nmtFunnelDone') {
     const settings = $('nmtFunnelSettings');
     settings.hidden = !settings.hidden;
-    button.setAttribute('aria-expanded', String(!settings.hidden));
+    $('nmtFunnelSettingsToggle').setAttribute('aria-expanded', String(!settings.hidden));
+    if (settings.hidden) $('nmtFunnelSettingsToggle').focus();
+    else settings.scrollIntoView({block:'nearest', behavior:'instant'});
     return;
   }
   const n = funnelModel.nmt;
@@ -1970,6 +2335,8 @@ $('nmtFunnel').addEventListener('click', e => {
     changeFunnel('Вид графика', () => { n.funnelLayout = button.dataset.funnelLayout; });
   } else if (button.id === 'nmtFunnelExample' && segment && canFillExample(n, segment)) {
     changeFunnel('Пример воронки', () => {
+      segment.funnelExamples ??= {};
+      segment.funnelExamples[n.funnelMode] = stages.map(stage => stage.id);
       const rates = [100, 40, 45, 44.45];
       let count = 12500;
       stages.forEach(({id}, i) => {
@@ -1985,17 +2352,10 @@ $('nmtFunnel').addEventListener('click', e => {
     });
   } else if (funnelMode && n.funnelMode !== funnelMode) {
     changeFunnel('Режим воронки', () => { n.funnelMode = funnelMode; });
-  } else if (button.id === 'nmtFunnelAddSegment' && n.segments.length < 100) {
-    const segment = {...clone(nmtInitial.segments[0]), name:'Сегмент ' + (n.segments.length + 1)};
-    changeFunnel('Добавлен сегмент', () => n.segments.push(segment));
-    $('nmtFunnelSegment').value = nmtFunnelSegmentKey(segment);
-    nmtRenderFunnelFields();
-    nmtUpdateFunnel();
-    $('nmtFunnelEditor').querySelector('[data-funnel-value]').focus();
   } else if (button.id === 'nmtFunnelAddStage' && stages.length < nmtFunnelMaxStages) {
     const id = 'funnel-' + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
     changeFunnel('Добавлен этап', () => stages.push({id, label:''}));
-    $('nmtFunnelEditor').lastElementChild.querySelector('[data-funnel-name]').focus();
+    $('nmtFunnelStructure').lastElementChild.querySelector('[data-funnel-name]').focus();
   } else if (funnelAction) {
     const id = button.closest('[data-stage-id]').dataset.stageId;
     const index = stages.findIndex(stage => stage.id === id);
@@ -2005,6 +2365,9 @@ $('nmtFunnel').addEventListener('click', e => {
         stages.splice(index, 1);
         n.segments.forEach(segment => {
           delete segment[id];
+          for (const [mode, ids] of Object.entries(segment.funnelExamples || {})) {
+            segment.funnelExamples[mode] = ids.filter(key => key !== id);
+          }
           if (segment.funnelForecast) delete segment.funnelForecast.rates[id];
         });
       });
@@ -2014,7 +2377,7 @@ $('nmtFunnel').addEventListener('click', e => {
       if (!stages[focus]) return;
       changeFunnel('Перемещён этап', () => stages.splice(focus, 0, stages.splice(index, 1)[0]));
     }
-    const row = $('nmtFunnelEditor').children[focus];
+    const row = $('nmtFunnelStructure').children[focus];
     const action = row.querySelector(`[data-funnel-action="${funnelAction}"]:not(:disabled)`);
     (action || row.querySelector('[data-funnel-name]')).focus();
   }
@@ -2022,7 +2385,7 @@ $('nmtFunnel').addEventListener('click', e => {
 function riskLevel(score){return score>=16?'high':score>=8?'medium':'low'}
 function riskLabel(score){return score>=16?'Высокий приоритет':score>=8?'Средний приоритет':'Низкий приоритет'}
 function riskPriority(r,i){const score=r.impact*r.uncertainty;const control=(key,label)=>`<div class="risk-control"><label for="nmt-risks-${i}-${key}">${label}</label><output id="risk-${key}-${i}" for="nmt-risks-${i}-${key}">${r[key]}/5</output><input id="nmt-risks-${i}-${key}" type="range" min="1" max="5" step="1" value="${r[key]}" data-nmt-key="${key}" data-nmt-collection="risks" data-nmt-index="${i}"></div>`;return `<div class="risk-priority" id="riskPriority${i}" data-level="${riskLevel(score)}"><div class="risk-caption">Приоритет проверки гипотезы</div><div class="risk-readout"><strong class="risk-score" id="nmtScore${i}">${score}/25</strong><span class="risk-level" id="riskLevel${i}">${riskLabel(score)}</span></div><div class="risk-meter" role="progressbar" aria-label="Приоритет гипотезы" aria-valuemin="0" aria-valuemax="25" aria-valuenow="${score}"><div style="width:${score/25*100}%"></div></div><div class="risk-rule"></div>${control('impact','Влияние')}${control('uncertainty','Неопределённость')}</div>`}
-function renderNmt(){const n=state.nmt;watchRowIds(n.segments,'segment');watchRowIds(n.risks,'risk');let f=nmtField;$('nmtGoalFields').innerHTML=f('goal','Бизнес-цель',n.goal,{placeholder:'Что хотим изменить?'})+f('metric','Ключевая метрика',n.metric,{placeholder:'Например, маржинальный доход'})+f('target','Целевое значение / срок',n.target,{placeholder:'Результат и дата'})+f('constraint','Главное ограничение',n.constraint,{placeholder:'Что мешает росту?',area:true});$('nmtSegmentRows').innerHTML=n.segments.map((r,i)=>{let o={collection:'segments',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Сегмент ${i+1}</strong><button data-nmt-remove="segments" data-nmt-index="${i}" title="Удалить сегмент">×</button></div><div class="nmt-fields">${f('name','Название',r.name,o)}${f('group','ABCDX · оценка вручную',r.group,{...o,options:['—','A','B','C','D','X']})}${f('job','Core Job · работа клиента',r.job,{...o,area:true,placeholder:'Какого результата хочет достичь клиент?'})}${f('context','Контекст / текущая альтернатива',r.context,{...o,area:true})}${f('value','Ценностное предложение',r.value,{...o,area:true})}${f('satisfaction','Удовлетворённость',r.satisfaction,{...o,options:['Не измерено','Высокая','Средняя','Низкая']})}</div><div class="nmt-seg-numbers">${f('clients','Платящих / мес.',r.clients,{...o,number:true,step:1})}${f('price','Доход / клиента, $',r.price,{...o,number:true})}${f('cost','Перем. затраты / клиента, $',r.cost,{...o,number:true})}${f('cac','CAC, $',r.cac,{...o,number:true})}${f('churn','Churn / мес., %',r.churn,{...o,number:true,max:100})}</div></article>`}).join('')||'<div class="hint">Добавь первый сегмент.</div>';$('nmtFixed').value=n.fixed;$('nmtRiskRows').innerHTML=n.risks.map((r,i)=>{let o={collection:'risks',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Гипотеза ${i+1}</strong><button data-nmt-remove="risks" data-nmt-index="${i}" title="Удалить гипотезу">×</button></div><div class="nmt-fields">${f('name','Рискованное предположение',r.name,{...o,wide:true,placeholder:'Что должно быть правдой для успеха?'})}${riskPriority(r,i)}${f('status','Статус',r.status,{...o,options:['Не проверена','В работе','Подтверждена','Опровергнута']})}${f('threshold','Критерий успеха',r.threshold,o)}${f('test','Эксперимент / способ проверки',r.test,{...o,area:true,wide:true})}</div></article>`}).join('')||'<div class="hint">Добавь гипотезу для проверки.</div>';$('nmtMoveFields').innerHTML=f('decision','Решение',n.decision,{options:['Не принято','GO','NARROW','PIVOT','STOP']})+f('owner','Ответственный / срок',n.owner)+f('move','Следующий ход',n.move,{area:true})+f('criterion','Критерий результата',n.criterion,{area:true});nmtUpdate()}
+function renderNmt(){const n=state.nmt;watchRowIds(n.segments,'segment');watchRowIds(n.risks,'risk');let f=nmtField;$('nmtGoalFields').innerHTML=f('goal','Бизнес-цель',n.goal,{placeholder:'Что хотим изменить?'})+f('metric','Ключевая метрика',n.metric,{placeholder:'Например, маржинальный доход'})+f('target','Целевое значение / срок',n.target,{placeholder:'Результат и дата'})+f('constraint','Главное ограничение',n.constraint,{placeholder:'Что мешает росту?',area:true});$('nmtSegmentRows').innerHTML=n.segments.map((r,i)=>{let o={collection:'segments',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Сегмент ${i+1}</strong><a class="nmt-funnel-link" href="#nmtFunnel" data-open-funnel="${i}">Воронка сегмента ↗</a><button data-nmt-remove="segments" data-nmt-index="${i}" title="Удалить сегмент">×</button></div><div class="nmt-fields">${f('name','Название',r.name,o)}${f('group','ABCDX · оценка вручную',r.group,{...o,options:['—','A','B','C','D','X']})}${f('job','Core Job · работа клиента',r.job,{...o,area:true,placeholder:'Какого результата хочет достичь клиент?'})}${f('context','Контекст / текущая альтернатива',r.context,{...o,area:true})}${f('value','Ценностное предложение',r.value,{...o,area:true})}${f('satisfaction','Удовлетворённость',r.satisfaction,{...o,options:['Не измерено','Высокая','Средняя','Низкая']})}</div><div class="nmt-seg-numbers">${f('clients','Платящих / мес.',r.clients,{...o,number:true,step:1})}${f('price','Доход / клиента, $',r.price,{...o,number:true})}${f('cost','Перем. затраты / клиента, $',r.cost,{...o,number:true})}${f('cac','CAC, $',r.cac,{...o,number:true})}${f('churn','Churn / мес., %',r.churn,{...o,number:true,max:100})}</div></article>`}).join('')||'<div class="hint">Добавь первый сегмент.</div>';$('nmtFixed').value=n.fixed;$('nmtRiskRows').innerHTML=n.risks.map((r,i)=>{let o={collection:'risks',i};return `<article class="nmt-card"><div class="nmt-card-top"><strong>Гипотеза ${i+1}</strong><button data-nmt-remove="risks" data-nmt-index="${i}" title="Удалить гипотезу">×</button></div><div class="nmt-fields">${f('name','Рискованное предположение',r.name,{...o,wide:true,placeholder:'Что должно быть правдой для успеха?'})}${riskPriority(r,i)}${f('status','Статус',r.status,{...o,options:['Не проверена','В работе','Подтверждена','Опровергнута']})}${f('threshold','Критерий успеха',r.threshold,o)}${f('test','Эксперимент / способ проверки',r.test,{...o,area:true,wide:true})}</div></article>`}).join('')||'<div class="hint">Добавь гипотезу для проверки.</div>';$('nmtMoveFields').innerHTML=f('decision','Решение',n.decision,{options:['Не принято','GO','NARROW','PIVOT','STOP']})+f('owner','Ответственный / срок',n.owner)+f('move','Следующий ход',n.move,{area:true})+f('criterion','Критерий результата',n.criterion,{area:true});nmtUpdate()}
 function nmtCalculate(n){const rows=n.segments.map(r=>{const contribution=r.price-r.cost,rev=r.clients*r.price,gross=r.clients*contribution,ltv=r.churn>0?contribution/(r.churn/100):NaN;return {...r,contribution,rev,gross,ltv,ratio:r.cac>0&&Number.isFinite(ltv)?ltv/r.cac:NaN,payback:contribution>0?r.cac/contribution:NaN}});const revenue=rows.reduce((a,r)=>a+r.rev,0),gross=rows.reduce((a,r)=>a+r.gross,0),risks=n.risks.filter(r=>r.name.trim()&&['Не проверена','В работе'].includes(r.status)).sort((a,b)=>b.impact*b.uncertainty-a.impact*a.uncertainty);return {rows,revenue,gross,profit:gross-n.fixed,risk:risks[0]}}
 function saveNmt(){try{localStorage.setItem(projectKey(key),JSON.stringify(state));localStorage.setItem(projectKey('uniter-profiles-v1'),JSON.stringify(profiles))}catch{}}
 function nmtUpdate(){const n=state.nmt,r=nmtCalculate(n);set('nRevenue',usd(r.revenue,2));set('nGross',usd(r.gross,2));colored('nGross',r.gross);set('nProfit',usd(r.profit,2));colored('nProfit',r.profit);set('nMargin',r.revenue>0?num(r.gross/r.revenue*100,1)+'% маржа':'—');set('nRisk',r.risk?`${r.risk.impact*r.risk.uncertainty}/25`:'—');set('nRiskLabel',r.risk?r.risk.name:'Нет открытых гипотез');$('nmtEcoRows').innerHTML=r.rows.map(a=>`<tr><td>${esc(a.name||'Без названия')}</td><td>${usd(a.rev,2)}</td><td class="${a.gross<0?'bad':'good'}">${usd(a.gross,2)}</td><td>${Number.isFinite(a.ratio)?num(a.ratio,2)+'×':'—'}</td><td>${Number.isFinite(a.payback)?num(a.payback,1)+' мес.':'—'}</td></tr>`).join('');n.risks.forEach((a,i)=>{const score=a.impact*a.uncertainty,card=$('riskPriority'+i);if(!card)return;set('nmtScore'+i,num(score,1)+'/25');set('riskLevel'+i,riskLabel(score));set('risk-impact-'+i,a.impact+'/5');set('risk-uncertainty-'+i,a.uncertainty+'/5');card.dataset.level=riskLevel(score);const meter=card.querySelector('.risk-meter');meter.setAttribute('aria-valuenow',score);meter.firstElementChild.style.width=(score/25*100)+'%'}) ;set('nmtSuggested',r.risk?'Кандидат на следующую проверку: '+r.risk.name+' · '+r.risk.impact*r.risk.uncertainty+'/25'+(r.risk.test?' · '+r.risk.test:''):'Добавь рискованное предположение, чтобы определить приоритет проверки.');saveNmt();scheduleNumberFit()}
@@ -2137,6 +2500,7 @@ function syncFunnelRoute(open) {
   panel.hidden = !open;
   $('overview').classList.toggle('funnel-workspace', open);
   if (open) {
+    toggleFunnelCreator(false);
     renderFunnel();
     window.scrollTo({top:0, behavior:'instant'});
     return;
