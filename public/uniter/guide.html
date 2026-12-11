@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<title>Как работать в Uniter — гайд по калькулятору и воронке продаж</title>
+<style>
+@font-face{font-family:Manrope;src:url("../brand/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url("../brand/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root {
+  color-scheme: dark;
+  --bg: #121212;
+  --panel: #1d1d1f;
+  --sub: #28282c;
+  --edge: #ffffff1c;
+  --muted: #b5b5c0;
+  --accent: #b9c1ff;
+  --green: #6ce6bc;
+  --blue: #434fff;
+  --shadow: 0 2px 3px #0002, 0 6px 18px #0002, inset 0 1px #ffffff08;
+  scroll-padding-top: 86px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: #fafafa; font: 500 15px/1.65 Manrope, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+h1,h2,h3,p,figure,ol,dl,dd { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+button { cursor: pointer; font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.guide-header { position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--edge); background: #121212f5; backdrop-filter: blur(16px); }
+.guide-header__row, .guide { width: min(100%,1344px); margin: auto; padding-inline: max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right)); }
+.guide-header__row, .guide-brand, .guide-back, .guide-bar, .example__line { display: flex; align-items: center; gap: 12px; }
+.guide-header__row { justify-content: space-between; min-height: 64px; }
+.guide-brand, .guide-back { text-decoration: none; color: white; font-size: 14px; font-weight: 750; }
+.guide-brand svg { width: 30px; height: 30px; }
+.guide-brand span { font-size: 13px; color: var(--muted); font-weight: 500; border-left: 1px solid var(--edge); padding-left: 12px; }
+.guide-back, .guide-cta { border: 1px solid var(--edge); border-radius: 11px; background: var(--sub); padding: 8px 14px; font-weight: 650; font-size: 14px; }
+.guide { display: grid; grid-template-columns: 242px minmax(0,1fr); align-items: start; gap: clamp(26px,4vw,64px); padding-block: 32px max(100px,env(safe-area-inset-bottom)); }
+.guide-index {
+  position: sticky; top: 90px; max-height: calc(100dvh - 110px); overflow: auto; scrollbar-width: thin;
+  padding: 8px; background: var(--panel); border: 1px solid var(--edge); border-radius: 20px; box-shadow: var(--shadow);
+}
+.guide-index__label { color: var(--muted); padding: 10px 12px; font-size: 12px; font-weight: 600; }
+.guide-index nav { counter-reset: chapter; }
+.guide-index a { counter-increment: chapter; display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 8px 10px; border-radius: 12px; color: #d5d5da; text-decoration: none; font-size: 13px; font-weight: 600; }
+.guide-index a::before { content: counter(chapter,decimal-leading-zero); color: #9797a6; font-size: 12px; font-weight: 600; }
+.guide-index a:hover, .guide-back:hover { background: #323237; }
+.guide-index [aria-current] { color: white; background: #3b3b40; box-shadow: var(--shadow); }
+.guide-index [aria-current]::before { color: var(--accent); }
+.guide-index__toggle { display: none; }
+.guide-content { min-width: 0; }
+.guide-chapter { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(300px,1fr); gap: clamp(24px,3vw,48px); align-items: center; padding: 46px 0; border-bottom: 1px solid var(--edge); }
+.guide-chapter:first-child { padding-top: 8px; }
+.guide-chapter:last-of-type { border: 0; }
+.guide-chapter__number { color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+h1,h2 { font-weight: 750; text-wrap: balance; line-height: 1.16; letter-spacing: -.045em; }
+h1 { font-size: clamp(34px,3.6vw,52px); }
+h2 { font-size: clamp(25px,2.3vw,33px); }
+h3 { margin: 18px 0 6px; font-size: 16px; }
+.guide-chapter p { margin-top: 13px; color: #d4d4dc; }
+.guide-chapter p strong, .guide-steps strong { color: white; }
+.guide-steps { list-style: none; padding: 0; margin-top: 18px; counter-reset: task; display: grid; gap: 12px; }
+.guide-steps li { position: relative; padding-left: 34px; color: #d4d4dc; counter-increment: task; }
+.guide-steps li::before {
+  content: counter(task); position: absolute; left: 0; top: 1px; display: grid; place-items: center;
+  width: 23px; height: 23px; border-radius: 8px; background: #2c2e4d; box-shadow: inset 0 0 0 1px #a2aaff22; font-size: 12px; color: #d2d6ff; font-weight: 700;
+}
+.guide-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--blue); color: white; margin-top: 20px; text-decoration: none; min-height: 44px; }
+.guide-cta:hover { background: #5361ff; }
+.guide-bar { margin-top: 20px; flex-wrap: wrap; }
+.guide-bar a { font-size: 14px; padding-block: 4px; }
+.example {
+  --pad: clamp(18px,2.1vw,30px);
+  position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 16px;
+  min-width: 0; padding: var(--pad); border-radius: 22px; border: 1px solid var(--edge);
+  box-shadow: var(--shadow); background: radial-gradient(ellipse at 92% -35%,#464ca050, transparent 70%),var(--panel);
+}
+.example::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(#fff2 0.7px, transparent 1px) 0 0/13px 13px; mask-image: radial-gradient(ellipse at right top,black,transparent 70%); }
+.example__label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #dadbe4; font-weight: 650; }
+.example__label::before { content: ""; width: 7px; height: 7px; background: #969fff; box-shadow: 0 0 0 4px #818bfd1a; border-radius: 50%; margin: 0 4px; }
+.example__big { display: block; line-height: 1.15; font-size: clamp(26px,2.4vw,38px); letter-spacing: -.045em; color: white; font-weight: 750; }
+.example__result { color: var(--green); }
+.example__line { justify-content: space-between; font-size: 14px; gap: 8px; }
+.example__line strong { flex: none; }
+.example__line + .example__line { border-top: 1px solid var(--edge); padding-top: 12px; }
+.example__pill { display: inline-block; padding: 4px 9px; border-radius: 9px; color: var(--green); background: #2ed0921c; font-size: 13px; font-weight: 650; }
+.example figcaption, .example__note, .example small { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.example figcaption { border-top: 1px solid var(--edge); padding-top: 14px; }
+.example__rail { border-radius: 8px; background: #fff1; height: 10px; overflow: hidden; display: flex; }
+.example__rail i { display: block; width: var(--width); background: var(--color,#8e9bff); border-radius: 2px; }
+.example__split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.example__split > div { padding: 12px; background: #141416; border-radius: 14px; font-size: 12px; color: var(--muted); }
+.example__split strong { display: block; color: white; font-size: 20px; font-weight: 750; letter-spacing: -.03em; }
+.example__switch { display: flex; padding: 4px; gap: 2px; border: 1px solid var(--edge); background: #121214; border-radius: 14px; }
+.example__switch button { flex: 1 1 auto; font-weight: 650; border: 0; min-height: 44px; font-size: 13px; padding: 4px 8px; background: transparent; border-radius: 10px; color: var(--muted); }
+.example__switch [aria-pressed="true"] { color: #fff; background: #3b3b40; box-shadow: var(--shadow); }
+.example__flow { display: grid; gap: 12px; }
+.example__flow > div { display: grid; align-items: center; grid-template-columns: 40% 1fr auto; gap: 10px; font-size: 13px; }
+.example__flow i { width: var(--width); margin: auto; height: 37px; background: linear-gradient(115deg, #fff3,transparent 55%),var(--color); border-radius: 7px; box-shadow: inset 0 1px #ffffff45, 0 3px 12px #0003; }
+.example__flow strong { text-align: right; }
+.example input[type="range"] { display: block; margin: 2px 0; width: 100%; accent-color: #8c96ff; min-height: 36px; }
+.example__drawing { display: block; width: 100%; max-height: 205px; }
+.example__drawing text { fill: var(--muted); font: 600 12px Manrope, sans-serif; }
+.example__steps { padding-left: 22px; margin-left: 6px; border-left: 1px dashed #777785; display: grid; gap: 22px; }
+.example__steps div { position: relative; display: grid; gap: 2px; }
+.example__steps div::before { content: ""; position: absolute; width: 10px; height: 10px; top: 7px; left: -28px; border-radius: 50%; background: var(--color,#a2abff); box-shadow: 0 0 0 4px #282936; }
+.guide-end { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--edge); padding-top: 20px; font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .example__flow i, .example__rail i { transition: width .38s cubic-bezier(.2,.75,.2,1); }
+  .example__switch button, .guide-index a { transition: color .18s, background .18s; }
+  @supports (animation-timeline: view()) {
+    @keyframes guide-arrive { from { opacity: .2; transform: translateY(14px); } }
+    .example { animation: guide-arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 25%; }
+  }
+}
+@media (max-width: 1100px) {
+  .guide { grid-template-columns: 210px minmax(0,1fr); }
+  .guide-chapter { grid-template-columns: minmax(0,1fr) minmax(275px,.9fr); }
+  .example__flow > div { grid-template-columns: 33% minmax(0,1fr) auto; gap: 6px; }
+  .example__switch button { padding-inline: 4px; font-size: 12px; }
+}
+@media (max-width: 950px) {
+  .guide { display: block; padding-top: 14px; }
+  .guide-index { position: sticky; z-index: 2; top: 64px; padding: 4px; margin: 0 0 22px; border-radius: 14px; max-height: calc(100dvh - 76px); }
+  .guide-index__label { display: none; }
+  .guide-index__toggle { background: transparent; padding: 8px 11px; border: 0; display: flex; min-height: 44px; width: 100%; justify-content: space-between; align-items: center; font-size: 14px; }
+  .guide-index__toggle::after { content: ""; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin-right: 5px; }
+  .guide-index__toggle[aria-expanded="true"]::after { transform: rotate(225deg); }
+  .guide-index__toggle[aria-expanded="false"] + nav { display: none; }
+  :root { scroll-padding-top: 136px; }
+}
+@media (max-width: 690px) {
+  .guide-header__row, .guide { padding-inline: max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right)); }
+  .guide-chapter { grid-template-columns: minmax(0,1fr); gap: 22px; padding: 32px 0; }
+  .guide-brand span { display: none; }
+  .guide-back { padding: 9px 12px; }
+  .example { --pad: 16px; }
+  .example__flow > div { grid-template-columns: 35% minmax(0,1fr) auto; }
+  .guide-index nav a { font-size: 14px; }
+}
+@media print {
+  .guide-index, .guide-header, .guide-cta, .guide-bar, .guide-end { display: none; }
+  .guide { display: block; }
+  .guide-chapter { break-inside: avoid; }
+  * { color: black !important; box-shadow: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="guide-header">
+  <div class="guide-header__row">
+    <a class="guide-brand" href="#start">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a96aff"/><stop offset=".48" stop-color="#5139f5"/><stop offset="1" stop-color="#3516bb"/></linearGradient></defs><rect width="100" height="100" rx="27" fill="url(#brand)"/><path d="M27 33V51a23 23 0 0 0 46 0V33" fill="none" stroke="white" stroke-width="7.5" stroke-linecap="round"/></svg>
+      Uniter <span>Гайд</span>
+    </a>
+    <a href="./#overview" class="guide-back" data-app><span aria-hidden="true">←</span> К расчётам</a>
+  </div>
+</header>
+<div class="guide">
+  <aside class="guide-index">
+    <div class="guide-index__label">Содержание</div>
+    <button class="guide-index__toggle" aria-label="Содержание гайда" aria-controls="topics" aria-expanded="false">Содержание</button>
+    <nav id="topics" aria-label="Содержание">
+      <a href="#start" aria-current="location">С чего начать</a>
+      <a href="#funnel">Воронка продаж</a>
+      <a href="#forecast">Прогноз и цель</a>
+      <a href="#revenue">Монетизация</a>
+      <a href="#costs">Расходы</a>
+      <a href="#margin">Маржа и песочница</a>
+      <a href="#breakeven">Безубыточность</a>
+      <a href="#retention">LTV и CAC</a>
+      <a href="#segments">Сегменты в NMT</a>
+      <a href="#risks">Гипотезы и решения</a>
+      <a href="#experiments">Эксперименты</a>
+      <a href="#save">История и экспорт</a>
+    </nav>
+  </aside>
+  <main class="guide-content">
+    <section class="guide-chapter" id="start">
+      <div>
+        <div class="guide-chapter__number">01 / 12 · Первый расчёт</div>
+        <h1>Как работать в Uniter</h1>
+        <p>Чтобы понять, где теряются клиенты, открой <a href="#funnel">воронку продаж</a>. Чтобы посчитать доход от подписки, начни с <a href="#revenue">монетизации</a>. Выбрать следующую проверку поможет раздел <a href="#risks">гипотез</a>.</p>
+        <ol class="guide-steps">
+          <li>Открой меню проекта слева, на телефоне оно вверху. Выбери расчёт или нажми <strong>«Новый проект»</strong>. Карандаш у заголовка меняет название.</li>
+          <li>В следующем меню выбери <strong>SaaS</strong> для подписки с пакетами, <strong>PaaS</strong> для оплаты за ресурсы или <strong>Next Move Theory</strong> для работы с сегментами и гипотезами.</li>
+          <li>В «Обзоре» уже есть пример. Замени исходные числа своими. Кнопки сценариев меняют сразу несколько параметров, включая аудиторию, конверсию и отток.</li>
+        </ol>
+        <div class="guide-bar"><a href="#funnel">Разобрать воронку ↓</a><a href="#save">Сохранить расчёт</a></div>
+      </div>
+      <figure class="example">
+        <div class="example__label">Пример · подписка без доплат</div>
+        <div><small>Выручка за месяц</small><output id="income" class="example__big">$1 050</output></div>
+        <div class="example__split"><div>Платят за месяц<strong>70 чел.</strong></div><div>Цена подписки<strong id="priceValue">$15</strong></div></div>
+        <div>
+          <label for="price" class="example__line">Измени цену подписки</label>
+          <input id="price" type="range" min="5" max="40" value="15" step="1">
+          <div class="example__line"><small>$5</small><small>$40</small></div>
+        </div>
+        <figcaption>Двигай ползунок. Примеры в гайде не меняют проект. В следующих разделах цена подписки остаётся $15.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="funnel">
+      <div>
+        <div class="guide-chapter__number">02 / 12 · Откуда берутся данные</div>
+        <h2>Воронка продаж</h2>
+        <p><strong>В «Факте» ты вводишь числа вручную.</strong> Uniter считает конверсию и потери. Подключения к CRM или аналитике нет. Выручка и число платящих в «Обзоре» воронку не заполняют.</p>
+        <ol class="guide-steps">
+          <li>Открой <strong>«Настроить этапы»</strong>. Укажи период и путь клиента. Период служит подписью. Перед вводом нового месяца сохрани предыдущий расчёт в JSON.</li>
+          <li>Дай первому сегменту имя «Поиск». Сегмент объединяет людей с общим признаком. Для второго источника нажми <strong>«Добавить сегмент»</strong> и назови его «Реклама».</li>
+          <li>Отбери в аналитике посетителей из поиска за выбранный период. Узнай, кто из них оставил заявку, начал пользоваться продуктом и впервые заплатил. Сверь заявки с CRM, оплаты с платёжной системой. Считай людей, каждого один раз на этапе.</li>
+          <li>Внеси числа в поля «Поиска». На телефоне нажми <strong>«Ввести данные»</strong>. Повтори для «Рекламы». Отнеси каждого человека только к одной группе. У обеих групп одинаковые этапы.</li>
+          <li>В <strong>«Все сегменты»</strong> раскрой этап и проверь слагаемые. Нажатие на группу откроет исходное поле. Пустое поле означает, что данных пока нет. Введи 0, если точно никто не дошёл.</li>
+        </ol>
+        <p>Если своих чисел пока нет, в пустой группе нажми «Подставить пример». Замени отмеченные поля своими значениями перед расчётом.</p>
+        <a class="guide-cta" href="./#nmtFunnel" data-app>Открыть воронку <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="example">
+        <div class="example__label">Пример · переключай сегменты</div>
+        <div class="example__switch" role="group" aria-label="Сегмент в примере">
+          <button type="button" aria-pressed="true" data-sample="total">Все сегменты</button>
+          <button type="button" aria-pressed="false" data-sample="search">Поиск</button>
+          <button type="button" aria-pressed="false" data-sample="ads">Реклама</button>
+        </div>
+        <div class="example__line"><strong>Общая конверсия</strong><output class="example__big example__result" id="conversion">7%</output></div>
+        <div class="example__flow">
+          <div><i style="--width:100%;--color:#9282ff"></i><span>Посетители</span><strong>1 000</strong></div>
+          <div><i style="--width:63%;--color:#6887fc"></i><span>Заявки</span><strong>400</strong></div>
+          <div><i style="--width:37%;--color:#35b3e4"></i><span>Активации</span><strong>140</strong></div>
+          <div><i style="--width:26%;--color:#25be96"></i><span>Оплаты</span><strong>70</strong></div>
+        </div>
+        <div class="example__line"><small>Посетители</small><strong id="entry">400 + 600 = 1 000</strong></div>
+        <div class="example__line"><small>Оплаты</small><strong id="exit">40 + 30 = 70</strong></div>
+        <figcaption id="explain">70 из 1 000 человек заплатили. Это 7%. Для общего итога делим сумму оплативших на сумму посетителей. У групп разный размер, поэтому среднее двух процентов даст неверный результат.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="forecast">
+      <div>
+        <div class="guide-chapter__number">03 / 12 · Планирование</div>
+        <h2>Прогноз и цель</h2>
+        <ol class="guide-steps">
+          <li>Выбери сегмент и включи <strong>«Прогноз»</strong>. Укажи, сколько человек ожидаешь на входе. Данные «Факта» сохранятся отдельно.</li>
+          <li>Для каждого перехода введи процент от предыдущего этапа. Возьми его с фактического графика или задай своё предположение. Uniter округляет число людей вниз на каждом шаге.</li>
+          <li>Задай <strong>цель на последнем этапе</strong>. В строке «Нужно на входе» появится минимальная аудитория. Если один из переходов равен 0%, положительная цель недостижима.</li>
+          <li>Первая иконка графика показывает воронку, вторая — полосы. Нажатие на этап ведёт к его полю. Смена вида сохраняет числа.</li>
+        </ol>
+      </div>
+      <figure class="example">
+        <div class="example__label">Прогноз · поиск</div>
+        <div class="example__steps">
+          <div><strong>500 посетителей</strong><small>Вводим на входе</small></div>
+          <div style="--color:#7998ff"><strong>250 заявок</strong><small>50% от 500</small></div>
+          <div style="--color:#36c5eb"><strong>100 активаций</strong><small>40% от 250</small></div>
+          <div style="--color:#39dbae"><strong>50 оплат</strong><small>50% от 100</small></div>
+        </div>
+        <figcaption>Чтобы получить 60 оплат при тех же переходах, нужно 120 активаций, 300 заявок и 600 посетителей.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="revenue">
+      <div>
+        <div class="guide-chapter__number">04 / 12 · SaaS и PaaS</div>
+        <h2>Монетизация</h2>
+        <p>Воронка показывает путь новых клиентов. В финансовой модели учитывай <strong>всех платящих за месяц</strong>, включая тех, кто продлил подписку.</p>
+        <ol class="guide-steps">
+          <li>В «Монетизации» укажи месячную активную аудиторию (MAU) и долю тех, кто платит. 70 платящих из 1 400 активных дают 5%. Посетители сайта и активные пользователи обычно различаются.</li>
+          <li>Для <strong>SaaS</strong> задай цену подписки, включённые токены, цену и размер дополнительного пакета. Выбери автоматическую докупку или укажи среднее число пакетов вручную.</li>
+          <li>Для <strong>PaaS</strong> задай базовый тариф, включённые единицы и цену блока сверх лимита. Выбери оплату по потреблению или введи количество оплачиваемых блоков.</li>
+          <li>Посмотри среднюю выручку с платящего (ARPPU). При доплатах она может превышать цену тарифа.</li>
+        </ol>
+      </div>
+      <figure class="example">
+        <div class="example__label">Два разных расчёта</div>
+        <div class="example__line"><strong>Воронка · новые оплаты</strong><span class="example__pill">7%</span></div>
+        <div class="example__rail"><i style="--width:7%"></i></div>
+        <small>70 новых клиентов из 1 000 посетителей</small>
+        <div class="example__line"><strong>Модель · платящие</strong><span class="example__pill">5%</span></div>
+        <div class="example__rail"><i style="--width:5%;--color:#63d7bb"></i></div>
+        <small>70 платящих из 1 400 активных</small>
+        <figcaption>В примере все платящие пришли в этом месяце. Если есть ещё 30 продлений, в модели будет 100 платящих, в воронке останется 70 новых.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="costs">
+      <div>
+        <div class="guide-chapter__number">05 / 12 · Себестоимость</div>
+        <h2>Расходы</h2>
+        <ol class="guide-steps">
+          <li>В таблице операций задай месячное потребление <strong>на одного платящего</strong>. Введи число операций, токены или единицы за операцию и её себестоимость по счёту поставщика.</li>
+          <li>Проверь, хватает ли лимита. В переменные расходы добавь затраты на бесплатных и платящих пользователей, процент и фиксированную комиссию за платёж.</li>
+          <li>Через «Добавить» внеси постоянные расходы за месяц, например аренду и зарплаты. Сверь статьи со счетами, чтобы не учесть одну услугу дважды.</li>
+        </ol>
+      </div>
+      <figure class="example">
+        <div class="example__label">Затраты за месяц</div>
+        <div class="example__big">$750</div>
+        <div class="example__rail"><i style="--width:46.67%"></i><i style="--width:53.33%;--color:#e1b475"></i></div>
+        <div class="example__line"><span>Переменные</span><strong>70 × $5 = $350</strong></div>
+        <div class="example__line"><span>Постоянные</span><strong>$400</strong></div>
+        <figcaption>Для простоты в примере все переменные затраты приходятся на платящих. Затраты на бесплатную аудиторию равны нулю.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="margin">
+      <div>
+        <div class="guide-chapter__number">06 / 12 · Финансовый результат</div>
+        <h2>Маржа и песочница</h2>
+        <ol class="guide-steps">
+          <li>В «Марже» измени цену, конверсию или аудиторию. Ползунки <strong>«Основной модели»</strong> сразу обновят «Обзор», прогноз прибыли и точку безубыточности.</li>
+          <li>Для отдельной проверки нажми <strong>«Из модели»</strong> в «Песочнице». Попробуй другую цену и себестоимость. Здесь считаются только доход и прямые затраты.</li>
+          <li>В «Финансовом результате» сверь выручку, затем вычти переменные и постоянные расходы. Так получишь операционную прибыль.</li>
+        </ol>
+      </div>
+      <figure class="example">
+        <div class="example__label">Как из выручки получается прибыль</div>
+        <div class="example__line"><span>Выручка</span><strong>$1 050</strong></div>
+        <div class="example__rail"><i style="--width:100%"></i></div>
+        <div class="example__line"><span>После переменных затрат</span><strong>$700</strong></div>
+        <div class="example__rail"><i style="--width:66.67%;--color:#55b7f6"></i></div>
+        <div class="example__line"><span>После постоянных</span><strong class="example__result">$300</strong></div>
+        <div class="example__rail"><i style="--width:28.57%;--color:#6ce6bc"></i></div>
+        <figcaption>Валовая маржинальность равна $700 ÷ $1 050 × 100 ≈ 66,7%. Из этих $700 ещё нужно покрыть $400 постоянных расходов.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="breakeven">
+      <div>
+        <div class="guide-chapter__number">07 / 12 · Точка безубыточности</div>
+        <h2>Сколько клиентов покроют расходы?</h2>
+        <ol class="guide-steps">
+          <li>В «Безубыточности» найди пересечение выручки и всех расходов. До этой точки бизнес работает в убыток, если на каждом новом клиенте он зарабатывает.</li>
+          <li>Сравни значения «Сейчас» и «До безубыточности». Uniter показывает, сколько активных и платящих пользователей потребуется при текущих условиях.</li>
+          <li>Если каждый новый клиент обходится дороже его платежа, проверь цену и переменные затраты. Рост аудитории сам по себе проблему не решит.</li>
+        </ol>
+      </div>
+      <figure class="example">
+        <div class="example__label">Пример · платящие клиенты</div>
+        <svg class="example__drawing" viewBox="0 0 310 185" role="img" aria-label="Линии выручки и расходов пересекаются на 40 платящих клиентах при выручке 600 долларов">
+          <defs><linearGradient id="profit" x2="0" y2="1"><stop stop-color="#61e4bc" stop-opacity=".28"/><stop offset="1" stop-color="#61e4bc" stop-opacity=".02"/></linearGradient></defs>
+          <path stroke="#ffffff22" fill="none" d="M10 29H300M10 69H300M10 109H300M10 149H300"/>
+          <path fill="url(#profit)" d="M154 89 298 17V65Z"/>
+          <path fill="none" stroke="#b0a1ff" stroke-width="3" d="M10 113 298 65"/>
+          <path fill="none" stroke="#6ce6bc" stroke-width="3" d="M10 161 298 17"/>
+          <path stroke="#aaaaba" stroke-dasharray="3 4" d="M154 89V161M10 161H300"/>
+          <circle cx="154" cy="89" r="5" fill="#121212" stroke="white" stroke-width="2"/>
+          <rect x="124" y="45" width="60" height="28" rx="8" fill="#414147"/>
+          <text x="154" y="64" text-anchor="middle" style="fill:white">$600</text>
+          <text x="10" y="181">0</text><text x="154" y="181" text-anchor="middle">40</text><text x="300" y="181" text-anchor="end">80</text>
+        </svg>
+        <div class="example__line"><span style="color:#6ce6bc">● Выручка</span><span style="color:#b0a1ff">● Расходы</span></div>
+        <figcaption>Каждый платящий приносит $15 − $5 = $10. Чтобы покрыть $400, нужны 40 платящих. При конверсии 5% это 800 активных пользователей.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="retention">
+      <div>
+        <div class="guide-chapter__number">08 / 12 · Удержание</div>
+        <h2>LTV и CAC</h2>
+        <ol class="guide-steps">
+          <li>В <strong>«LTV / CAC»</strong> введи месячный отток. Если из 100 платящих на начало месяца ушли пятеро, укажи 5%.</li>
+          <li>Раздели расходы на привлечение на число новых платящих за тот же период. Если $400 привели десятерых, стоимость привлечения одного клиента (CAC) равна $40.</li>
+          <li>Проверь оценку маржинального дохода за всё время жизни клиента (LTV) и срок возврата CAC. Раскрой «Формулы расчёта», чтобы сверить исходные значения.</li>
+        </ol>
+      </div>
+      <figure class="example">
+        <div class="example__label">Месячный отток 5%</div>
+        <div class="example__line"><span>LTV / CAC</span><strong class="example__big example__result">5×</strong></div>
+        <div class="example__line"><span>LTV</span><strong>$10 ÷ 0,05 = $200</strong></div>
+        <div class="example__rail"><i style="--width:100%;--color:#6ce6bc"></i></div>
+        <div class="example__line"><span>CAC</span><strong>$40</strong></div>
+        <div class="example__rail"><i style="--width:20%"></i></div>
+        <figcaption>При маржинальном доходе $10 в месяц привлечение окупается за 4 месяца. Оценка предполагает постоянный отток.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="segments">
+      <div>
+        <div class="guide-chapter__number">09 / 12 · Next Move Theory</div>
+        <h2>Сегменты и их экономика</h2>
+        <ol class="guide-steps">
+          <li>Под названием проекта выбери <strong>Next Move Theory</strong>. Запиши цель, метрику со сроком и главное ограничение. Например, «60 новых оплат из поиска в январе, бюджет прежний».</li>
+          <li>В <strong>«Сегменты · AJTBD»</strong> найди те же группы, что в воронке. Укажи задачу клиента (Core Job), ситуацию, текущую альтернативу и пользу продукта. Оценку ABCDX выставляешь сам.</li>
+          <li>Введи число платящих за месяц, доход и переменные затраты на одного клиента, CAC и отток. В «Юнит-экономике» задай постоянные расходы и сравни группы.</li>
+          <li>Ссылка <strong>«Воронка сегмента»</strong> откроет его этапы. При переименовании название поменяется в обоих местах. Удаление группы удалит и её воронку. Обучение NMT доступно в меню моделей.</li>
+        </ol>
+      </div>
+      <figure class="example">
+        <div class="example__label">Один сегмент · два набора данных</div>
+        <div class="example__big">Поиск</div>
+        <div class="example__steps">
+          <div><strong>Воронка</strong><small>400 посетителей → 40 первых оплат</small></div>
+          <div style="--color:#6ce6bc"><strong>Экономика сегмента</strong><small>40 платящих × $15 = $600 выручки</small></div>
+        </div>
+        <figcaption>Количество новых оплат и число действующих подписок вводишь отдельно. Это позволяет учесть продления и отток.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="risks">
+      <div>
+        <div class="guide-chapter__number">10 / 12 · Next Move Theory</div>
+        <h2>Как выбрать гипотезу</h2>
+        <ol class="guide-steps">
+          <li>В <strong>«RAT · гипотезы»</strong> запиши рискованное предположение. Например, «пользователи бросают заявку из-за длинной формы».</li>
+          <li>Оцени влияние и неопределённость от 1 до 5. Задай критерий успеха и способ проверки. В «Следующем ходе» появится гипотеза с наибольшим произведением оценок среди непроверенных и взятых в работу.</li>
+          <li>По результату обнови статус. Выбери решение — продолжить (GO), сузить задачу (NARROW), сменить направление (PIVOT) или остановиться (STOP). Назначь ответственного, срок и критерий результата.</li>
+        </ol>
+      </div>
+      <figure class="example">
+        <div class="example__label">Очередь проверок</div>
+        <div class="example__line"><strong>Сократить форму</strong><span class="example__pill">20 / 25</span></div>
+        <div class="example__rail"><i style="--width:80%;--color:#6ce6bc"></i></div>
+        <small>Влияние 5 × неопределённость 4</small>
+        <div class="example__line"><strong>Изменить подсказку</strong><span>6 / 25</span></div>
+        <div class="example__rail"><i style="--width:24%"></i></div>
+        <figcaption>Сначала проверяем короткую форму. Балл задаёт порядок проверок, вероятность успеха пока неизвестна.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="experiments">
+      <div>
+        <div class="guide-chapter__number">11 / 12 · От гипотезы к решению</div>
+        <h2>Карточки экспериментов</h2>
+        <ol class="guide-steps">
+          <li>Открой <strong>«Карточки экспериментов»</strong>, нажми «+ Эксперимент». Дай тесту название и перенеси предположение из NMT вручную.</li>
+          <li>Опиши изменение, метрику и порог успеха. Нажми <strong>«Зафиксировать план и начать тест»</strong>. Для другой версии плана создай дубликат.</li>
+          <li>На вкладке «Решение» запиши наблюдения, вывод и следующий шаг. Выбери решение и заверши эксперимент. В списке слева фильтруй черновики, текущие и завершённые тесты.</li>
+        </ol>
+        <a class="guide-cta" data-app href="./#experiments">Открыть карточки <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="example">
+        <div class="example__label">Тест · короче форма заявки</div>
+        <div class="example__steps">
+          <div><strong>Гипотеза</strong><small>Если убрать два поля, больше людей отправят заявку.</small></div>
+          <div style="--color:#5bbaff"><strong>Критерий до старта</strong><small>Минимум 45 заявок на 100 посетителей вместо 40.</small></div>
+          <div style="--color:#e1b475"><strong>Что увидели</strong><small>Получили 42 заявки на 100 посетителей. До порога не дошли.</small></div>
+        </div>
+        <figcaption>Решение в примере — перепроверить. Для следующего теста изучим, на каком поле люди останавливаются.</figcaption>
+      </figure>
+    </section>
+    <section class="guide-chapter" id="save">
+      <div>
+        <div class="guide-chapter__number">12 / 12 · Работа с проектом</div>
+        <h2>История и экспорт</h2>
+        <ol class="guide-steps">
+          <li>Uniter сохраняет расчёты в этом браузере. Если нужен показатель под рукой, нажми <strong>«Закрепить»</strong> и найди его по названию. Закреплённые значения видны внизу.</li>
+          <li>Стрелки в шапке отменяют и возвращают правки. Значок часов открывает историю версий. Круговая стрелка сбрасывает модели проекта и песочницу, включая данные воронки.</li>
+          <li>Для отчёта открой нужный раздел и выбери в <strong>«Экспорте»</strong> Excel или CSV. Для переноса модели выбери JSON. Чтобы перенести воронку, экспортируй JSON из самой воронки. Он включает данные NMT.</li>
+          <li>Храни JSON каждой модели отдельно. В него не входят все проекты и карточки экспериментов. Для восстановления выбери «Импорт JSON» в меню экспорта и укажи сохранённый файл.</li>
+        </ol>
+      </div>
+      <figure class="example">
+        <div class="example__label">Панель инструментов</div>
+        <div class="example__line"><strong>↶ &nbsp; ↷</strong><span>Отменить и вернуть</span></div>
+        <div class="example__line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11a9 9 0 1 1 1 5M3 4v7h6M12 7v5l3 2"/></svg><span>История версий</span></div>
+        <div class="example__line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg><span>Сбросить модель</span></div>
+        <div class="example__line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span>Экспорт и импорт</span></div>
+        <figcaption>На телефоне кнопка со стрелкой вниз открывает меню файлов. Значок книги возвращает к этому гайду.</figcaption>
+      </figure>
+    </section>
+    <footer class="guide-end"><a href="#start">К началу ↑</a><a data-app href="./#overview">Вернуться в Uniter →</a></footer>
+  </main>
+</div>
+<script>
+  const price = document.getElementById('price');
+  const format = new Intl.NumberFormat('ru-RU');
+  price.addEventListener('input', () => {
+    document.getElementById('priceValue').textContent = '$' + price.value;
+    document.getElementById('income').textContent = '$' + format.format(70 * price.valueAsNumber);
+  });
+  const search = [400, 200, 80, 40];
+  const ads = [600, 200, 60, 30];
+  const data = {search, ads, total: search.map((value, i) => value + ads[i])};
+  const explanations = {
+    total: document.getElementById('explain').textContent,
+    search: '40 из 400 посетителей оплатили подписку. У поиска выше доля оплативших, хотя он привёл меньше людей.',
+    ads: '30 из 600 посетителей оплатили подписку. У рекламы больше посетителей, но до заявки дошла только треть.',
+  };
+  const samples = document.querySelectorAll('[data-sample]');
+  for (const button of samples) button.addEventListener('click', () => {
+    const key = button.dataset.sample;
+    const counts = data[key];
+    for (const item of samples) item.setAttribute('aria-pressed', String(item === button));
+    document.getElementById('conversion').textContent = format.format(counts[3] * 100 / counts[0]) + '%';
+    document.querySelectorAll('.example__flow > div').forEach((row, i) => {
+      row.querySelector('strong').textContent = format.format(counts[i]);
+      row.querySelector('i').style.setProperty('--width', Math.sqrt(counts[i] / counts[0]) * 100 + '%');
+    });
+    for (const [id,i] of [['entry',0],['exit',3]]) {
+      const prefix = key === 'total' ? search[i] + ' + ' + ads[i] + ' = ' : '';
+      document.getElementById(id).textContent = prefix + format.format(counts[i]);
+    }
+    document.getElementById('explain').textContent = explanations[key];
+  });
+
+  const menu = document.querySelector('.guide-index__toggle');
+  const links = [...document.querySelectorAll('#topics a')];
+  const chapters = links.map(link => document.querySelector(link.hash));
+  menu.onclick = () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', 'false');
+      menu.focus();
+    }
+  });
+  for (const link of links) link.addEventListener('click', () => menu.setAttribute('aria-expanded', 'false'));
+  let current;
+  function showChapter() {
+    const last = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const index = last ? links.length - 1 : Math.max(0,chapters.findLastIndex(node => node.getBoundingClientRect().top <= 163));
+    if (current === index) return;
+    current = index;
+    for (const link of links) link.removeAttribute('aria-current');
+    links[index].setAttribute('aria-current', 'location');
+    menu.textContent = (index + 1) + ' / ' + links.length + ' · ' + links[index].textContent;
+  }
+  addEventListener('scroll', showChapter, {passive:true});
+  addEventListener('resize', showChapter);
+  showChapter();
+  if (location.protocol === 'file:') {
+    for (const link of document.querySelectorAll('[data-app]')) link.href = 'index.html' + link.hash;
+  }
+</script>
+</body>
+</html>
