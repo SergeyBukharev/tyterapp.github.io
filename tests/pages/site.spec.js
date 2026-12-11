@@ -65,10 +65,12 @@ test("Uniter opens on the Tyter origin and preserves calculator settings", async
 
   await page.locator("#modelToggle").click();
   await page.locator('[data-model-choice="nmt"]').click();
-  await expect(page.getByRole("heading", { name: "Воронка клиента" })).toBeVisible();
+  await expect(page.locator("#nmtFunnel")).toBeHidden();
+  await page.getByRole("link", { name: "Воронка продаж", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Воронка продаж" })).toBeVisible();
   const funnelSegment = page.locator("#nmtFunnelSegment");
   await funnelSegment.selectOption({ index: 1 });
-  await page.getByText("Настройки воронки", { exact: true }).click();
+  await page.getByRole("button", { name: "Настройки воронки" }).click();
   for (const [stage, count] of [
     ["funnelVisitors", "120"],
     ["funnelLeads", "60"],
@@ -88,11 +90,11 @@ test("Uniter opens on the Tyter origin and preserves calculator settings", async
 test("Uniter opens the funnel from the overview and saves its display settings", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/uniter/");
-  await page.getByRole("link", { name: "Воронка клиента", exact: true }).click();
+  await page.getByRole("link", { name: "Воронка продаж", exact: true }).click();
   await expect(page).toHaveURL(/#nmtFunnel$/);
   const chart = page.locator("#nmtFunnelStages");
   await expect(chart).toHaveAttribute("data-layout", "funnel");
-  const settings = page.getByText("Настройки воронки", { exact: true });
+  const settings = page.getByRole("button", { name: "Настройки воронки" });
   await settings.click();
   await page.locator("#nmtFunnelSegment").selectOption({ index: 1 });
   await page.getByLabel("Этап 2", { exact: true }).fill("Регистрации");
@@ -100,7 +102,7 @@ test("Uniter opens the funnel from the overview and saves its display settings",
   await page.getByLabel("Посетители", { exact: true }).fill("1000");
   await page.getByLabel("Регистрации", { exact: true }).fill("500");
   await expect(chart.getByText("Регистрации", { exact: true })).toBeVisible();
-  await expect(chart.locator(".nmt-funnel__fill").first()).toHaveCSS("clip-path", /^polygon\(/);
+  await expect(chart.locator("svg").first()).toBeVisible();
   await expect(chart).toContainText(/50\s*% от предыдущего этапа/);
   await page.getByLabel("Вид графика").selectOption("bars");
   await expect(chart).toHaveAttribute("data-layout", "bars");

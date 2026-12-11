@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 async function openFunnel(page) {
   await page.goto("/uniter/#nmtFunnel");
-  await expect(page.getByRole("heading", { name: "Воронка клиента" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Воронка продаж" })).toBeVisible();
   await page.locator("#nmtFunnelSegment").selectOption({ index: 1 });
 }
 
@@ -78,4 +78,108 @@ test("Uniter totals only complete segment data and exports the edited stage orde
   const csv = Buffer.concat(chunks).toString("utf8");
   expect(csv).toContain('"Сегмент";"Посетители";"Активации";"Новые платящие";"Общая конверсия, %"');
   expect(csv).toContain('"Новый сегмент";"100";"30";"10";"10"');
+});
+
+test("Funnel is a separate workspace and leaves the project model intact", async ({ page }) => {
+  await page.goto("/uniter/");
+  const tool = page.locator("#nmtFunnel");
+  await expect(tool).toBeHidden();
+  await page.getByRole("link", { name: "Воронка продаж" }).click();
+  await expect(tool).toBeVisible();
+  await expect(page.locator("#financeMetrics")).toBeHidden();
+  await expect(page.locator("#nmtWorkspace")).toBeHidden();
+  await expect(page.locator("#modelType")).toHaveValue("saas");
+  await tool.getByRole("button", { name: "Подставить пример" }).click();
+  await expect(tool.locator("#nmtFunnelEntry")).toHaveText("12 500");
+  await expect(tool.locator("#nmtFunnelConversion")).toHaveText("8%");
+  await tool.locator(".nmt-funnel__jump").first().click();
+  await expect(tool.getByLabel("Посетители", { exact: true })).toBeFocused();
+  await tool.getByLabel("Посетители", { exact: true }).fill("20000");
+  await expect(tool.locator("#nmtFunnelConversion")).toHaveText("5%");
+  await page.goBack();
+  await expect(page.locator("#financeMetrics")).toBeVisible();
+  await expect(tool).toBeHidden();
+  await page.goForward();
+  await expect(tool.locator("#nmtFunnelEntry")).toHaveText("20 000");
+  await page.reload();
+  await expect(tool.locator("#nmtFunnelEntry")).toHaveText("20 000");
+  await page.locator("#modelToggle").click();
+  await page.locator('[data-model-choice="nmt"]').click();
+  await expect(tool).toBeHidden();
+  await page.getByRole("link", { name: "Воронка продаж" }).click();
+  await expect(tool.locator("#nmtFunnelEntry")).toHaveText("20 000");
+  await page.locator("#brandHome").click();
+  await expect(page.locator("#nmtWorkspace")).toBeVisible();
+  await expect(tool).toBeHidden();
+});
+
+test("Funnel chart tracks edits, including missing and zero values, with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await openFunnel(page);
+  const tool = page.locator("#nmtFunnel");
+  const stages = tool.locator(".nmt-funnel__stage");
+  await expect(stages).toHaveCount(4);
+  await tool.getByLabel("Посетители", { exact: true }).fill("100");
+  await tool.getByLabel("Заявки", { exact: true }).fill("25");
+  const shape = stages.nth(1).locator("svg path").first();
+  const before = await shape.getAttribute("d");
+  await tool.getByLabel("Заявки", { exact: true }).fill("0");
+  await expect(stages.nth(1).locator(".nmt-funnel__count")).toHaveText("0");
+  expect(await shape.getAttribute("d")).not.toBe(before);
+  await tool.getByLabel("Заявки", { exact: true }).fill("");
+  await tool.getByLabel("Посетители", { exact: true }).focus();
+  await expect(stages.nth(1).locator(".nmt-funnel__count")).toHaveText("—");
+  await expect(tool.getByLabel("Заявки", { exact: true })).toHaveValue("");
+  expect(await tool.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test("Funnel segment names and undo survive layout changes and experiment navigation", async ({ page }) => {
+  await openFunnel(page);
+  const tool = page.locator("#nmtFunnel");
+  await tool.getByRole("button", { name: "Настройки воронки" }).click();
+  const name = tool.getByLabel("Название сегмента");
+  await name.fill("Контекстная реклама");
+  await name.blur();
+  await tool.getByRole("button", { name: "Полосы" }).click();
+  await expect(page.locator("#nmtFunnelStages")).toHaveAttribute("data-layout", "bars");
+  await page.locator("#undo").click();
+  await expect(page.locator("#nmtFunnelStages")).toHaveAttribute("data-layout", "funnel");
+  await expect(name).toHaveValue("Контекстная реклама");
+  await page.locator(".side-banner").click();
+  await expect(page.locator("#experiments")).toBeVisible();
+  await expect(tool).toBeHidden();
+  await page.goBack();
+  await expect(tool).toBeVisible();
+  await expect(page.locator("#experiments")).toBeHidden();
+  await expect(name).toHaveValue("Контекстная реклама");
+});
+
+test("Funnel animates the same slice on input and offers a mobile way back", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openFunnel(page);
+  const panel = page.locator("#nmtFunnel");
+  await expect(page.locator(".side")).toBeHidden();
+  await panel.getByRole("button", { name: "Подставить пример" }).click();
+  const cap = panel.locator(".nmt-funnel__stage").nth(1).locator("ellipse").first();
+  // 5,000 of 12,500 participants, radius proportional to the square root of the share.
+  await expect.poll(async () => Number(await cap.getAttribute("rx"))).toBeCloseTo(156 * Math.sqrt(0.4));
+  const radii = await panel.getByLabel("Заявки", { exact: true }).evaluate(async field => {
+    const slice = document.querySelectorAll("#nmtFunnelStages li")[1].querySelector("ellipse");
+    const samples = [Number(slice.getAttribute("rx"))];
+    field.value = "3125";
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    for (let i = 0; i < 5; i++) {
+      await new Promise(requestAnimationFrame);
+      samples.push(Number(slice.getAttribute("rx")));
+    }
+    return samples;
+  });
+  expect(radii.some(r => r < radii[0] && r > 156 * Math.sqrt(0.25))).toBeTruthy();
+  await expect.poll(async () => Number(await cap.getAttribute("rx"))).toBeCloseTo(156 * Math.sqrt(0.25));
+  await panel.getByRole("link", { name: "К обзору проекта" }).click();
+  await expect(page.locator(".side")).toBeVisible();
+  await expect(panel).toBeHidden();
 });
