@@ -9,7 +9,7 @@ const action = (blockId, text) => ({
   type: "paragraph", attrs: { blockId, format: "action" }, content: [{ type: "text", text }],
 });
 
-async function importScript(page, route = "/beta", mode = "beta") {
+async function importScript(page, route = "/beta", mode = "beta", title = "Проверка Typewriter") {
   const blocks = [
     header("main", "ИНТ. КАФЕ — ДЕНЬ"),
     action("start", "Текст варианта A"),
@@ -25,15 +25,64 @@ async function importScript(page, route = "/beta", mode = "beta") {
     buffer: Buffer.from(JSON.stringify({
       format: "tyter", version: 1,
       document: {
-        title: "Проверка Typewriter", id: "typewriter", content: { type: "doc", content: blocks },
+        title, id: "typewriter", content: { type: "doc", content: blocks },
         sceneVariants: { main: { B: [header("main", "ИНТ. КАФЕ — НОЧЬ", "B"), action("version-b", "Текст варианта B")] } },
         sceneShots: { main: { A: { frames: [{ id: "shared-frame", durationMs: 5000, image: "" }] } } },
         tyterExample: { shots: { "shared-frame": { title: "Общий кадр" } } },
       },
     })),
   });
-  await expect(page.locator(".editor-deck h1")).toHaveText("Проверка Typewriter");
+  await expect(page.locator(".editor-deck h1")).toHaveText(title);
 }
+
+test("long draft titles leave the canvas and fullscreen controls in place", async ({ page }) => {
+  const title = "ЫВ".repeat(60);
+  await importScript(page, "/beta", "beta", title);
+  const deck = page.locator(".canvas__document .editor-deck");
+  const heading = deck.locator("h1");
+  await expect(heading).toHaveAttribute("title", title);
+  await expect(heading).toHaveCSS("text-overflow", "ellipsis");
+  expect(await heading.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+  const bounds = await deck.boundingBox();
+  for (const part of [".editor-deck__expand", ".editor-deck__panes"]) {
+    const box = await deck.locator(part).boundingBox();
+    expect(box.x + box.width).toBeLessThanOrEqual(bounds.x + bounds.width);
+  }
+  await deck.locator(".editor-deck__expand").click();
+  const path = page.locator(".focus-project__path span").last();
+  await expect(path).toHaveAttribute("title", title);
+  expect(await path.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+  const project = await page.locator(".focus-project").boundingBox();
+  expect(project.x + project.width).toBeLessThanOrEqual((await page.locator(".top-session").boundingBox()).x);
+});
+
+test("fullscreen shortcuts select just the screenplay, replace it and undo", async ({ page }) => {
+  await importScript(page);
+  await page.locator(".editor-deck__expand").click();
+  const editor = page.locator(".screenplay__text[contenteditable=true]");
+  const selected = () => editor.evaluate(el => {
+    const sel = getSelection();
+    return el.contains(sel.anchorNode) && el.contains(sel.focusNode) ? sel.toString() : "";
+  });
+  await page.keyboard.press("Control+a");
+  await expect.poll(selected).toMatch(/^ИНТ\. КАФЕ — ДЕНЬ[\s\S]*ИНТ\. АРХИВ — НОЧЬ$/);
+  const line = editor.locator('[data-block-id="start"] .script-line__content');
+  await line.click();
+  await page.keyboard.press("Home");
+  await page.keyboard.press("Shift+End");
+  await expect.poll(selected).toBe("Текст варианта A");
+  await page.keyboard.press("Control+b");
+  await expect(line.locator("strong")).toHaveText("Текст варианта A");
+  await page.keyboard.press("Control+a");
+  await expect.poll(selected).toMatch(/^ИНТ\. КАФЕ — ДЕНЬ[\s\S]*ИНТ\. АРХИВ — НОЧЬ$/);
+  await page.keyboard.insertText("Новая строка");
+  await expect(editor.locator(".script-line__content")).toHaveText(["Новая строка"]);
+  await page.keyboard.press("Control+z");
+  await expect(editor).toContainText("ИНТ. АРХИВ — НОЧЬ");
+  await page.getByRole("button", { name: "Печатная машинка", exact: true }).click();
+  await page.keyboard.press("Control+a");
+  await expect.poll(selected).toMatch(/^ИНТ\. КАФЕ — ДЕНЬ[\s\S]*ИНТ\. АРХИВ — НОЧЬ$/);
+});
 
 test("fullscreen holds the screenplay and Typewriter settings start off", async ({ page }) => {
   await importScript(page);
