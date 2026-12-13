@@ -659,12 +659,12 @@ test("Tyter UI documents Typewriter and removes cinema history from the brand pa
 });
 
 
-test("lamp draws the beam with WebGL and recovers from context loss", async ({ page }) => {
+test("lamp draws independent particles while the carriage moves and recovers from context loss", async ({ page }) => {
   await page.addInitScript(() => {
     const draw = WebGLRenderingContext.prototype.drawArrays;
     WebGLRenderingContext.prototype.drawArrays = function (...args) {
       draw.apply(this, args);
-      if (this.canvas.dataset.renderer !== "WebGL" || window.beamSymmetry) return;
+      if (this.canvas.dataset.renderer !== "WebGL" || !window.sampleBeam) return;
       const { drawingBufferWidth: width, drawingBufferHeight: height } = this;
       const pixels = new Uint8Array(width * height * 4);
       this.readPixels(0, 0, width, height, this.RGBA, this.UNSIGNED_BYTE, pixels);
@@ -678,7 +678,8 @@ test("lamp draws the beam with WebGL and recovers from context loss", async ({ p
           difference = Math.max(difference, Math.abs(left - right));
         }
       }
-      if (brightest > 90) window.beamSymmetry = difference;
+      window.sampleBeam = false;
+      window.beamSample = { brightest, difference };
     };
   });
   await importScript(page);
@@ -691,7 +692,11 @@ test("lamp draws the beam with WebGL and recovers from context loss", async ({ p
     const gl = canvas.getContext("webgl");
     return gl?.getProgramParameter(gl.getParameter(gl.CURRENT_PROGRAM), gl.LINK_STATUS) === true;
   })).toBe(true);
-  await expect.poll(() => page.evaluate(() => window.beamSymmetry)).toBeLessThan(8);
+  async function sampleBeam() {
+    await page.evaluate(() => { window.sampleBeam = true; });
+    await page.waitForFunction(() => !window.sampleBeam);
+    return page.evaluate(() => window.beamSample);
+  }
   await expect(page.getByRole("main", { name: "Полноэкранный редактор" })).toHaveCSS("background-color", "oklch(0 0 0)");
   await page.getByText("Текст варианта A", { exact: true }).click();
   await page.keyboard.press("Home");
@@ -700,6 +705,26 @@ test("lamp draws the beam with WebGL and recovers from context loss", async ({ p
     const caret = getSelection().getRangeAt(0).getBoundingClientRect();
     return Math.abs(rect.left + rect.width / 2 - caret.left);
   })).toBeLessThan(2);
+  const start = await beam.boundingBox();
+  const samples = [];
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press("ArrowRight");
+    samples.push(await sampleBeam());
+  }
+  expect((await beam.boundingBox()).x).toBeGreaterThan(start.x + 20);
+  // The light cone is symmetric, but moving dust must not form mirrored pairs.
+  expect(samples.filter(({ difference }) => difference > 12).length).toBeGreaterThanOrEqual(4);
+  await page.evaluate(() => {
+    matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => {
+      window.sampleBeam = true;
+    }, { once: true });
+    window.beamSample = null;
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForFunction(() => window.beamSample);
+  const still = await page.evaluate(() => window.beamSample);
+  expect(still.brightest).toBeGreaterThan(45);
+  expect(still.difference).toBeLessThan(8);
   await beam.evaluate((canvas) => {
     canvas.getContext("webgl").getExtension("WEBGL_lose_context").loseContext();
   });
