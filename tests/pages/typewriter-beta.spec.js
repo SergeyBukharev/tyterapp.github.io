@@ -155,6 +155,8 @@ test("Beta restores the split card after visiting the fullscreen screenplay", as
   const board = focus.getByRole("region", { name: "Раскадровка" });
   await expect(board.getByRole("button", { name: "Добавить кадр в сцену 1" })).toBeVisible();
   expect((await board.locator(".storyboard__scene").first().boundingBox()).width).toBe(1232);
+  const boardScroller = await board.locator(".storyboard__body").boundingBox();
+  expect(boardScroller.x + boardScroller.width).toBe(page.viewportSize().width);
   await page.getByRole("button", { name: "Вернуться на канвас" }).click();
   await expect(card).toHaveAttribute("data-layout", "split");
 });
@@ -180,6 +182,17 @@ test("Beta fullscreen keeps the paper behind the dock and Typewriter", async ({ 
       const scroller = await body.boundingBox();
       return Math.abs(scroller.y + scroller.height - view.y - view.height);
     }).toBeLessThan(2);
+    const project = await page.locator(".project-switcher").boundingBox();
+    const session = await page.locator(".top-session").boundingBox();
+    expect(project.x + project.width).toBeLessThanOrEqual(session.x);
+    const scrollBox = await body.boundingBox();
+    expect(scrollBox.y).toBe(0);
+    expect(scrollBox.x + scrollBox.width).toBe(width);
+    const header = width > 760 ? ".focus-project" : ".editor-deck__header";
+    await expect(page.locator(header)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await body.evaluate((element) => { element.scrollTop = 200; });
+    // Paper must scroll under the header, all the way to the viewport edge.
+    expect(await paper.evaluate((element) => element.contains(document.elementFromPoint(innerWidth / 2, 2)))).toBe(true);
     await body.evaluate((element) => { element.scrollTop = element.scrollHeight; });
     const surface = await paper.boundingBox();
     const formats = await dock.boundingBox();
